@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-10T20:08:45.604Z",
+  "scope": "Real Desktop Codex → generated Remote → browser operator decline",
+  "checks": [
+    {
+      "name": "explicit user reviewer",
+      "pass": true
+    },
+    {
+      "name": "explicit on-request policy",
+      "pass": true
+    },
+    {
+      "name": "authoritative terminal",
+      "pass": true
+    },
+    {
+      "name": "authoritative terminal",
+      "pass": true
+    },
+    {
+      "name": "command declined in browser",
+      "pass": true
+    },
+    {
+      "name": "file declined in browser",
+      "pass": true
+    },
+    {
+      "name": "denied file absent",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "cee9281a-cc3d-47f6-b793-e1d7ed5430b5",
+      "method": "item/commandExecution/requestApproval",
+      "threadHash": "fba536b0ff41183071e0a3596aaaf500e2d4d7225c32633e2a11f2af9bc4cacd",
+      "turnHash": "c55d1c5938ea547bd157ecfc33c62a62e403d2aa0a88f36afa6abf76583eacce",
+      "decision": "decline",
+      "authenticatedRemote": true
+    },
+    {
+      "id": "7265a1a7-3922-4acc-87c9-e12d823c8310",
+      "method": "item/fileChange/requestApproval",
+      "threadHash": "fba536b0ff41183071e0a3596aaaf500e2d4d7225c32633e2a11f2af9bc4cacd",
+      "turnHash": "bfee4f72c968f657490606d0797975a0879e46a4f3f87e65433e501b500f78ec",
+      "decision": "decline",
+      "authenticatedRemote": true
+    }
+  ],
+  "pass": true,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "waitForExit": true
+}

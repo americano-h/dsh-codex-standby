@@ -1,0 +1,16 @@
+{
+  "kind": "official-provider-installation",
+  "profile": "desktop",
+  "command": "dsh plugin --profile desktop add @deepseek-ai/dsh-subagent-codex@0.2.0-rc.2",
+  "exitCode": 0,
+  "manifestDependency": "0.2.0-rc.2",
+  "bundleAddedToProfile": true,
+  "resolvedCodexVersion": "0.153.4",
+  "platform": "darwin-arm64",
+  "binaryPresent": true,
+  "binaryBytes": 220584000,
+  "liveRegistration": "pending",
+  "officialToolExecution": "pending",
+  "A13": "pending: installation does not establish runtime coexistence",
+  "validationNote": "Initial binary stat used an incorrect vendor subdirectory; glob located vendor/aarch64-apple-darwin/bin/codex and the corrected stat succeeded. No other-provider runtime import or inference."
+}

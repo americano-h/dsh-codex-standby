@@ -1,0 +1,133 @@
+{
+  "kind": "production-ui-action-readonly-ready",
+  "runId": "e65db1b9-b204-40db-ae7a-fb5d22830531",
+  "pass": true,
+  "passMeaning": "diagnostic run completed; A01 requires public and DOM evidence",
+  "phase": "restore-isolated-selection",
+  "originalRunId": "b2d620eb-78aa-4d0f-9e42-c7306d46ce58",
+  "originalReceiptSha256": "61e8063880dc4f42dec31db611e492d3f7eee2ef3682f26066c071965b621be3",
+  "browserModuleSha256": "fd64e97b1393136ddf4a3f78c767d3232e60a570ef156bf1165daad882a8e80a",
+  "hostModuleSha256": "1ac39ae19f672e906c7647aae0e3044040f421918f49bca9a10f38ad6ff83521",
+  "checks": [
+    {
+      "name": "proven-production-root-and-child",
+      "pass": true
+    },
+    {
+      "name": "one-ready-initial-main-for-isolated-restore",
+      "pass": true
+    },
+    {
+      "name": "exact-one-owned-parent-hash",
+      "pass": true
+    },
+    {
+      "name": "owned-standby-hash-and-synthetic-name",
+      "pass": true
+    },
+    {
+      "name": "same-owned-generation-thread-and-turn",
+      "pass": true
+    },
+    {
+      "name": "exact-one-owned-selector-button",
+      "pass": true
+    }
+  ],
+  "browserErrors": [],
+  "noDomainWrites": true,
+  "A04": "not exercised; no supplement sent",
+  "sessionGuard": {
+    "phase": "ready",
+    "mainCount": 1,
+    "mainSha256": [
+      "fca04796915ba05b61c8526030af80c25c45248a17f24967878424540919d978"
+    ],
+    "ownedParentCount": 1,
+    "initialMainMatchesKnown": false
+  },
+  "identityGuard": {
+    "expectedGeneration": 1,
+    "actualGeneration": 1,
+    "sameGeneration": true,
+    "sameThread": true,
+    "sameTurn": true
+  },
+  "observed": {
+    "execution": "idle",
+    "humanMessageCount": 1,
+    "messageStates": [
+      "completed"
+    ],
+    "approvals": [],
+    "outcomeCount": 1,
+    "commandCount": 1,
+    "exitCode": 0,
+    "outputSha256": "a69fdeff3152799dbd3de6688fa397f4fcc5bfba3b099afe6267ef6f2547e722",
+    "commandDisplaySha256": "c5c42bab206b6275df6a31ec3b1972dfc38e3db79b2c0e14dbdc4b151b354235",
+    "finalAnswerSha256": "47d2bf20f8d4eb30356052233ba07869c7e6d4c50b3803a41dcc3c03a78d9b82",
+    "nativeTurnSha256": "81d79e4a13657595047337b484ba2b8e9a242c6eb49ed7f36b5707a87c1c5906"
+  },
+  "A01Conditions": {
+    "idle": true,
+    "noActiveTurn": true,
+    "oneMessage": true,
+    "humanSource": true,
+    "completedMessage": true,
+    "exactPrompt": true,
+    "sameMessageId": true,
+    "sameRequestId": true,
+    "sameMessageTurn": true,
+    "oneOutcome": true,
+    "completedOutcome": true,
+    "outcomeNotPartial": true,
+    "exactOldAnswer": true,
+    "noApprovals": true,
+    "oneCommand": true,
+    "sameCommandTurn": true,
+    "commandCompleted": true,
+    "commandNotTruncated": true,
+    "exitZero": true,
+    "exactCommandDisplay": true,
+    "fiveStdoutLines": true,
+    "outputNotPartial": true,
+    "noOutputError": true,
+    "onlyExpectedItemKinds": false,
+    "oneEachCommandAndTerminalEvent": true,
+    "noWriteOrApprovalEvents": false,
+    "fileHashUnchanged": true
+  },
+  "A01": false,
+  "A01PublicEvidence": false,
+  "dom": {
+    "originalCardLocatorCount": 1,
+    "textareaCount": 1,
+    "deliveryModeCount": 1,
+    "originalSendFormCount": 0,
+    "relativeSendFormCount": 1,
+    "deliveryLabels": [
+      {
+        "value": "queue",
+        "labelIsExpected": true
+      },
+      {
+        "value": "steer",
+        "labelIsExpected": true
+      }
+    ],
+    "relativeSendButtonEnabled": false,
+    "commandCard": {
+      "open": true,
+      "summaryIsExpected": true,
+      "preCount": 2,
+      "firstPreHasBegin": true,
+      "preBeginMatches": 2
+    },
+    "originalFirstPreFilterCount": 1,
+    "firstPreVisible": true,
+    "stdoutSha256": "a69fdeff3152799dbd3de6688fa397f4fcc5bfba3b099afe6267ef6f2547e722",
+    "stdoutFiveLinesMatch": true,
+    "exactOldAnswerCards": 1
+  },
+  "durationMs": 1305
+}

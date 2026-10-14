@@ -1,0 +1,32 @@
+{
+  "kind": "web-dual-source-host",
+  "runId": "d80ac59c-5c52-4ec0-90a9-f0057189d032",
+  "at": "2026-10-13T08:26:18.726Z",
+  "hostModuleSha256": "f1222e4f5ebbea232e936056c96c25cd2e1d95da43d27585f54fde176f550d14",
+  "deadlineReached": false,
+  "phase": "browser-run",
+  "preset": {
+    "presetId": "standby-web-dual-source",
+    "reusedDeclared": true,
+    "registered": false,
+    "clonePathRemoved": "host rows must not await preset activation",
+    "defaultIdFact": "standard",
+    "modelSettingsWritten": false,
+    "documentSha256": "9b871e9e65f09b3b5041cd4133f3c2f7020a2043f3ec476e93e1325be4c39a82"
+  },
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "web-dual-source",
+    "runId": "d80ac59c-5c52-4ec0-90a9-f0057189d032",
+    "pass": true,
+    "checkCount": 31
+  },
+  "stdoutBytes": 102,
+  "stderrBytes": 0,
+  "stdoutSha256": "30ebf2cea93704e7c8aa664f625532eac486beafe9bd823566d57504ab8d37fa",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

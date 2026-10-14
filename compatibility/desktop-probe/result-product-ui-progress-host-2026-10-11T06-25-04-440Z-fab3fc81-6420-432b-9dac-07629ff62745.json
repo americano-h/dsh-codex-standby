@@ -1,0 +1,23 @@
+{
+  "kind": "production-ui-progress-host",
+  "runId": "fab3fc81-6420-432b-9dac-07629ff62745",
+  "at": "2026-10-11T06:25:05.544Z",
+  "deadlineReached": false,
+  "cancelled": false,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-ui-progress",
+    "runId": "ff214c7b-0b57-4043-871c-8dcd3c8e8632",
+    "pass": false,
+    "checks": 2,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-ui-progress-2026-10-11T06-25-05-538Z-ff214c7b-0b57-4043-871c-8dcd3c8e8632.json"
+  },
+  "stdoutBytes": 287,
+  "stderrBytes": 0,
+  "stdoutSha256": "24fd0fc2453277657c7b9eb90a500ebb4fd7c5a1524a0f9a2d55c1bc6164c567",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

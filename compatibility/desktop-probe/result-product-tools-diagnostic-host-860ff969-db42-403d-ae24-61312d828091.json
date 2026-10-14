@@ -1,0 +1,8 @@
+{
+  "kind": "production-tools-diagnostic-host",
+  "runId": "860ff969-db42-403d-ae24-61312d828091",
+  "exitCode": 1,
+  "exited": true,
+  "stdoutSha256": "ae313e84c6233e633547a3076ccb790990a696299bf5c00c6ebabd7054a4626a",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

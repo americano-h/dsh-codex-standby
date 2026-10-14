@@ -1,0 +1,22 @@
+{
+  "kind": "web-access-host",
+  "runId": "a3f73c9a-74c4-4c94-9fe7-14d09e7bb0f6",
+  "at": "2026-10-11T11:07:00.187Z",
+  "hostModuleSha256": "a1f837a87d7bbfd397d6ea850a5702a1cef83f089394ef35bab8233c77e5c00a",
+  "deadlineReached": false,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "web-access",
+    "runId": "a3f73c9a-74c4-4c94-9fe7-14d09e7bb0f6",
+    "pass": true,
+    "checkCount": 12
+  },
+  "stdoutBytes": 97,
+  "stderrBytes": 0,
+  "stdoutSha256": "79a181e06a2c49c5dd398ee8767de61ad487d3ef6de720bfd07ef622606f4998",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

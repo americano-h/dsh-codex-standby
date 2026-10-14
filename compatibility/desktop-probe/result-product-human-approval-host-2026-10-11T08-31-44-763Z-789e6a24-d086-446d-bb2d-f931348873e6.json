@@ -1,0 +1,19 @@
+{
+  "kind": "production-human-approval-host",
+  "invocationId": "789e6a24-d086-446d-bb2d-f931348873e6",
+  "at": "2026-10-11T08:31:44.746Z",
+  "mode": "prepare-approval",
+  "preflightOnly": false,
+  "pass": false,
+  "humanUiPositive": false,
+  "liveAcceptance": "unverified",
+  "failure": {
+    "code": "KNOWN_MAIN_NOT_LIVE",
+    "messageSha256": "011639f3267d159c9fd3a6d90ce6df545c67d3dba2e4eb9a5750ece4ab9eb69f"
+  },
+  "cancelled": false,
+  "stdoutBytes": 0,
+  "stderrBytes": 0,
+  "syntheticResourcesRetained": false,
+  "keepHelperPresetAndProductionPluginAliveUntilManualReview": true
+}

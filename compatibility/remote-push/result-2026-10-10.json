@@ -1,0 +1,119 @@
+{
+  "runtime": {
+    "@deepseek-ai/dsh-api-gateway": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-api-remotes": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-connection": "0.2.0-rc.2"
+  },
+  "checks": [
+    {
+      "name": "1 in-process stream delivers items one by one while the method is still running",
+      "pass": true,
+      "detail": {
+        "counts": [
+          1,
+          2,
+          3
+        ],
+        "kinds": [
+          "ready",
+          "entry",
+          "entry"
+        ]
+      }
+    },
+    {
+      "name": "2a WebSocket mux pushes each Host event to the Client as it is produced",
+      "pass": true,
+      "detail": {
+        "received": 21,
+        "latencyMs": {
+          "min": 0.23,
+          "p95": 0.79,
+          "max": 0.81
+        }
+      }
+    },
+    {
+      "name": "2b reopening with afterSeq replays exactly the missed entries, then follows live",
+      "pass": true,
+      "detail": {
+        "afterSeq": 20,
+        "replayedThenLive": [
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "name": "2c Client cancel frame stops the Host generator (no leaked follower)",
+      "pass": true,
+      "detail": {
+        "waitersBefore": 1,
+        "waitersAfter": 0
+      }
+    },
+    {
+      "name": "3 a plugin-defined Cordis event is NOT forwarded; only the application allowlist is",
+      "pass": true,
+      "detail": {
+        "forwarded": [
+          "ready",
+          "schedule/changed"
+        ],
+        "allowlistSize": 27,
+        "allowlistHasPluginEvent": false
+      }
+    },
+    {
+      "name": "4a a client plugin can $mount its own namespace at runtime (not in the app assembly)",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "4b unary call returns RemoteResult; plugin error code crosses the wire unchanged",
+      "pass": true,
+      "detail": {
+        "ok": {
+          "ok": true,
+          "value": {
+            "seq": 1
+          }
+        },
+        "badCode": "codexColleagues/bad-message"
+      }
+    },
+    {
+      "name": "4c ctx.remote.$stream reopens after carrier loss; domain cursor resumes with no gap and no duplicate",
+      "pass": true,
+      "detail": {
+        "seqs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "beforeDrop": 6,
+        "generations": [
+          1,
+          2
+        ],
+        "carrierLosses": [
+          "api gateway: Remote stream WebSocket closed"
+        ],
+        "liveLagMs": {
+          "min": 0.58,
+          "max": 0.89
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "production-model-tools-browser",
+  "runId": "44e4db42-e516-499a-a0d2-80b97d74ba28",
+  "at": "2026-10-11T05:36:24.179Z",
+  "pass": false,
+  "checks": [
+    {
+      "name": "one-current-mainView",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "copied-source-matches-current-parent-preset",
+      "pass": false,
+      "detail": {}
+    }
+  ],
+  "browserErrors": [],
+  "acceptance": {
+    "A01": "incomplete",
+    "A03": "not exercised",
+    "A13": "incomplete"
+  },
+  "passMeaning": "Only this invocation’s stated partial scenarios and cleanup; never full A01–A18 acceptance.",
+  "loader": {
+    "productionRegistrations": 1,
+    "factoryMaterialized": true,
+    "applyInvoked": true,
+    "childRegistered": true,
+    "childApplied": true
+  },
+  "cleanup": [],
+  "evidence": {},
+  "failure": {
+    "code": "CHECK_FAILED",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "ids": {
+    "parentSha256": null,
+    "standbySha256": null,
+    "presetSha256": "d9078ab7a9406ce635f5e33706405752ccf8c9bb965f48bc5a52377f4ccd2ebe",
+    "sourcePresetSha256": "fe6d3468cf5c74d8ec2a95b40f2e05338c37a4202f8fad692d2b64a9cf9b468a",
+    "workspaceSha256": null
+  }
+}

@@ -1,0 +1,629 @@
+{
+  "at": "2026-10-10T20:09:35.800Z",
+  "tag": "dsh-v0.2.0-rc.2",
+  "scope": "isolated-official-runtime-core-semantics",
+  "actualDesktopContext": false,
+  "actualUserArchive": false,
+  "syntheticOnly": true,
+  "runtime": "/tmp/dsh-standby-dev/runtime",
+  "sources": [
+    {
+      "path": "packages/workspace/workspace/src/index.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/workspace/workspace/src/index.ts",
+      "sha256": "6130c03aee1809e193c278e69fdea37c2c840dbc1550f5ca9b183bf6319292df",
+      "signatures": [
+        {
+          "line": 60,
+          "text": "* `workspace/session-activity` listener reported active. Nothing was written;"
+        },
+        {
+          "line": 110,
+          "text": "readonly stopActivity?: boolean"
+        },
+        {
+          "line": 129,
+          "text": "'workspace/session-activity'("
+        },
+        {
+          "line": 135,
+          "text": "* `stopActivity`; the archive set is durable when this dispatches. Each"
+        },
+        {
+          "line": 147,
+          "text": "'workspace/session-stop'(request: SessionActivityRequest): Promise<void> | void"
+        },
+        {
+          "line": 331,
+          "text": "await this.setState({ ...state, workspaceIds })"
+        },
+        {
+          "line": 342,
+          "text": "get archivedSessionIds(): readonly SessionId[] {"
+        },
+        {
+          "line": 349,
+          "text": "* Without `stopActivity` the session must also be inactive: the"
+        },
+        {
+          "line": 350,
+          "text": "* `workspace/session-activity` waterfall is asked once, and any reported"
+        },
+        {
+          "line": 352,
+          "text": "* is written. With `stopActivity` the archive is written without an"
+        },
+        {
+          "line": 353,
+          "text": "* activity check, and the `workspace/session-stop` providers are then asked"
+        },
+        {
+          "line": 361,
+          "text": "* @returns resolution after durability and, with `stopActivity`, after every stop request was issued."
+        },
+        {
+          "line": 363,
+          "text": "archiveSession(sessionId: SessionId, options: ArchiveSessionOptions = {}): Promise<void> {"
+        },
+        {
+          "line": 371,
+          "text": "if (options.stopActivity !== true) {"
+        },
+        {
+          "line": 373,
+          "text": "'workspace/session-activity', { sessionId }, () => Promise.resolve([]),"
+        },
+        {
+          "line": 378,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 383,
+          "text": "if (options.stopActivity === true) await this.stopSessionActivity(sessionId)"
+        },
+        {
+          "line": 397,
+          "text": "unarchiveSession(sessionId: SessionId): Promise<void> {"
+        },
+        {
+          "line": 403,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 438,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 459,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 482,
+          "text": "await this.ctx.parallel('workspace/session-stop', { sessionId })"
+        },
+        {
+          "line": 532,
+          "text": "await this.setState(pendingState)"
+        },
+        {
+          "line": 542,
+          "text": "await this.setState(state)"
+        },
+        {
+          "line": 553,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 571,
+          "text": "await this.setState(state)"
+        },
+        {
+          "line": 593,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 603,
+          "text": "await this.setState(state)"
+        },
+        {
+          "line": 617,
+          "text": "await this.setState(nextState)"
+        },
+        {
+          "line": 645,
+          "text": "await this.setState({ ...state, pendingMutation: undefined })"
+        },
+        {
+          "line": 727,
+          "text": "await this.setState({"
+        },
+        {
+          "line": 734,
+          "text": "await this.setState({"
+        }
+      ]
+    },
+    {
+      "path": "packages/workspace/workspace/src/spec.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/workspace/workspace/src/spec.ts",
+      "sha256": "5066b6bd70c579cd84c2e3bfc16e0262483d0bcffbb269ea0b1b1a3ca2ad6b41",
+      "signatures": []
+    },
+    {
+      "path": "packages/workspace/workspace/tests/workspace.spec.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/workspace/workspace/tests/workspace.spec.ts",
+      "sha256": "9190e0b59932820774399c3d2d71a320405888adb8c9f915b939a0d881aac92f",
+      "signatures": [
+        {
+          "line": 71,
+          "text": "ctx.on('domain/changed', (change) => { changes.push(change) })"
+        },
+        {
+          "line": 918,
+          "text": "await result.registry.archiveSession(SessionId('gone'))"
+        },
+        {
+          "line": 925,
+          "text": "await result.registry.archiveSession(SessionId('gone'))"
+        },
+        {
+          "line": 930,
+          "text": "await result.registry.archiveSession(SessionId('kept'))"
+        },
+        {
+          "line": 941,
+          "text": "await result.registry.archiveSession(SessionId('stray'))"
+        },
+        {
+          "line": 942,
+          "text": "await result.registry.archiveSession(SessionId('live-only'))"
+        },
+        {
+          "line": 945,
+          "text": "await expect(result.registry.archiveSession(SessionId('ghost')))"
+        },
+        {
+          "line": 955,
+          "text": "await expect(result.registry.archiveSession(SessionId('unlisted')))"
+        },
+        {
+          "line": 964,
+          "text": "result.ctx.on('workspace/session-activity', async ({ sessionId }, next) => {"
+        },
+        {
+          "line": 972,
+          "text": "await expect(result.registry.archiveSession(SessionId('busy'))).rejects.toMatchObject({"
+        },
+        {
+          "line": 981,
+          "text": "await result.registry.archiveSession(SessionId('quiet'))"
+        },
+        {
+          "line": 986,
+          "text": "await result.registry.archiveSession(SessionId('quiet'))"
+        },
+        {
+          "line": 990,
+          "text": "it('with stopActivity, writes the archive and then asks providers to stop, even when one of them fails', async () => {"
+        },
+        {
+          "line": 994,
+          "text": "result.ctx.on('workspace/session-activity', async ({ sessionId }, next) => {"
+        },
+        {
+          "line": 998,
+          "text": "result.ctx.on('workspace/session-stop', ({ sessionId }) => { order.push(`stop:${sessionId}`) })"
+        },
+        {
+          "line": 999,
+          "text": "result.ctx.on('workspace/session-stop', () => { throw new Error('job kill exploded') })"
+        },
+        {
+          "line": 1000,
+          "text": "result.ctx.on('domain/changed', (change) => { if (change.table === '') order.push('write') })"
+        },
+        {
+          "line": 1003,
+          "text": "await result.registry.archiveSession(SessionId('busy'), { stopActivity: true })"
+        },
+        {
+          "line": 1014,
+          "text": "await result.registry.archiveSession(SessionId('busy'), { stopActivity: true })"
+        },
+        {
+          "line": 1017,
+          "text": "await expect(result.registry.archiveSession(SessionId('ghost'), { stopActivity: true }))"
+        },
+        {
+          "line": 1026,
+          "text": "result.ctx.on('workspace/session-activity', ({ sessionId }, next) => {"
+        },
+        {
+          "line": 1030,
+          "text": "await expect(result.registry.archiveSession(SessionId('ghost')))"
+        },
+        {
+          "line": 1034,
+          "text": "await result.registry.archiveSession(SessionId('known'))"
+        },
+        {
+          "line": 1043,
+          "text": "await first.registry.archiveSession(SessionId('s1'))"
+        },
+        {
+          "line": 1068,
+          "text": "await result.registry.archiveSession(SessionId('one'))"
+        },
+        {
+          "line": 1069,
+          "text": "await result.registry.archiveSession(SessionId('two'))"
+        },
+        {
+          "line": 1070,
+          "text": "await result.registry.archiveSession(SessionId('three'))"
+        },
+        {
+          "line": 1073,
+          "text": "await result.registry.unarchiveSession(SessionId('two'))"
+        },
+        {
+          "line": 1081,
+          "text": "await result.registry.unarchiveSession(SessionId('two'))"
+        },
+        {
+          "line": 1086,
+          "text": "await result.registry.unarchiveSession(SessionId('never-archived'))"
+        },
+        {
+          "line": 1094,
+          "text": "await result.registry.archiveSession(SessionId('vanished'))"
+        },
+        {
+          "line": 1101,
+          "text": "await expect(result.registry.unarchiveSession(SessionId('vanished'))).resolves.toBeUndefined()"
+        },
+        {
+          "line": 1111,
+          "text": "await first.registry.archiveSession(SessionId('kept'))"
+        },
+        {
+          "line": 1112,
+          "text": "await first.registry.archiveSession(SessionId('restored'))"
+        },
+        {
+          "line": 1113,
+          "text": "await first.registry.unarchiveSession(SessionId('restored'))"
+        },
+        {
+          "line": 1152,
+          "text": "await result.registry.archiveSession(SessionId('stored'))"
+        },
+        {
+          "line": 1177,
+          "text": "await result.registry.archiveSession(SessionId('s1'))"
+        },
+        {
+          "line": 1318,
+          "text": "if (kind === 'archived') await h.registry.archiveSession(history.id)"
+        }
+      ]
+    },
+    {
+      "path": "packages/storage/storage-domain/src/domain.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/storage/storage-domain/src/domain.ts",
+      "sha256": "e9801b98454e45c530ea90293e6aaf3cba2d532ddf751a7e869fbe2524b12958",
+      "signatures": [
+        {
+          "line": 5,
+          "text": "* FIRST, then mutates memory, then emits `domain/changed` — a rejected"
+        },
+        {
+          "line": 129,
+          "text": "/** Emit `domain/changed` for one durably landed write. */"
+        },
+        {
+          "line": 157,
+          "text": "* @param ctx - Context that carries `domain/changed` emissions."
+        },
+        {
+          "line": 195,
+          "text": "await this.unit.setGlobal(value)"
+        },
+        {
+          "line": 253,
+          "text": "this.ctx.emit('domain/changed', change)"
+        },
+        {
+          "line": 259,
+          "text": "this.ctx.logger.warn(`domain '${this.name}': domain/changed listener failed: ${String(error)}`)"
+        }
+      ]
+    },
+    {
+      "path": "packages/storage/storage-json/src/atomic.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/storage/storage-json/src/atomic.ts",
+      "sha256": "ccb2372d1b78fb7c5b00f688435519ea7a44a700e2a206c4df3fb58c1ac54d72",
+      "signatures": [
+        {
+          "line": 30,
+          "text": "await handle.sync()"
+        },
+        {
+          "line": 35,
+          "text": "await fsyncDirectory(dirname(path))"
+        },
+        {
+          "line": 44,
+          "text": "async function fsyncDirectory(path: string): Promise<void> {"
+        },
+        {
+          "line": 48,
+          "text": "await handle.sync()"
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "name": "@deepseek-ai/cordis",
+      "version": "4.0.4",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entrySha256": "6a9394c0877ff45218818c6e815edd038f8057e1a1deb390a8d43ec81c57691e"
+    },
+    {
+      "name": "@deepseek-ai/dsh-workspace",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./types": {
+          "types": "./lib/types/types.d.ts",
+          "default": "./lib/types/types.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entrySha256": "a33af459cfc7af29dd17412443a63655fd5037dd348b0dec20a413ce60c6c8bc"
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entrySha256": "1289574c24ecfa5b134e2750d578c00ae59654de7d00133e117c4cc34095f3a3"
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-domain",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entrySha256": "e536ba09b7ccc0f10bb54818dfe44454374e5cbf7aeba140b216ba1ca2e87517"
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-json",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entrySha256": "0a6b75d5569db3379edd93e863570170e1f4121b6c9fabd856f5b476cffe8df4"
+    },
+    {
+      "name": "@deepseek-ai/dsh-session",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./types": {
+          "types": "./lib/types/types.d.ts",
+          "default": "./lib/types/types.js"
+        },
+        "./fork": {
+          "types": "./lib/types/fork.d.ts",
+          "default": "./lib/types/fork.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json",
+        "./surface": {
+          "types": "./lib/types/surface.d.ts",
+          "default": "./lib/types/surface.js"
+        }
+      },
+      "entrySha256": "87ea85e2fb5318bf1f826db9a1c88c1b26d3ea328027a7f32b211880c4d62b9d"
+    }
+  ],
+  "checks": [
+    {
+      "name": "@deepseek-ai/cordis fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "@deepseek-ai/dsh-workspace fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-domain fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "@deepseek-ai/dsh-storage-json fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "@deepseek-ai/dsh-session fixed version",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "WorkspaceRegistry is public export",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "archive getter is array",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "minimal getter and hook integration register/dispose",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "unreported standby activity does not veto default archive",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "default archive persists and dispatches no stop",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "stopActivity hook sees disk and getter already archived",
+      "pass": true,
+      "detail": {
+        "stopEvidence": [
+          {
+            "session": 1,
+            "getterAlreadyArchived": true,
+            "diskAlreadyArchived": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "repeated archive is idempotent without another stop/write",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "unknown synthetic session rejects",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "unarchive persists and does not stop",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "silent default archive freezes and stops synthetic worker by periodic getter check",
+      "pass": true,
+      "detail": {
+        "archiveCheckIntervalMs": 1000,
+        "observedDelayMs": 992.5039159999997,
+        "schedulingAllowanceMs": 100,
+        "ticks": 1,
+        "worker": {
+          "running": false,
+          "frozen": true,
+          "queuePaused": true,
+          "stops": 1,
+          "emittedEvents": 0
+        }
+      }
+    },
+    {
+      "name": "archived parent rejects synthetic writes and turn dispatch",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "unarchive unfreezes with queue still paused",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "archive survives official Registry restart",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "timeline": [
+    {
+      "event": "domain/changed",
+      "archivedCount": 1
+    },
+    {
+      "event": "domain/changed",
+      "archivedCount": 2
+    },
+    {
+      "event": "stop-hook",
+      "session": 1,
+      "getterAlreadyArchived": true,
+      "diskAlreadyArchived": true
+    },
+    {
+      "event": "domain/changed",
+      "archivedCount": 1
+    },
+    {
+      "event": "domain/changed",
+      "archivedCount": 2
+    },
+    {
+      "event": "domain/changed",
+      "archivedCount": 1
+    }
+  ],
+  "pass": true,
+  "limitations": [
+    "Not actual Desktop plugin context; real getter and stop-hook delivery require parent integration and later acceptance.",
+    "Header-only sessionPersistence peer is synthetic; official WorkspaceRegistry, DomainFacility, Storage and JSON backend are real.",
+    "Stopped work is a synthetic state counter; no Codex process or real running turn is claimed stopped.",
+    "No dedicated workspace archive-change event; public domain/changed exists at storage-domain level. Polling the getter avoids requiring that coupling.",
+    "Event-batch checks alone cannot bound a silent active turn; an independent timer is needed at archiveCheckIntervalMs.",
+    "Default archive remains subject to other official activity providers; standby not reporting activity adds no veto."
+  ],
+  "syntheticRoot": "/tmp/dsh-standby-dev/lifecycle-synthetic-1GRJ7I",
+  "headerOnlyPersistenceListCalls": 2
+}

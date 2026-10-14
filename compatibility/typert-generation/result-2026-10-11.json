@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-11",
+  "targetDesktop": "0.2.0-rc.2",
+  "sourceTag": "dsh-v0.2.0-rc.2",
+  "generator": "@deepseek-ai/dsh-typert-generator@0.2.0-rc.2",
+  "command": "node compatibility/typert-generation/run.mjs /tmp/dsh-standby-dev/typert-probe-final",
+  "cleanWorkspace": true,
+  "exitCode": 0,
+  "package": "dsh-codex-standby-desktop-probe",
+  "namespace": "codexStandbyProbe",
+  "projects": ["probe", "protocol-types", "agent-types", "session-types"],
+  "dependencyRegistration": {
+    "protocol": "Exact tagged protocol source copied into build-only packages/protocol-types, aggregate paths point to source; runtime remains exact npm public package.",
+    "agentSession": "Exact npm Agent/Session declaration trees copied into build-only projects under packages; export paths remapped to declaration directory, aggregate paths point to public entries.",
+    "installedDependenciesPatched": false
+  },
+  "checks": {
+    "strictHostSourceTypecheck": true,
+    "strictConsumerTypecheck": true,
+    "skipLibCheck": true,
+    "generatedHostRuntimeImport": true,
+    "generatedClientRuntimeImport": true,
+    "generatedPackagePublicExports": [".", "./types", "./typert", "./remote"],
+    "hostExport": "TYPERT",
+    "clientExport": "TYPERT_REMOTE"
+  },
+  "methods": {
+    "ping": "Promise<RemoteResult<string>>",
+    "events": "events(agentId: SessionId, afterSeq: number, signal?: AbortSignal): RemoteStreamHandle<StandbyProbeEvent, never>",
+    "ticks": "ticks(afterSeq: number, signal?: AbortSignal): RemoteStreamHandle<StandbyProbeEvent, never>; synthetic two events",
+    "reply": "reply(requestId: string, decision: 'decline'): Promise<RemoteResult<string>>; requires invocation and peer === connection.operator; synthetic-pending only; no command executes"
+  },
+  "generatedFiles": ["lib/typert.host.js", "lib/typert.host.d.ts", "lib/typert.remote-client.js", "lib/typert.remote-client.d.ts"],
+  "artifactRoot": "/tmp/dsh-standby-dev/typert-probe-final/packages/probe",
+  "initialDesktopConsumptionRoot": "/tmp/dsh-standby-dev/typert-probe/packages/probe",
+  "failedAttempts": [
+    {"approach": "Remote() decorator", "failure": "TS2554/TS1241; official API uses @Remote or @Remote(options)"},
+    {"approach": "Only target package project; protocol external npm dependency", "failure": "Publishes Remote artifacts but has no Remote methods; protocol symbol identity needs registered workspace or ambient owner"},
+    {"approach": "Protocol registered as emitted lib/types declarations", "failure": "Generator maps exports to src; undefined symbol flags crash"},
+    {"approach": "Protocol registered tagged source, Agent external", "failure": "Lookup wire types must be named public types; register SessionId then Agent ownership"},
+    {"approach": "Bare Remote for AsyncIterable", "failure": "Remote boundary contains a symbol-keyed property; explicit mode: stream fixes it"},
+    {"approach": "for-await payload as RemoteResult", "failure": "Consumer TS2339; stream yields validated StandbyProbeEvent directly"},
+    {"approach": "Host-only Context.remote access", "failure": "Context remote property requires Client API augmentation; this experiment checks TypertRemoteNamespace directly"}
+  ],
+  "limitations": [
+    "No Desktop loading or UI mounting is covered by this generator experiment; parent performs a separate real Desktop probe.",
+    "skipLibCheck skips dependency declaration validation; authored probe and generated consumer signatures use strict mode.",
+    "Trusted installed plugins can invoke local Gateway as operator; invocation/operator check is appropriate only when trusted installed plugins are outside adversarial scope.",
+    "Protocol source download requires gh and access to the exact tagged upstream repository; npm dependencies require registry access."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "production-desktop-lifecycle-host",
+  "at": "2026-10-11T05:58:01.697Z",
+  "cancelled": false,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-desktop-lifecycle",
+    "pass": true,
+    "checks": 29,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-lifecycle-2026-10-11T05-58-01-689Z-b8518b51-e991-483b-9584-0d9613f68fb9.json"
+  },
+  "stdoutBytes": 244,
+  "stderrBytes": 0,
+  "stdoutSha256": "df361b9177b2c31d054d7fe99a4ed4988fa2fdc2ccc630b8e35e2bfbbd1b8372",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

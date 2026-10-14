@@ -1,0 +1,202 @@
+{
+  "kind": "production-generated-rpc-synthetic-parents",
+  "runId": "a088b3a8-8508-43ca-9bd6-34356c205257",
+  "at": "2026-10-11T05:36:31.080Z",
+  "productionLoaderId": "dsh-codex-standby/client",
+  "pass": true,
+  "passMeaning": "Only this invocation’s partial A12 and A14 checks plus cleanup; not full A12 or A01–A18 acceptance.",
+  "acceptance": {
+    "A12": "partial passed: distinct real parents; five ownership denials; critical state/output/events unchanged. Fake Agent identity, real pending approval, and full A12 remain untested",
+    "A14": "passed: create/send replay identical receipts, changed payload conflict, exact message/turn counts and original thread"
+  },
+  "checks": [
+    {
+      "name": "one-current-mainView",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "current-parent-in-one-registered-workspace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "continuation-same-workspace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "continuation-unique-parent-A",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "continuation-unique-parent-B",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "continuation-unique-existing-standby",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "continuation-two-completed-turns-safe-idle",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "A12-cross-parent-status-denied",
+      "pass": true,
+      "detail": {
+        "code": "codexStandby/ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "A12-status-state-unchanged",
+      "pass": true,
+      "detail": {
+        "revisionUnchanged": true,
+        "executionUnchanged": true,
+        "queueUnchanged": true,
+        "messagesUnchanged": true,
+        "approvalsUnchanged": true,
+        "outcomesUnchanged": true,
+        "foreignRequestAccepted": false
+      }
+    },
+    {
+      "name": "A12-cross-parent-output-denied",
+      "pass": true,
+      "detail": {
+        "code": "codexStandby/ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "A12-output-state-unchanged",
+      "pass": true,
+      "detail": {
+        "revisionUnchanged": true,
+        "executionUnchanged": true,
+        "queueUnchanged": true,
+        "messagesUnchanged": true,
+        "approvalsUnchanged": true,
+        "outcomesUnchanged": true,
+        "foreignRequestAccepted": false
+      }
+    },
+    {
+      "name": "A12-cross-parent-send-denied",
+      "pass": true,
+      "detail": {
+        "code": "codexStandby/ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "A12-send-state-unchanged",
+      "pass": true,
+      "detail": {
+        "revisionUnchanged": true,
+        "executionUnchanged": true,
+        "queueUnchanged": true,
+        "messagesUnchanged": true,
+        "approvalsUnchanged": true,
+        "outcomesUnchanged": true,
+        "foreignRequestAccepted": false
+      }
+    },
+    {
+      "name": "A12-cross-parent-stop-denied",
+      "pass": true,
+      "detail": {
+        "code": "codexStandby/ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "A12-stop-state-unchanged",
+      "pass": true,
+      "detail": {
+        "revisionUnchanged": true,
+        "executionUnchanged": true,
+        "queueUnchanged": true,
+        "messagesUnchanged": true,
+        "approvalsUnchanged": true,
+        "outcomesUnchanged": true,
+        "foreignRequestAccepted": false
+      }
+    },
+    {
+      "name": "A12-cross-parent-approve-denied",
+      "pass": true,
+      "detail": {
+        "code": "codexStandby/ACCESS_DENIED"
+      }
+    },
+    {
+      "name": "A12-approve-state-unchanged",
+      "pass": true,
+      "detail": {
+        "revisionUnchanged": true,
+        "executionUnchanged": true,
+        "queueUnchanged": true,
+        "messagesUnchanged": true,
+        "approvalsUnchanged": true,
+        "outcomesUnchanged": true,
+        "foreignRequestAccepted": false
+      }
+    },
+    {
+      "name": "A12-output-and-events-unchanged",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic-turns-no-tools-observed",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "A12-foreign-parent-list-empty",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "current-mainView-unchanged",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "browserErrors": [],
+  "loader": {
+    "productionRegistrations": 1,
+    "factoryMaterialized": true,
+    "applyInvoked": true,
+    "childRegistered": true,
+    "childApplied": true
+  },
+  "continuation": {
+    "sourceRunId": "d98251b7-ec2c-4a51-9e3d-accbcbcbf4d6",
+    "createSendReplayed": false
+  },
+  "cleanup": [
+    {
+      "action": "standby-archive",
+      "pass": true,
+      "standbySha256": "74133edf8f9001bf824fc7218c663c1acdaef612b4e11f0b1ae05b70abdd2ff0"
+    },
+    {
+      "action": "parent-A-archive",
+      "pass": true
+    },
+    {
+      "action": "parent-B-archive",
+      "pass": true
+    }
+  ],
+  "ids": {
+    "parentASha256": "a380b9e46b08a58ebbeaeee789d65aa78ec093d0bf4da7b52b1f1600dc80feee",
+    "parentBSha256": "ddf74891a8c379e720912df58065faa10e86f0bb2d46b4daf37d26a2d6c15eaa",
+    "standbySha256": "74133edf8f9001bf824fc7218c663c1acdaef612b4e11f0b1ae05b70abdd2ff0",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072"
+  }
+}

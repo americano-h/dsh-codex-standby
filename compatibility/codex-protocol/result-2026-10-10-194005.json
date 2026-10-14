@@ -1,0 +1,426 @@
+{
+  "at": "2026-10-10T19:40:05.636Z",
+  "scope": "Official app.asar runtime in standalone Cordis Context; NOT real Desktop",
+  "codexVersion": "0.153.4",
+  "nativeAuth": "untouched; no credential reads or writes",
+  "markerSha256": "d105af4e0aaa1f316ae2f15c817ea0815668524596f9f4c2d79a06fbbf7259a8",
+  "experimentalApi": false,
+  "requests": [
+    {
+      "process": 1,
+      "method": "initialize",
+      "paramKeys": [
+        "clientInfo",
+        "capabilities"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ],
+        "userAgent": "dsh_codex_standby_g0/0.153.4 (Mac OS 26.6.2; arm64) dumb (dsh_codex_standby_g0; 0.1.0)"
+      }
+    },
+    {
+      "process": 1,
+      "method": "initialized",
+      "kind": "notification",
+      "paramKeys": []
+    },
+    {
+      "process": 1,
+      "method": "thread/read",
+      "paramKeys": [
+        "threadId",
+        "includeTurns"
+      ],
+      "experimentalApi": false,
+      "error": {
+        "name": "JsonRpcResponseError",
+        "code": -32600,
+        "messageHash": "d920d7822980fc02cf2f3db77dd176c96be4f229a27340df9ac74716aba02178"
+      }
+    },
+    {
+      "process": 1,
+      "method": "thread/start",
+      "paramKeys": [
+        "cwd",
+        "ephemeral",
+        "approvalPolicy",
+        "sandbox",
+        "developerInstructions"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "threadId": "thread:131ebc7e0e2aaaf3",
+        "ephemeral": false,
+        "model": "gpt-6-astra",
+        "modelProvider": "openai",
+        "approvalPolicy": "never",
+        "sandboxPolicy": {
+          "type": "readOnly",
+          "networkAccess": false
+        },
+        "threadKeys": [
+          "id",
+          "extra",
+          "sessionId",
+          "forkedFromId",
+          "parentThreadId",
+          "preview",
+          "ephemeral",
+          "section",
+          "sectionEnteredAt",
+          "projectId",
+          "historyMode",
+          "modelProvider",
+          "model",
+          "reasoningEffort",
+          "createdAt",
+          "updatedAt",
+          "recencyAt",
+          "status",
+          "path",
+          "cwd",
+          "cliVersion",
+          "source",
+          "canAcceptDirectInput",
+          "threadSource",
+          "agentNickname",
+          "agentRole",
+          "gitInfo",
+          "name",
+          "turns"
+        ]
+      }
+    },
+    {
+      "process": 1,
+      "method": "turn/start",
+      "paramKeys": [
+        "threadId",
+        "input"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "turnId": "turn:ac8fd0ce5ec6ede1",
+        "status": "inProgress",
+        "keys": [
+          "id",
+          "items",
+          "itemsView",
+          "status",
+          "error",
+          "startedAt",
+          "completedAt",
+          "durationMs"
+        ]
+      }
+    },
+    {
+      "process": 1,
+      "method": "turn/steer",
+      "paramKeys": [
+        "threadId",
+        "expectedTurnId",
+        "input"
+      ],
+      "experimentalApi": false,
+      "error": {
+        "name": "JsonRpcResponseError",
+        "code": -32600,
+        "messageHash": "ada308a7ff9f651a79bbcddbea910d56eabe3f2a76737c55078d142e1db2e08e"
+      }
+    },
+    {
+      "process": 1,
+      "method": "turn/interrupt",
+      "paramKeys": [
+        "threadId",
+        "turnId"
+      ],
+      "experimentalApi": false,
+      "error": {
+        "name": "JsonRpcResponseError",
+        "code": -32600,
+        "messageHash": "c0fdff4258d218f6aacdd772ef35482daa1c76e08275ebb6924d7329c57eee3e"
+      }
+    },
+    {
+      "process": 2,
+      "method": "initialize",
+      "paramKeys": [
+        "clientInfo",
+        "capabilities"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ],
+        "userAgent": "dsh_codex_standby_g0/0.153.4 (Mac OS 26.6.2; arm64) dumb (dsh_codex_standby_g0; 0.1.0)"
+      }
+    },
+    {
+      "process": 2,
+      "method": "initialized",
+      "kind": "notification",
+      "paramKeys": []
+    },
+    {
+      "process": 2,
+      "method": "thread/read",
+      "paramKeys": [
+        "threadId",
+        "includeTurns"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "threadId": "thread:131ebc7e0e2aaaf3",
+        "turnCount": 1,
+        "threadKeys": [
+          "id",
+          "extra",
+          "sessionId",
+          "forkedFromId",
+          "parentThreadId",
+          "preview",
+          "ephemeral",
+          "section",
+          "sectionEnteredAt",
+          "projectId",
+          "historyMode",
+          "modelProvider",
+          "model",
+          "reasoningEffort",
+          "createdAt",
+          "updatedAt",
+          "recencyAt",
+          "status",
+          "path",
+          "cwd",
+          "cliVersion",
+          "source",
+          "canAcceptDirectInput",
+          "threadSource",
+          "agentNickname",
+          "agentRole",
+          "gitInfo",
+          "name",
+          "turns"
+        ]
+      }
+    },
+    {
+      "process": 2,
+      "method": "thread/resume",
+      "paramKeys": [
+        "threadId",
+        "cwd",
+        "approvalPolicy",
+        "sandbox"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "threadId": "thread:131ebc7e0e2aaaf3",
+        "turnCount": 1,
+        "model": "gpt-6-astra",
+        "keys": [
+          "thread",
+          "model",
+          "modelProvider",
+          "serviceTier",
+          "cwd",
+          "runtimeWorkspaceRoots",
+          "instructionSources",
+          "approvalPolicy",
+          "approvalsReviewer",
+          "sandbox",
+          "activePermissionProfile",
+          "reasoningEffort",
+          "multiAgentMode",
+          "initialTurnsPage",
+          "turnsBackwardsCursor",
+          "itemsBackwardsCursor"
+        ]
+      }
+    },
+    {
+      "process": 2,
+      "method": "turn/start",
+      "paramKeys": [
+        "threadId",
+        "input"
+      ],
+      "experimentalApi": false,
+      "result": {
+        "turnId": "turn:b191aca7369de3fd",
+        "status": "inProgress",
+        "keys": [
+          "id",
+          "items",
+          "itemsView",
+          "status",
+          "error",
+          "startedAt",
+          "completedAt",
+          "durationMs"
+        ]
+      }
+    }
+  ],
+  "events": {
+    "remoteControl/status/changed": 2,
+    "thread/started": 1,
+    "mcpServer/startupStatus/updated": 16,
+    "thread/status/changed": 5,
+    "turn/started": 2,
+    "item/started": 4,
+    "item/completed": 4,
+    "item/agentMessage/delta": 23,
+    "thread/tokenUsage/updated": 2,
+    "account/rateLimits/updated": 2,
+    "turn/completed": 2,
+    "deprecationNotice": 2,
+    "thread/goal/cleared": 1
+  },
+  "serverRequests": [],
+  "processes": [
+    {
+      "number": 1,
+      "terminatedBy": "ctx.subprocess handle.terminate()",
+      "outcome": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "waitForExit": true,
+      "stderrBytes": 0
+    },
+    {
+      "number": 2,
+      "terminatedBy": "ctx.subprocess handle.terminate()",
+      "outcome": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "waitForExit": true,
+      "stderrBytes": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "process 1 handshake",
+      "pass": true,
+      "detail": {
+        "userAgent": "dsh_codex_standby_g0/0.153.4 (Mac OS 26.6.2; arm64) dumb (dsh_codex_standby_g0; 0.1.0)"
+      }
+    },
+    {
+      "name": "thread/read missing-id error",
+      "pass": true,
+      "detail": {
+        "code": -32600
+      }
+    },
+    {
+      "name": "turn turn:ac8fd0ce5ec6ede1 completed",
+      "pass": true,
+      "detail": {
+        "status": "completed",
+        "errorPresent": false
+      }
+    },
+    {
+      "name": "first synthetic response",
+      "pass": true,
+      "detail": {
+        "outputSha256": "1afc73e07986a0444e7c0c6597933b433f4ecd86863ae4754be1cbadbdbc4a53",
+        "matchesStored": true
+      }
+    },
+    {
+      "name": "turn/steer idle error without experimental opt-in",
+      "pass": true,
+      "detail": {
+        "code": -32600
+      }
+    },
+    {
+      "name": "turn/interrupt completed-turn error without experimental opt-in",
+      "pass": true,
+      "detail": {
+        "code": -32600
+      }
+    },
+    {
+      "name": "process 1 managed range exit",
+      "pass": true,
+      "detail": {
+        "exitCode": 0,
+        "signal": null
+      }
+    },
+    {
+      "name": "process 2 handshake",
+      "pass": true,
+      "detail": {
+        "userAgent": "dsh_codex_standby_g0/0.153.4 (Mac OS 26.6.2; arm64) dumb (dsh_codex_standby_g0; 0.1.0)"
+      }
+    },
+    {
+      "name": "disk thread/read same thread",
+      "pass": true,
+      "detail": {
+        "turnCount": 1
+      }
+    },
+    {
+      "name": "disk thread/read contains synthetic first turn",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "thread/resume same thread",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "turn turn:b191aca7369de3fd completed",
+      "pass": true,
+      "detail": {
+        "status": "completed",
+        "errorPresent": false
+      }
+    },
+    {
+      "name": "resumed follow-up recalls marker",
+      "pass": true,
+      "detail": {
+        "outputSha256": "d105af4e0aaa1f316ae2f15c817ea0815668524596f9f4c2d79a06fbbf7259a8",
+        "matchesMarker": true,
+        "markerNotSuppliedInFollowup": true
+      }
+    },
+    {
+      "name": "process 2 managed range exit",
+      "pass": true,
+      "detail": {
+        "exitCode": 0,
+        "signal": null
+      }
+    }
+  ],
+  "maxDecodedNotificationEnvelopeBytes": 825,
+  "rawMaxFrameBytes": null,
+  "rawFrameLimitation": "No extra framing or internal transport instrumentation; count decoded notification envelope only",
+  "threadIdHash": "131ebc7e0e2aaaf338a5ca2926b31d32624c39f7bac68252b9a2065de67f57b0",
+  "realTurnCount": 2,
+  "pass": true
+}

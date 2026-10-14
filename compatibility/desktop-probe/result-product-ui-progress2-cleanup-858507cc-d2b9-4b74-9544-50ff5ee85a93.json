@@ -1,0 +1,104 @@
+{
+  "kind": "production-ui-progress-owned-cleanup",
+  "runId": "858507cc-d2b9-4b74-9544-50ff5ee85a93",
+  "historicalRunId": "b21adfdd-7c40-441d-a190-80e139cf7720",
+  "pass": false,
+  "cleanupOnly": true,
+  "productAcceptancePassed": false,
+  "knownMissingFirstLine": true,
+  "noInference": true,
+  "directIntentInspectionAvailable": false,
+  "hostModuleSha256": "0f0cb8c7117843760139688f9ed4f395fb84238cf486f5b92e4c7d28566e4190",
+  "browserModuleSha256": "8c699fda50dde01c56a13748959a05b3b43e44062196c030bcbc56e028476550",
+  "checks": [
+    {
+      "name": "one-ready-initial-main",
+      "pass": true
+    },
+    {
+      "name": "initial-main-fixed-known-or-owned",
+      "pass": true
+    },
+    {
+      "name": "explicit-known-main-navigation",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-empty-inbox",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-initialization-only-no-native-activity",
+      "pass": true
+    },
+    {
+      "name": "exact-single-owned-standby",
+      "pass": true
+    },
+    {
+      "name": "exact-record-ownership",
+      "pass": true
+    },
+    {
+      "name": "exact-idle-binding-and-revision",
+      "pass": true
+    },
+    {
+      "name": "no-approvals",
+      "pass": true
+    },
+    {
+      "name": "exact-completed-human-message",
+      "pass": true
+    },
+    {
+      "name": "exact-terminal-outcome",
+      "pass": true
+    },
+    {
+      "name": "queue-empty-and-command-literal-bound",
+      "pass": false
+    }
+  ],
+  "operations": [
+    {
+      "method": "session.projections",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.page",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.list",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.status",
+      "mutation": false,
+      "phase": "envelope-received"
+    }
+  ],
+  "evidence": {
+    "initialMainSha256": [
+      "366d6fecc30e86831f0202a7390ace1157b5ff95de25cc92427bbef22b14bcc2"
+    ],
+    "selectedMainSha256": [
+      "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d"
+    ],
+    "parentAsOfSeq": 3
+  },
+  "mutationCount": 0,
+  "navigationCount": 1,
+  "retainedForHuman": true,
+  "pendingCount": 0,
+  "uncertain": false,
+  "failure": {
+    "code": "CHECK_FAILED",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "durationMs": 960
+}

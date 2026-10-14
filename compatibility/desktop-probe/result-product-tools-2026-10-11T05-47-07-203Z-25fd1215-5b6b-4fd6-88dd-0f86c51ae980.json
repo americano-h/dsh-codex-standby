@@ -1,0 +1,151 @@
+{
+  "kind": "production-model-tools-browser",
+  "runId": "25fd1215-5b6b-4fd6-88dd-0f86c51ae980",
+  "at": "2026-10-11T05:46:00.835Z",
+  "pass": false,
+  "checks": [
+    {
+      "name": "one-current-mainView",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "current-parent-one-registered-workspace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "diagnostic-existing-parent-unique",
+      "pass": true,
+      "detail": {
+        "targetSupplied": true,
+        "distinctFromMain": false,
+        "hashMatches": true
+      }
+    },
+    {
+      "name": "diagnostic-existing-preset-matches",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "diagnostic-no-prompt-admission",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "diagnostic-no-standby-created",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-parent-standby-list-empty",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real-model-tool-create-dispatch-and-linked-result",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "only-requested-production-tools-called",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic-parent-turns-terminal",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real-official-tool-dispatch-and-linked-result",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "model-create-receipt-matches-generated-remote-record",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "official-foreground-no-route-overrides",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "official-no-tools-reply-returned-to-parent",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "standby-initial-message-parent-agent-source",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "standby-real-thread-completed-initial-turn",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "standby-idle-all-queued-messages-completed",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "standby-real-command-result-with-eight-progress-lines",
+      "pass": false,
+      "detail": {}
+    }
+  ],
+  "browserErrors": [],
+  "acceptance": {
+    "A01": "incomplete",
+    "A03": "not exercised",
+    "A13": "incomplete"
+  },
+  "passMeaning": "Only this invocation’s stated partial scenarios and cleanup; never full A01–A18 acceptance.",
+  "loader": {
+    "productionRegistrations": 1,
+    "factoryMaterialized": true,
+    "applyInvoked": true,
+    "childRegistered": true,
+    "childApplied": true
+  },
+  "cleanup": [
+    {
+      "action": "synthetic-standbys-archive-current-parent-retained",
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "diagnostic": {
+      "readOnly": true,
+      "asOfSeq": 3,
+      "eventCounts": {
+        "permission/preset": 1,
+        "sandbox/mode": 1,
+        "approval/policy": 1,
+        "subagent/model-selection-policy": 1
+      },
+      "defaultModelPresent": true
+    },
+    "continuation": {
+      "priorAdmissionAbsent": true,
+      "parentReused": true,
+      "standbyCreateReplayed": false
+    }
+  },
+  "failure": {
+    "code": "CHECK_FAILED",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "ids": {
+    "parentSha256": "4cc06783d9433154bdcd152c80ec609be5fdd32130226161c179be78859392b0",
+    "standbySha256": "d5cd52fc7cbc1629ee8254fa02a861bc7ffeff3034498f80033a56789e5d6a14",
+    "presetSha256": "d9078ab7a9406ce635f5e33706405752ccf8c9bb965f48bc5a52377f4ccd2ebe",
+    "sourcePresetSha256": "fe6d3468cf5c74d8ec2a95b40f2e05338c37a4202f8fad692d2b64a9cf9b468a",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072"
+  }
+}

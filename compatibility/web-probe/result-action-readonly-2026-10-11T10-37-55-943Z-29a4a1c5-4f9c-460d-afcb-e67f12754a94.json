@@ -1,0 +1,185 @@
+{
+  "kind": "web-action-readonly",
+  "runId": "29a4a1c5-4f9c-460d-afcb-e67f12754a94",
+  "sceneRunId": "b7bb7506-8817-4a89-bdb5-46a2903a0f8e",
+  "at": "2026-10-11T10:37:54.609Z",
+  "hostModuleSha256": "ac68c8ec39323acb1ccf4333c53ea032c1ad866337229a6a51c4e43de45923ac",
+  "browserModuleSha256": "842d87d36cf9fc2e3a195bf8b580ccc9ca6bedc660d1bc62c8763a20e7d0fc44",
+  "pass": true,
+  "noDomainWrites": true,
+  "steps": [
+    {
+      "id": "public-status",
+      "ok": true,
+      "elapsedMs": 8
+    },
+    {
+      "id": "public-output-all-pages",
+      "ok": true,
+      "elapsedMs": 5
+    },
+    {
+      "id": "public-events-all-pages",
+      "ok": true,
+      "elapsedMs": 6
+    },
+    {
+      "id": "open-panel",
+      "ok": true,
+      "elapsedMs": 42
+    },
+    {
+      "id": "choose-owned-standby",
+      "ok": true,
+      "elapsedMs": 56
+    },
+    {
+      "id": "dom-counts",
+      "ok": true,
+      "elapsedMs": 9
+    },
+    {
+      "id": "current-card-wait",
+      "ok": true,
+      "elapsedMs": 1
+    },
+    {
+      "id": "current-card-open",
+      "ok": true,
+      "elapsedMs": 40
+    },
+    {
+      "id": "current-pre-BEGIN",
+      "ok": true,
+      "elapsedMs": 1
+    },
+    {
+      "id": "ui-command-exact-five-lines",
+      "ok": true,
+      "elapsedMs": 2
+    },
+    {
+      "id": "ui-original-final-answer",
+      "ok": true,
+      "elapsedMs": 2
+    },
+    {
+      "id": "textarea-visible-enabled",
+      "ok": true,
+      "elapsedMs": 2
+    },
+    {
+      "id": "current-delivery-select-steer",
+      "ok": true,
+      "elapsedMs": 4
+    },
+    {
+      "id": "current-relative-form-hint",
+      "ok": true,
+      "elapsedMs": 4
+    },
+    {
+      "id": "current-send-button-state",
+      "ok": true,
+      "elapsedMs": 1
+    }
+  ],
+  "dom": {
+    "ownedRows": 0,
+    "main": 1,
+    "details": 19,
+    "summaries": 19,
+    "commandExact": 1,
+    "commandContains": 5,
+    "card": 1,
+    "pre": 2,
+    "message": 1,
+    "forms": 3,
+    "relativeForm": 1,
+    "delivery": 1,
+    "checkboxes": 3,
+    "send": 1,
+    "commandExactFiveLines": true,
+    "originalFinalAnswerExactCount": 2,
+    "originalFinalAnswerVisible": true,
+    "textareaVisible": true,
+    "textareaEnabled": true,
+    "deliveryHintExact": 1,
+    "relativeFormAfterSelection": 1,
+    "sendDisabled": true
+  },
+  "phase": "current-send-button-state",
+  "ids": {
+    "parentIdSha256": "2200094ae643e0bc85cb856662385c275367b673bb234a77f738daf5272f5a35",
+    "standbyIdSha256": "b67b6d63673ed9c8c639a4a35475b330e98ed835238d43df3bfcfaa53e502a61",
+    "threadIdSha256": "089d582eb8211c7192907b0c928c604e902a4dccafda15297bbe6c6536bd1b88",
+    "turnIdSha256": "f272a0cd63880470d01aee68fcf2ce04088f4a1792222fedce08064c812180f2"
+  },
+  "status": {
+    "execution": "paused",
+    "lifecycle": "active",
+    "sameThread": true,
+    "activeTurn": false,
+    "messageCount": 1,
+    "messageStates": [
+      "completed"
+    ],
+    "pendingApprovalCount": 0,
+    "outcomes": [
+      {
+        "status": "completed",
+        "sameTurn": true
+      }
+    ],
+    "oldAnswerMatched": true
+  },
+  "output": {
+    "complete": true,
+    "partial": false,
+    "error": false,
+    "pageCount": 1,
+    "count": 4,
+    "kinds": [
+      "userMessage",
+      "agentMessage",
+      "commandExecution"
+    ],
+    "commands": [
+      {
+        "completed": true,
+        "truncated": false,
+        "displayMatched": true,
+        "exitCode": 0,
+        "sameTurn": true,
+        "textSha256": "597d7af08158633ab12be5e48565dd5d5ea32d2dc7a61bee025563b0fd676af8",
+        "exactFiveLines": true
+      }
+    ],
+    "oldAnswerPresent": true
+  },
+  "events": {
+    "complete": true,
+    "count": 15,
+    "pageCount": 1,
+    "kinds": [
+      "message.accepted",
+      "tool.activity",
+      "assistant.completed",
+      "assistant.delta",
+      "command.started",
+      "command.output",
+      "command.completed",
+      "turn.terminal"
+    ],
+    "dataTypes": [
+      "other-eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+      "userMessage",
+      "agentMessage",
+      "commandExecution"
+    ],
+    "dataKinds": [
+      "other-eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c"
+    ]
+  },
+  "elapsedMs": 1334
+}

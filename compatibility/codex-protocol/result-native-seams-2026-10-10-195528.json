@@ -1,0 +1,355 @@
+{
+  "at": "2026-10-10T19:55:28.808Z",
+  "tag": "dsh-v0.2.0-rc.2",
+  "scope": "Fixed official source + public exports of extracted app runtime; not a real Desktop tool call",
+  "sources": [
+    {
+      "path": "packages/subagent/subagent/src/index.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/subagent/subagent/src/index.ts",
+      "sha256": "3b895310cece7d2a1c49446d6dd52b29a4b6fc979cd55d09b194640dc199edda",
+      "signatures": []
+    },
+    {
+      "path": "packages/subagent/subagent/src/out-of-process.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/subagent/subagent/src/out-of-process.ts",
+      "sha256": "ffa21a1b0bb7368bb8acbbcbfc6cdc4e79de2fe545c4eb0275d3f598c394f9e9",
+      "signatures": [
+        {
+          "line": 147,
+          "text": "export function resolveChildCwd(prefix: string, configured: string | undefined, parentCwd: string | undefined): string {"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/tools/src/index.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/tools/src/index.ts",
+      "sha256": "9107a2b6447b10c2ecb90429d7c1b80b956759e96d35230af16f5a88f5d3eccd",
+      "signatures": [
+        {
+          "line": 67,
+          "text": "defineTool,"
+        },
+        {
+          "line": 270,
+          "text": "* `defineTool` arguments are exclusive. This metadata is never model-visible."
+        },
+        {
+          "line": 277,
+          "text": "* @param args - parsed arguments; `defineTool` validates before calling."
+        },
+        {
+          "line": 339,
+          "text": "readonly agent?: Agent"
+        },
+        {
+          "line": 351,
+          "text": "readonly signal: AbortSignal"
+        },
+        {
+          "line": 375,
+          "text": "readonly agent?: Agent"
+        },
+        {
+          "line": 790,
+          "text": "readonly signal: AbortSignal"
+        },
+        {
+          "line": 1063,
+          "text": "register(definition: ToolDefinition): () => void {"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/tools/src/schema.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/tools/src/schema.ts",
+      "sha256": "d54459d0ad535ff3375138d40f3b37b39c6994703f1ea6a331df9a97c7e3cd23",
+      "signatures": [
+        {
+          "line": 482,
+          "text": "/** Options for {@link defineTool}. */"
+        },
+        {
+          "line": 489,
+          "text": "readonly parameters: S"
+        },
+        {
+          "line": 491,
+          "text": "readonly output: {"
+        },
+        {
+          "line": 554,
+          "text": "export function defineTool<const S extends ParameterSchemaSpec, const O extends ValueSchemaSpec>("
+        },
+        {
+          "line": 575,
+          "text": "throw new Error(`defineTool(${options.name}): timeoutMs must be a positive finite number`)"
+        },
+        {
+          "line": 584,
+          "text": "output: {"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/agent/src/types.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/agent/src/types.ts",
+      "sha256": "b237d5d00d9b549cc32c7d91e08aaf83004d14d2bfa0179eeebc3fbfe18fed62",
+      "signatures": [
+        {
+          "line": 17,
+          "text": "readonly id: SessionId"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/agent/src/runtime-types.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/agent/src/runtime-types.ts",
+      "sha256": "d0ac3509febb04308eff84bc6c949ff3c736dec9fd9f8d230c5d7fa3455ff204",
+      "signatures": [
+        {
+          "line": 168,
+          "text": "readonly session: Session"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/session/src/types.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/session/src/types.ts",
+      "sha256": "71df05767d4436f7df989a7fe0d634befef54587f1ae63849cc6b28de6921c53",
+      "signatures": [
+        {
+          "line": 101,
+          "text": "readonly id: SessionId"
+        },
+        {
+          "line": 105,
+          "text": "readonly cwd?: string"
+        },
+        {
+          "line": 152,
+          "text": "readonly cwd?: string"
+        }
+      ]
+    },
+    {
+      "path": "packages/boot/app-boot/src/profile-context.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/boot/app-boot/src/profile-context.ts",
+      "sha256": "171261e7f96e51703ae5742c70de4182b42365bbb4ceb09c749c45090d1c7bc4",
+      "signatures": [
+        {
+          "line": 19,
+          "text": "readonly dir: string"
+        },
+        {
+          "line": 35,
+          "text": "profileContext: ProfileContext"
+        }
+      ]
+    },
+    {
+      "path": "packages/boot/app-boot/src/index.ts",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/boot/app-boot/src/index.ts",
+      "sha256": "5460685d13cb1e281d01be4332854d0f493cf395b88c61bba9dc69910045ef9c",
+      "signatures": [
+        {
+          "line": 20,
+          "text": "export { readProfilePatches, resolveTelemetryPatch, type ProfileContext, type ProfilePnpmInvocation } from './profile-context.ts'"
+        }
+      ]
+    },
+    {
+      "path": "packages/core/tools/package.json",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/core/tools/package.json",
+      "sha256": "4304df82765b9a2395bfd00888785404158e47a787e7121371d9d69f4dda6cc4",
+      "signatures": []
+    },
+    {
+      "path": "packages/subagent/subagent/package.json",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/subagent/subagent/package.json",
+      "sha256": "9a3860f6894009c9ae4a03edcc83069c32558522d04268a057d9fe2e34476c82",
+      "signatures": []
+    },
+    {
+      "path": "packages/boot/app-boot/package.json",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/boot/app-boot/package.json",
+      "sha256": "0573fcce8a7d8a6b634ca49c2077801ddabe496c30e3848fd23796b6370efeeb",
+      "signatures": []
+    }
+  ],
+  "packages": [
+    {
+      "name": "@deepseek-ai/dsh-subagent",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./internal": {
+          "types": "./lib/types/internal.d.ts",
+          "default": "./lib/types/internal.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./client": {
+          "types": "./lib/types/client.d.ts",
+          "default": "./lib/types/client.js"
+        },
+        "./typert": {
+          "types": "./lib/typert.host.d.ts",
+          "default": "./lib/typert.host.js"
+        },
+        "./remote": {
+          "types": "./lib/typert.remote-client.d.ts",
+          "default": "./lib/typert.remote-client.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entryHash": "75b50b1c9452a6aeb10d1c859e3f45b05e062ea1fad6ed3bcd9577f2bc912541"
+    },
+    {
+      "name": "@deepseek-ai/dsh-tools",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./types": {
+          "types": "./lib/types/types.d.ts",
+          "default": "./lib/types/types.js"
+        },
+        "./presentation": {
+          "types": "./lib/types/presentation.d.ts",
+          "default": "./lib/types/presentation.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entryHash": "40f47709337c3c205d4e09e647f8588f4977e66f6d52f019b3cc7ef81159d84f"
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./invariant": {
+          "types": "./lib/types/invariant.d.ts",
+          "default": "./lib/invariant.js"
+        },
+        "./types": {
+          "types": "./lib/types/types.d.ts",
+          "default": "./lib/types/types.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entryHash": "7b9aa39474de83115cf890dd7f8904cf0d59df0811cb335ab85565a04f1aac93"
+    },
+    {
+      "name": "@deepseek-ai/dsh-app-boot",
+      "version": "0.2.0-rc.2",
+      "exports": {
+        ".": {
+          "types": "./lib/types/index.d.ts",
+          "default": "./lib/index.js"
+        },
+        "./worker/profile-resolution-bootstrap": {
+          "types": "./lib/types/profile-resolution/worker-bootstrap.d.ts",
+          "default": "./lib/worker/profile-resolution-bootstrap.js"
+        },
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+      },
+      "entryHash": "234db45e1b3f8c683b5bc1f551948b2a2ec52a6468c7b6937725a23f1c0e0d96"
+    }
+  ],
+  "checks": [
+    {
+      "name": "resolveChildCwd public export",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "resolve parent cwd",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "reject missing parent cwd",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "reject relative parent cwd",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "reject nonexistent parent cwd",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "tools public exports",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "DSL parameter root implicit object",
+      "pass": true,
+      "detail": {
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "echo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "echo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DSL valid input body",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "DSL invalid input rejected before body",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "pass": true,
+  "limitations": [
+    "Tool definition executed directly for DSL proof; registry policy chain and actual exec.agent still need real Desktop dispatch",
+    "Agent identity is agent.id / agent.session.header.id, not agent.sessionId",
+    "ProfileContext.dir is public; no verified pluginDataPath getter. Derived persistence path must be specified by design before implementation",
+    "archive hooks and actual array evidence supplied separately by Desktop probe owner"
+  ]
+}

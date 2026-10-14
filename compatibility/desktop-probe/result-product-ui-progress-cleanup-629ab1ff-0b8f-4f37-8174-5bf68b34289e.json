@@ -1,0 +1,219 @@
+{
+  "kind": "production-ui-progress-owned-cleanup",
+  "runId": "629ab1ff-0b8f-4f37-8174-5bf68b34289e",
+  "historicalRunId": "0b134e75-5f6c-47ea-b04d-407754447ae2",
+  "pass": true,
+  "noInference": true,
+  "directIntentInspectionAvailable": false,
+  "hostModuleSha256": "097764202386fde7aef2c0cc845bda2a44ffc236e528b0ddde66e38fae8250f7",
+  "browserModuleSha256": "ba0a368ddbb6442cb8c4826e8fd20a7cc819354868bb7d14c5fb11c331b88278",
+  "checks": [
+    {
+      "name": "one-ready-initial-main",
+      "pass": true
+    },
+    {
+      "name": "initial-main-fixed-known-or-owned",
+      "pass": true
+    },
+    {
+      "name": "explicit-known-main-navigation",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-empty-inbox",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-initialization-only-no-native-activity",
+      "pass": true
+    },
+    {
+      "name": "exact-single-owned-standby",
+      "pass": true
+    },
+    {
+      "name": "exact-record-ownership",
+      "pass": true
+    },
+    {
+      "name": "exact-idle-binding-and-revision",
+      "pass": true
+    },
+    {
+      "name": "no-approvals",
+      "pass": true
+    },
+    {
+      "name": "exact-completed-human-message",
+      "pass": true
+    },
+    {
+      "name": "exact-terminal-outcome",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-empty-inbox",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-initialization-only-no-native-activity",
+      "pass": true
+    },
+    {
+      "name": "exact-single-owned-standby",
+      "pass": true
+    },
+    {
+      "name": "exact-record-ownership",
+      "pass": true
+    },
+    {
+      "name": "exact-idle-binding-and-revision",
+      "pass": true
+    },
+    {
+      "name": "no-approvals",
+      "pass": true
+    },
+    {
+      "name": "exact-completed-human-message",
+      "pass": true
+    },
+    {
+      "name": "exact-terminal-outcome",
+      "pass": true
+    },
+    {
+      "name": "standby-archive-confirmed",
+      "pass": true
+    },
+    {
+      "name": "exact-single-owned-standby",
+      "pass": true
+    },
+    {
+      "name": "exact-record-ownership",
+      "pass": true
+    },
+    {
+      "name": "exact-idle-binding-and-revision",
+      "pass": true
+    },
+    {
+      "name": "no-approvals",
+      "pass": true
+    },
+    {
+      "name": "exact-completed-human-message",
+      "pass": true
+    },
+    {
+      "name": "exact-terminal-outcome",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-empty-inbox",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-initialization-only-no-native-activity",
+      "pass": true
+    },
+    {
+      "name": "owned-parent-archive-confirmed",
+      "pass": true
+    }
+  ],
+  "operations": [
+    {
+      "method": "session.projections",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.page",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.list",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.status",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.projections",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.page",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.list",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.status",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.archive",
+      "mutation": true,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.list",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "codexStandby.status",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.projections",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "session.page",
+      "mutation": false,
+      "phase": "envelope-received"
+    },
+    {
+      "method": "workspace.archiveSession",
+      "mutation": true,
+      "phase": "envelope-received"
+    }
+  ],
+  "evidence": {
+    "initialMainSha256": [
+      "0415488a15e92774b79fb5694a60f49e832a329342d53b366a87145b856cd310"
+    ],
+    "selectedMainSha256": [
+      "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d"
+    ],
+    "parentAsOfSeq": 3,
+    "archivedRevision": 27,
+    "finalMainSha256": [
+      "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d"
+    ]
+  },
+  "mutationCount": 2,
+  "navigationCount": 1,
+  "retainedForHuman": false,
+  "pendingCount": 0,
+  "uncertain": false,
+  "durationMs": 1033
+}

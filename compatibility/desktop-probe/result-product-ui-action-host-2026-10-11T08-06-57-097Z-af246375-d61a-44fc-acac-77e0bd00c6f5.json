@@ -1,0 +1,38 @@
+{
+  "kind": "production-ui-action-host",
+  "runId": "af246375-d61a-44fc-acac-77e0bd00c6f5",
+  "at": "2026-10-11T08:07:42.766Z",
+  "generation": "a01-a04-ui-single-steer-v1",
+  "hostModuleSha256": "e276ad55d5bc26c1fd1c2d740b373761e18b1e629b7fd830f3d301e0e05ab548",
+  "hostLoadedApplySha256": "62607c461fc744b35c74e45dcb98e6d6aa5fb8cfb2a880dc5aa90dc5747e59ee",
+  "argvFlags": {
+    "actions": true,
+    "authorizeActionWrites": true,
+    "preflightOnly": false,
+    "authorizeSteer": true
+  },
+  "configFlags": {
+    "mode": "actions",
+    "preflightOnly": false,
+    "authorizeActionWrites": true,
+    "authorizeSteer": true
+  },
+  "deadlineReached": false,
+  "cancelled": false,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-ui-action",
+    "runId": "b2d620eb-78aa-4d0f-9e42-c7306d46ce58",
+    "pass": false,
+    "checks": 8,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-ui-action-2026-10-11T08-07-42-756Z-b2d620eb-78aa-4d0f-9e42-c7306d46ce58.json"
+  },
+  "stdoutBytes": 283,
+  "stderrBytes": 0,
+  "stdoutSha256": "8026d556ef61c50b846fb053e065ac481556a684c1eccb0902f6252f29a7f184",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-11T03:27:05.048Z",
+  "runId": "476dc191-c56c-4def-b17c-ee3287d438d6",
+  "scope": "production-mount-read-only",
+  "productionLoaderId": "dsh-codex-standby/client",
+  "observation": "public loader factory apply context; generated Remote reads only",
+  "markerSha256": "9a026e4c52828f0ff1364e4e225a3bed476dbcf4c5f3ec3609ba6a41ed8619d0",
+  "checks": [],
+  "phases": [],
+  "browserErrors": [],
+  "pass": false,
+  "passMeaning": "Only the checks exercised by this invocation; never a full A01–A18 acceptance pass",
+  "acceptance": {
+    "A01": "planned: UI-created real command/file-read task; parent-agent delegation separately required",
+    "A02": "planned: same agent/thread two-turn recall",
+    "A03": "partial: human FIFO only; real parent-agent source separately required",
+    "A04": "planned: immediate supplement receipt or explicit race state",
+    "A05": "partial: output, close/reopen and refresh; no forced transport disconnect",
+    "A06": "planned: stop confirmation, paused queue, original-thread continuation",
+    "A07": "not covered: genuine Desktop restart required; refresh is insufficient",
+    "A08": "not covered: three crash timing points require separate harness",
+    "A09": "optional partial: native command approval decline; file approval, parent-ended condition, stale reply and parent-log audit separate",
+    "A10": "not covered: same/different cwd process-capacity/fault isolation harness",
+    "A11": "partial: UI idle archive/restore and original thread; running archive rejection separate",
+    "A12": "not covered: genuine other-parent access-control harness",
+    "A13": "not covered: official plugin co-install and regression audit",
+    "A14": "not covered: same request-id replay/conflict harness",
+    "A15": "not covered: storage and thread failures require separate harness",
+    "A16": "not covered: parent-ended/archive and plugin-reload lifecycle harness",
+    "A17": "not covered: official seam implementation/dependency audit",
+    "A18": "partial: actual production slot mount, reopen/refresh; disconnect recovery/import audit separate"
+  },
+  "failure": {
+    "phase": "mount",
+    "name": "Error",
+    "messageSha256": "1624f11af6974a2d796cb1eefdf3bd1ca5fd8e8f3869652670355c39e5e1682c"
+  },
+  "mountDiagnostic": {
+    "sidebarLabelPresent": false,
+    "panelMounted": true,
+    "productionContextCaptured": false,
+    "mainViewCount": 0,
+    "generatedNamespaceAvailable": false,
+    "visibleStableCodes": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "production-ui-progress-owned-cleanup-host",
+  "nonce": "6255d5aa-6651-44f2-b3aa-3fb60458aaaa",
+  "hostModuleSha256": "0f0cb8c7117843760139688f9ed4f395fb84238cf486f5b92e4c7d28566e4190",
+  "configFlags": {
+    "run": true,
+    "cleanup": true,
+    "selectKnownMain": true,
+    "expectedMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+    "expectedRevision": 24,
+    "expectedExecution": "idle"
+  },
+  "deadlineReached": false,
+  "exited": true,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "summary": {
+    "runId": "858507cc-d2b9-4b74-9544-50ff5ee85a93",
+    "pass": false,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-ui-progress2-cleanup-858507cc-d2b9-4b74-9544-50ff5ee85a93.json"
+  },
+  "stdoutSha256": "da8c264bc5f1561e12fe0902ac074e656ed8413112771370c352fe4eaed7feef",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

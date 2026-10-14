@@ -1,0 +1,42 @@
+{
+  "runId": "74c5d081-cad5-4c19-8704-30c02c2a9065",
+  "sourceRunId": "8437a5ac-126a-4f60-8d92-77a36530ad91",
+  "kind": "web-crash-recovery-host",
+  "case": "before-send",
+  "hostModuleSha256": "b2dfb80d0bb75e0409b124dc24fd54eeadea9981d2935eb215cd2a552dff5ad1",
+  "sourceReceiptSha256": "27948a1e25a03b3ba35b6c2575231ffdadeb90bbc2b6afcec2a81c5eb0c3a57f",
+  "authorizeRecoveryResume": true,
+  "at": "2026-10-11T11-21-56-272Z",
+  "readOnlyPass": true,
+  "resumeRequested": true,
+  "resumePass": true,
+  "scenarioPass": true,
+  "A08": "incomplete; this report covers the configured recovery subset only",
+  "nativeManagedRangeObserved": false,
+  "restartBoundary": "externally established; the source receipt alone does not prove a host restart",
+  "readOnlyJournal": {
+    "sequence": 18,
+    "checksumSha256": "0af3308c2980f896f893ecaf19c3fd1cc74304e0268eecc9d83065b200ee04aa",
+    "execution": "paused",
+    "noNewDispatchIntent": true
+  },
+  "resumeJournal": {
+    "sequence": 30,
+    "checksumSha256": "50db065984ed3a9b841d049e02d30d3d0c27211e7e7248f3b6a38c286c53bb99",
+    "generation": 2,
+    "turnSha256": "59ad0d7f7b054e6395f7d753a452d251f9cb350ee4523e41d8a165e9cab04d7b",
+    "oneNewTurnStart": true,
+    "publicCommitConfirmed": true
+  },
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "browserManagedRangeExited": true,
+  "stdoutBytes": 1138,
+  "stderrBytes": 0,
+  "stdoutSha256": "4658eb4079c9e44f39d02549843ea9a8e6237fc1ecfcbe891a92774b1d6868d0",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sceneRetained": true,
+  "noAutomaticInspectOrResend": true
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "production-restart-host",
+  "mode": "prepare",
+  "checkpointPath": "/private/tmp/dsh-standby-dev/desktop-restart-checkpoints/checkpoint-product-restart-088b6778-c5bf-41e1-9896-df8a8f1c6060.json",
+  "time": "2026-10-11T08-31-48-791Z",
+  "cancelled": true,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-desktop-restart",
+    "mode": "prepare",
+    "pass": false,
+    "phase": "initial",
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-restart-prepare-2026-10-11T08-31-49-531Z-0a618f3d-b08a-4558-835c-0a9005994242.json",
+    "checkpointPath": "/private/tmp/dsh-standby-dev/desktop-restart-checkpoints/checkpoint-product-restart-088b6778-c5bf-41e1-9896-df8a8f1c6060.json"
+  },
+  "stdoutBytes": 417,
+  "stderrBytes": 0,
+  "stdoutSha256": "7b8f36fa0895e2cb2e382aa7c037a71d849f8682ae1901f78705c33cda853f6f",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

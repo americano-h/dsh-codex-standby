@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-10T21:04:10.721Z",
+  "runId": "60420364-36ad-480c-a76f-fcd602dc80c3",
+  "scope": "production-mount-read-only",
+  "productionLoaderId": "dsh-codex-standby/client",
+  "observation": "public loader factory apply context; generated Remote reads only",
+  "markerSha256": "e829ea60ff1053d70d95616eafae6f684e0ec6537e34db5393d1378cafa67f46",
+  "checks": [],
+  "phases": [],
+  "browserErrors": [
+    {
+      "type": "error",
+      "messageSha256": "2dab3b3c098b940436be243827bea41a08b26ae85d473d0d24e77c3ce5af9718"
+    },
+    {
+      "type": "error",
+      "messageSha256": "377ab8b4b5e86078109682c970bd4bbb24606becc5d12a775b80b84e922bbad6"
+    }
+  ],
+  "pass": false,
+  "passMeaning": "Only the checks exercised by this invocation; never a full A01–A18 acceptance pass",
+  "acceptance": {
+    "A01": "planned: UI-created real command/file-read task; parent-agent delegation separately required",
+    "A02": "planned: same agent/thread two-turn recall",
+    "A03": "partial: human FIFO only; real parent-agent source separately required",
+    "A04": "planned: immediate supplement receipt or explicit race state",
+    "A05": "partial: output, close/reopen and refresh; no forced transport disconnect",
+    "A06": "planned: stop confirmation, paused queue, original-thread continuation",
+    "A07": "not covered: genuine Desktop restart required; refresh is insufficient",
+    "A08": "not covered: three crash timing points require separate harness",
+    "A09": "optional partial: native command approval decline; file approval, parent-ended condition, stale reply and parent-log audit separate",
+    "A10": "not covered: same/different cwd process-capacity/fault isolation harness",
+    "A11": "partial: UI idle archive/restore and original thread; running archive rejection separate",
+    "A12": "not covered: genuine other-parent access-control harness",
+    "A13": "not covered: official plugin co-install and regression audit",
+    "A14": "not covered: same request-id replay/conflict harness",
+    "A15": "not covered: storage and thread failures require separate harness",
+    "A16": "not covered: parent-ended/archive and plugin-reload lifecycle harness",
+    "A17": "not covered: official seam implementation/dependency audit",
+    "A18": "partial: actual production slot mount, reopen/refresh; disconnect recovery/import audit separate"
+  },
+  "failure": {
+    "phase": "mount",
+    "name": "TimeoutError",
+    "messageSha256": "9584c96e4a33a81ff4307f07be61310154b1c33e653b85c7e7bd2235a038f0e0"
+  },
+  "mountDiagnostic": {
+    "sidebarLabelPresent": false,
+    "panelMounted": false,
+    "productionContextCaptured": false,
+    "mainViewCount": 0,
+    "generatedNamespaceAvailable": false,
+    "visibleStableCodes": []
+  }
+}

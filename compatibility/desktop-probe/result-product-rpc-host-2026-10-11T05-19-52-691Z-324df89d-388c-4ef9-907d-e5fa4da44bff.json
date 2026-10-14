@@ -1,0 +1,22 @@
+{
+  "kind": "production-generated-rpc-host-wrapper",
+  "runId": "324df89d-388c-4ef9-907d-e5fa4da44bff",
+  "at": "2026-10-11T05:20:38.515Z",
+  "cancelled": false,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-generated-rpc-synthetic-parents",
+    "runId": "d98251b7-ec2c-4a51-9e3d-accbcbcbf4d6",
+    "pass": false,
+    "checks": 12,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-rpc-2026-10-11T05-20-38-505Z-d98251b7-ec2c-4a51-9e3d-accbcbcbf4d6.json"
+  },
+  "stdoutBytes": 300,
+  "stderrBytes": 0,
+  "stdoutSha256": "b4f8e383e461847325b616b98f6b397d3f6c7d97d827094ca40581a64f6fa00c",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

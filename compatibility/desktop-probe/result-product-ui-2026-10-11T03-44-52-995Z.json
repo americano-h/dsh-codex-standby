@@ -1,0 +1,12 @@
+{
+  "kind": "product-desktop-browser",
+  "mode": "smoke",
+  "time": "2026-10-11T03-44-52-995Z",
+  "origin": "http://127.0.0.1:19387",
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "exited": true,
+  "output": "{\"type\":\"standby-product-progress\",\"phase\":\"read-only-generated-list\",\"runId\":\"bf3f2711-5a7b-46aa-9d8b-fca20e45922b\"}\n{\"type\":\"standby-product-result\",\"pass\":true,\"runId\":\"bf3f2711-5a7b-46aa-9d8b-fca20e45922b\",\"resultPath\":\"/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-browser-2026-10-11T03-44-53-134Z-bf3f2711-5a7b-46aa-9d8b-fca20e45922b.json\",\"checks\":[{\"name\":\"production-slot-mounted-and-unique-mainView\",\"pass\":true,\"detail\":{}},{\"name\":\"read-only-generated-list-human-guard-accepted\",\"pass\":true,\"detail\":{\"sameMainView\":true,\"envelopeOk\":true,\"validShape\":true,\"recordCount\":0,\"hasNextPage\":false}}]}\n"
+}

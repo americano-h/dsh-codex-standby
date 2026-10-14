@@ -1,0 +1,3 @@
+- insert:
+    - id: codex-standby-desktop-probe
+      name: dsh-codex-standby-desktop-probe

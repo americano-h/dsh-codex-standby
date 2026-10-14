@@ -1,0 +1,22 @@
+{
+  "kind": "web-ui-action-host",
+  "runId": "e3610dee-9344-4345-bbed-c03a44c9297b",
+  "at": "2026-10-11T10:18:00.572Z",
+  "hostModuleSha256": "84bb007c864a2c1b94eeb1b9d72028f41cbd6bbe2a1aa42c9e30638af4596a70",
+  "deadlineReached": false,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "web-ui-action",
+    "runId": "e3610dee-9344-4345-bbed-c03a44c9297b",
+    "pass": false,
+    "checkCount": 0
+  },
+  "stdoutBytes": 100,
+  "stderrBytes": 0,
+  "stdoutSha256": "d6ccfb5ef25095244214163c22114a57df728f5248d7ce442fcf03cc84e4a0bd",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

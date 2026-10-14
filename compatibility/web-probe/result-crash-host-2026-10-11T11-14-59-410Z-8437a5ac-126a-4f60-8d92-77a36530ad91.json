@@ -1,0 +1,82 @@
+{
+  "kind": "web-crash-host",
+  "runId": "8437a5ac-126a-4f60-8d92-77a36530ad91",
+  "case": "before-send",
+  "at": "2026-10-11T11-14-43-404Z",
+  "hostModuleSha256": "9703c120506583ead98cf7433c17e414eae5b1a828f92635ddce2f9c50ce015c",
+  "cwdSha256": "5b50b36b36cf204c278304c2ea493b1460b3f6ecd10929bde8c6bc0c999b81ae",
+  "scenarioPass": true,
+  "A08": "incomplete: sent-noACK and external restart phase not exercised",
+  "cleanup": {
+    "nativeManagedWaitForExit": "not observable without production changes",
+    "capturedProcessObservation": [
+      {
+        "identitySha256": "c1ae7c4cc00d9ef951bd30cafdb4e2388520aab5204cfe9194433c4b27b84500",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      },
+      {
+        "identitySha256": "b771a89912507fafca4fc9941123ad3f78f9cb773eb0330b48a7e37d2ddb0041",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      },
+      {
+        "identitySha256": "071beb4cac9a415ae420aeb7796b855c51253bb3f98740379e4511b8c6d417f3",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      },
+      {
+        "identitySha256": "58dc9ca5ec5349e5f24421b65bf104cd7f965f1d93d9d4b7e2f4917d49874333",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      },
+      {
+        "identitySha256": "bae8c0d9fc30ca9270776c7152b401dabe78b8590da8e848e203ed35a3519e74",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      },
+      {
+        "identitySha256": "7181cc7010d911b80b5ceced1f1b1db61b5a0a4d8ba5be010e67233d634530e0",
+        "originalIdentityAlive": false,
+        "pidReused": false,
+        "reparented": false
+      }
+    ],
+    "escapedOrUncapturedDescendants": "not proven absent",
+    "capturedIdentitiesGone": true
+  },
+  "injected": {
+    "signal": "SIGKILL",
+    "nativeIdentitySha256": "b771a89912507fafca4fc9941123ad3f78f9cb773eb0330b48a7e37d2ddb0041",
+    "capturedCount": 6,
+    "journalSequence": 15,
+    "journalChecksumSha256": "e7721026883ee6218a73bf4675f7585feb6ea2b102c0b13e76d8ff443d1a0fdb",
+    "operationSha256": null
+  },
+  "postcrashJournal": {
+    "sequence": 16,
+    "checksumSha256": "7716a4ba61c28fb7661967e0b081589668028905d05ea02bcc792cc5b3ba1a1d",
+    "sameDispatchIntent": true
+  },
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "browserManagedRangeExited": true,
+  "browserSummary": {
+    "kind": "web-crash-browser",
+    "scenarioPass": true
+  },
+  "elapsedMs": 16006,
+  "stdoutBytes": 796,
+  "stderrBytes": 0,
+  "stdoutSha256": "e14c87f3a940ea5103e12f44c926ebc9f42bd7e8036dda2be0f577ba6f719625",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "syntheticSceneRetained": true,
+  "restartPhase": "reserved for explicit external execution"
+}

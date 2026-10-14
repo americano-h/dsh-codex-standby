@@ -1,0 +1,66 @@
+{
+  "at": "2026-10-11T03:44:53.134Z",
+  "runId": "bf3f2711-5a7b-46aa-9d8b-fca20e45922b",
+  "scope": "production-mount-read-only",
+  "productionLoaderId": "dsh-codex-standby/client",
+  "observation": "public loader factory apply context; generated Remote reads only",
+  "markerSha256": "aa8d807f6d43feae908eae0e9e826b7674ce3b45603872f8d1e73d9c340f060f",
+  "checks": [
+    {
+      "name": "production-slot-mounted-and-unique-mainView",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "read-only-generated-list-human-guard-accepted",
+      "pass": true,
+      "detail": {
+        "sameMainView": true,
+        "envelopeOk": true,
+        "validShape": true,
+        "recordCount": 0,
+        "hasNextPage": false
+      }
+    }
+  ],
+  "phases": [
+    {
+      "name": "read-only-generated-list",
+      "at": "2026-10-11T03:44:58.870Z"
+    }
+  ],
+  "browserErrors": [],
+  "pass": true,
+  "passMeaning": "Only the checks exercised by this invocation; never a full A01–A18 acceptance pass",
+  "acceptance": {
+    "A01": "not exercised in read-only mode",
+    "A02": "not exercised in read-only mode",
+    "A03": "not exercised in read-only mode",
+    "A04": "not exercised in read-only mode",
+    "A05": "not exercised in read-only mode",
+    "A06": "not exercised in read-only mode",
+    "A07": "not exercised in read-only mode",
+    "A08": "not exercised in read-only mode",
+    "A09": "not exercised in read-only mode",
+    "A10": "not exercised in read-only mode",
+    "A11": "not exercised in read-only mode",
+    "A12": "not exercised in read-only mode",
+    "A13": "not exercised in read-only mode",
+    "A14": "not exercised in read-only mode",
+    "A15": "not exercised in read-only mode",
+    "A16": "not exercised in read-only mode",
+    "A17": "not exercised in read-only mode",
+    "A18": "partial observation: production mount, unique official mainView and real generated list RPC with operator/parent guard accepted"
+  },
+  "authDiagnostic": {
+    "authenticationFailureVisible": false
+  },
+  "parentSha256": "f1f2a728677860100ce89caf696d8db0b91406752e6c040935be4cd6d6904404",
+  "remoteRead": {
+    "sameMainView": true,
+    "envelopeOk": true,
+    "validShape": true,
+    "recordCount": 0,
+    "hasNextPage": false
+  }
+}

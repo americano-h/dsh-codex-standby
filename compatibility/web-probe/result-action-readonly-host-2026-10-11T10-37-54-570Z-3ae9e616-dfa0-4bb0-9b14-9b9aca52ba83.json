@@ -1,0 +1,23 @@
+{
+  "kind": "web-action-readonly-host",
+  "runId": "3ae9e616-dfa0-4bb0-9b14-9b9aca52ba83",
+  "at": "2026-10-11T10:37:56.899Z",
+  "hostModuleSha256": "ac68c8ec39323acb1ccf4333c53ea032c1ad866337229a6a51c4e43de45923ac",
+  "noStandbyWrites": true,
+  "deadlineReached": false,
+  "exited": true,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "summary": {
+    "kind": "web-action-readonly",
+    "pass": true,
+    "runId": "29a4a1c5-4f9c-460d-afcb-e67f12754a94",
+    "checkCount": 15
+  },
+  "stdoutBytes": 106,
+  "stderrBytes": 0,
+  "stdoutSha256": "41568e05ccec69bfed717487cec542b711c040692ec0fb9a237a9cbd841b1622",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

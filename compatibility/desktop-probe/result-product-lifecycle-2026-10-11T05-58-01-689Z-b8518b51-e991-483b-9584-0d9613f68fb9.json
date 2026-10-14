@@ -1,0 +1,212 @@
+{
+  "kind": "production-desktop-lifecycle",
+  "at": "2026-10-11T05:56:41.061Z",
+  "pass": true,
+  "productionLoader": "dsh-codex-standby/client",
+  "runSha256": "de233f1e0f37c9a63006a92eac7a2482c140167718aab4b0bfd0688be6e0f5a9",
+  "passMeaning": "Only the real A02 multi-turn, A06 interrupted-running-command/resume, and A11 idle archive/restore scenarios plus owned cleanup. A11 running archive rejection and full product acceptance remain uncovered.",
+  "confirmationMeaning": "Public interrupted terminal on the original turn, activeTurnId null, execution paused and queuePaused true; private interrupt intent/ACK is not exposed by status.",
+  "acceptance": {
+    "A02": "scenario passed: fresh standby, two real completed turns, marker recalled without resupply on the original thread",
+    "A06": "scenario passed: real sleep command running, original-turn interrupted terminal, queue paused with followup held, explicit queue resume and marker recall on original thread; private intent ACK not exposed",
+    "A11": "scenario passed: idle archive/list visibility, restore paused, original identity/thread and all paginated public history unchanged, real recall after restore. Running archive rejection not exercised"
+  },
+  "checks": [
+    {
+      "name": "one-current-mainView",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "one-registered-current-workspace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-server-minted-parent",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-parent-empty-standby-list",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A02-create",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queued"
+      }
+    },
+    {
+      "name": "A02-first-marker-real-completed",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A02-recall",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queued"
+      }
+    },
+    {
+      "name": "A02-two-distinct-turns-original-thread-marker-recalled",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "A02-no-command-tools",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A06-long-task",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queued"
+      }
+    },
+    {
+      "name": "A06-real-command-observed-running",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A06-queued-followup",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queued"
+      }
+    },
+    {
+      "name": "A06-stop-trigger-still-running-queued-followup",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A06-stop",
+      "pass": true,
+      "detail": {
+        "deliveryState": "stop"
+      }
+    },
+    {
+      "name": "A06-public-terminal-confirmed-queue-paused",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "A06-queued-followup-remains-paused",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A06-resume",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queue"
+      }
+    },
+    {
+      "name": "A06-original-thread-continuation-recalled-marker",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-A11-archive",
+      "pass": true,
+      "detail": {
+        "deliveryState": "archive"
+      }
+    },
+    {
+      "name": "A11-idle-archive-preserves-full-public-history",
+      "pass": true,
+      "detail": {
+        "historySha256": "0e820ece3aa117bbb140715a0ad61978472988dd8c96f557e003f6f3e17081ef"
+      }
+    },
+    {
+      "name": "receipt-A11-restore",
+      "pass": true,
+      "detail": {
+        "deliveryState": "restored"
+      }
+    },
+    {
+      "name": "A11-restore-original-thread-history-still-paused",
+      "pass": true,
+      "detail": {
+        "historySha256": "0e820ece3aa117bbb140715a0ad61978472988dd8c96f557e003f6f3e17081ef"
+      }
+    },
+    {
+      "name": "receipt-A11-restored-recall",
+      "pass": true,
+      "detail": {
+        "deliveryState": "queued"
+      }
+    },
+    {
+      "name": "A11-restored-thread-recalled-marker",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "cleanup-only-receipt-owned-synthetic-standby",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "cleanup-standby-safe-idle",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "receipt-cleanup-owned-standby",
+      "pass": true,
+      "detail": {
+        "deliveryState": "archive"
+      }
+    },
+    {
+      "name": "cleanup-owned-standby-archived",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "cleanup-owned-parent-archive-confirmed",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "owned-standby-archive",
+      "pass": true
+    },
+    {
+      "action": "owned-parent-archive",
+      "pass": true
+    }
+  ],
+  "browserErrors": [],
+  "loader": {
+    "productionRegistrations": 1,
+    "applyInvoked": true,
+    "childApplied": true
+  },
+  "stage": "complete",
+  "humanBlocked": false,
+  "mutationUncertain": false,
+  "ids": {
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072",
+    "parentSha256": "4c3baf997f477731e04202ccb2ca115d67d2b76689fc66580ed82814b366012f",
+    "standbySha256": "8560284213e599616dcceba1c7a10eadd1c642e78efa29754805165d6ff1a056",
+    "threadSha256": "1b74317117e183b72213c9d06403e18a48ae1c192529b8356436e136bf4baed0",
+    "interruptedTurnSha256": "f8d9d3b3099a0a8f83de5a5cda3bdf18f52458f30f5cc1d13d1c245e66e0cff9"
+  },
+  "markerSha256": "f11c08b04efca09f99050b7a456af123935b26565c4051bee11396618e168796"
+}

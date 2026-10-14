@@ -1,0 +1,31 @@
+{
+  "kind": "production-human-approval-host",
+  "invocationId": "c4fb2a62-e1a9-4119-b92b-9ac4410506f5",
+  "at": "2026-10-11T07:56:59.200Z",
+  "mode": "prepare-approval",
+  "pass": false,
+  "humanUiPositive": false,
+  "liveAcceptance": "unverified",
+  "checkpointPath": "/tmp/dsh-standby-dev/desktop-approval-checkpoints/checkpoint-product-human-approval-c4fb2a62-e1a9-4119-b92b-9ac4410506f5.json",
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "summary": {
+    "pass": false,
+    "phase": "initial",
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-human-approval-2026-10-11T07-57-09-801Z-c4fb2a62-e1a9-4119-b92b-9ac4410506f5.json"
+  },
+  "failure": {
+    "code": "HOST_RUN_FAILED",
+    "messageSha256": "5b008a1d0aa032c363ab8cd11aa72a012203902a83df371ab2cd9931ec3154a2"
+  },
+  "exited": true,
+  "cancelled": false,
+  "stdoutBytes": 341,
+  "stderrBytes": 0,
+  "stdoutSha256": "c8bf0ef2ad82a0b3d7245de9bae90d441363dd0f5f52bf537d8031d3ec4327a3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "syntheticResourcesRetained": false,
+  "keepHelperPresetAndProductionPluginAliveUntilManualReview": true
+}

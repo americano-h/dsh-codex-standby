@@ -1,0 +1,39 @@
+{
+  "kind": "production-human-approval-owned-rename",
+  "at": "2026-10-11T08:11:09.803Z",
+  "invocationId": "7edd8f70-3643-4725-aca5-c556067adb70",
+  "pass": true,
+  "checks": [
+    {
+      "name": "private-checkpoint-root",
+      "pass": true
+    },
+    {
+      "name": "private-checkpoint-file",
+      "pass": true
+    },
+    {
+      "name": "exact-ready-checkpoint-and-live-host",
+      "pass": true
+    },
+    {
+      "name": "one-live-owned-parent",
+      "pass": true
+    },
+    {
+      "name": "not-disposed-before-rename",
+      "pass": true
+    },
+    {
+      "name": "accepted-public-title-and-projection-match",
+      "pass": true
+    }
+  ],
+  "parentSha256": "4a9ef80203877504f6b87ea09d679495b506f1997481e967e2aaf73eaf1338f7",
+  "renameAttempted": true,
+  "renameUncertain": false,
+  "sceneMutations": 0,
+  "beforeTitleSha256": "c93b3e992403ec389b24c3bb34a82c1d62211101a8dce105805b85f97994d64b",
+  "acceptedSeq": 26,
+  "title": "A09 审批测试 · 9baea172"
+}

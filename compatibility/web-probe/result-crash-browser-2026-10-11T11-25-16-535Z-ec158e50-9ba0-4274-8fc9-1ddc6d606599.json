@@ -1,0 +1,59 @@
+{
+  "kind": "web-crash-browser",
+  "runId": "ec158e50-9ba0-4274-8fc9-1ddc6d606599",
+  "case": "ack-confirmed",
+  "at": "2026-10-11T11-24-59-588Z",
+  "hostModuleSha256": "9703c120506583ead98cf7433c17e414eae5b1a828f92635ddce2f9c50ce015c",
+  "browserModuleSha256": "fcf9eeefecbfcf314f09e91beffca795b9c9cb7d9b7d1c2564c36eec184a5c68",
+  "scenarioPass": true,
+  "A08": "incomplete: sent-noACK, original-thread reconciliation and external restart not exercised",
+  "checks": [
+    {
+      "name": "pure-text-native-warmup",
+      "pass": true
+    },
+    {
+      "name": "crash-pauses-original-binding",
+      "pass": true
+    },
+    {
+      "name": "no-tool-side-effects-observed",
+      "pass": true
+    },
+    {
+      "name": "no-page-errors",
+      "pass": true
+    }
+  ],
+  "browserErrors": [],
+  "mutationUncertain": false,
+  "phase": "postcrash-observed",
+  "acceptanceScope": "one real native disconnect and bounded public-state observation only",
+  "ids": {
+    "parentIdSha256": "609f8faab0f63ae98681f49d5f7f7f6ec11efe4443af53b585258b4f4e7f2da1",
+    "workspaceIdSha256": "eb0d0fdbc822728f1f0bbcaea1cb2688587addbccae3849e48d4c2503606fdb7",
+    "standbyIdSha256": "0747fe8b38bfed980221e27152855af8095b9f45fdae0eb558f2c67aaf291eed",
+    "threadIdSha256": "2c6c520f43060fc18dfbab8157760a2c3029ac17363462135cb6dc0727a1634d",
+    "turnIdSha256": "0fb80e5f88fc8024e78c07577cd99bf27ec8611c34d46e949f8f6dc883f93dfb",
+    "messageIdSha256": "e6e23e00374981476d310a014108f3d8d4e2ff14d84dd04fb46b19e204b77ab0",
+    "requestIdSha256": "c0740fe7ce0b3b84b5858e09b2a8aea11fe6d8f87a5153c75b376825c56ec83d"
+  },
+  "observed": {
+    "execution": "recovery_required",
+    "queuePaused": true,
+    "generation": 1,
+    "readSamples": 10,
+    "minimumObservationMs": 2000,
+    "noNewMessageOrGeneration": true,
+    "journalProofSeq": 18,
+    "publicRevision": 21
+  },
+  "cleanup": {
+    "capturedIdentitiesGone": true,
+    "nativeManagedRangeObserved": false,
+    "scope": "pre-captured OS identities only; escaped or uncaptured descendants not proven absent"
+  },
+  "elapsedMs": 16947,
+  "sceneRetained": true,
+  "automaticDomainCleanup": false
+}

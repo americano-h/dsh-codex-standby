@@ -1,0 +1,72 @@
+{
+  "version": "0.153.4",
+  "experimentalApi": false,
+  "clientMethods": [
+    "initialize",
+    "thread/start",
+    "thread/resume",
+    "thread/read",
+    "turn/start",
+    "turn/steer",
+    "turn/interrupt"
+  ],
+  "notifications": [
+    "turn/started",
+    "turn/completed",
+    "item/started",
+    "item/completed",
+    "item/agentMessage/delta"
+  ],
+  "serverRequests": [
+    {
+      "method": "item/commandExecution/requestApproval",
+      "policy": "authenticated-human-channel-native-decisions",
+      "denialSchemaCandidate": {
+        "decision": "decline"
+      },
+      "liveObserved": true,
+      "liveEvidence": "../desktop-probe/result-approval-2026-10-10-200845.json",
+      "liveScope": "G0 real Desktop human decline; full product decision/race acceptance pending"
+    },
+    {
+      "method": "item/fileChange/requestApproval",
+      "policy": "authenticated-human-channel-native-decisions",
+      "denialSchemaCandidate": {
+        "decision": "decline"
+      },
+      "liveObserved": true,
+      "liveEvidence": "../desktop-probe/result-approval-2026-10-10-200845.json",
+      "liveScope": "G0 real Desktop human decline; full product decision/race acceptance pending"
+    },
+    {
+      "method": "item/permissions/requestApproval",
+      "policy": "explicit-reject-no-grant",
+      "denialSchemaCandidate": {
+        "permissions": {},
+        "scope": "turn"
+      },
+      "liveObserved": false
+    },
+    {
+      "method": "item/tool/requestUserInput",
+      "policy": "explicit-reject-unverified-experimental",
+      "denialSchemaCandidate": null,
+      "liveObserved": false
+    },
+    {
+      "method": "mcpServer/elicitation/request",
+      "policy": "cancel",
+      "denialSchemaCandidate": {
+        "action": "cancel",
+        "content": null,
+        "_meta": null
+      },
+      "liveObserved": false
+    }
+  ],
+  "unknownServerRequest": "fail-closed via official transport handler rejection (-32603); no auto-approve",
+  "limitations": [
+    "Schema presence does not verify a live request or human approval",
+    "requestUserInput has EXPERIMENTAL docs even in stable generated output; no experimental opt-in has been enabled"
+  ]
+}

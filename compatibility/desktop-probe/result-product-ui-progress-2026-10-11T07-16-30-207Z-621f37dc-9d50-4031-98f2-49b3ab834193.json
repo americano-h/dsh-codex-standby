@@ -1,0 +1,80 @@
+{
+  "kind": "production-ui-progress",
+  "runId": "621f37dc-9d50-4031-98f2-49b3ab834193",
+  "at": "2026-10-11T07:16:29.166Z",
+  "pass": false,
+  "passMeaning": "Only bounded A05 progress/reopen/refresh and partial A18 production mounting/new stream checks; never full A01–A18 or native approval acceptance.",
+  "acceptance": {
+    "A05": "not exercised",
+    "A18": "not exercised",
+    "A09": "not exercised; human approval remains required"
+  },
+  "checks": [
+    {
+      "name": "real-panel-context-public-navigation",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "initial-context-main-is-known-synthetic",
+      "pass": false,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "retain-for-human-review",
+      "pass": false,
+      "humanApprovalRequired": false,
+      "mutationUncertain": false,
+      "ownsConfirmedParent": false,
+      "ownsConfirmedStandby": false,
+      "progressCompleted": false
+    }
+  ],
+  "receipts": [],
+  "streamGenerations": [
+    {
+      "label": "failure-final-read",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": []
+    }
+  ],
+  "browserErrors": [],
+  "mode": "progress",
+  "phase": "initializing",
+  "generation": "b21progress-source-memo-v3",
+  "hostModuleSha256": "9401bd916b969b171ec741d8ec460b1f45a4ef340c6acc6e25713bc5c041c341",
+  "browserModuleSha256": "46177aeda6d28730c059a1a0731776e52be9940c1145e23ec04918cc69501ca8",
+  "argvFlags": {
+    "progress": true,
+    "authorizeProgressWrites": true,
+    "preflightOnly": false,
+    "progressAuthorized": true
+  },
+  "priorCreateFailure": "Unresolved historical mutation uncertainty; this runner neither retries nor reconciles that run.",
+  "ids": {
+    "previousContextMainSha256": "366d6fecc30e86831f0202a7390ace1157b5ff95de25cc92427bbef22b14bcc2",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072"
+  },
+  "invocationDiagnostic": {
+    "parentCreate": {
+      "path": "remote.session.create",
+      "stage": "not-resolved",
+      "invocationAttempted": false,
+      "receiptReceived": false
+    },
+    "preflight": [],
+    "productionCreateAttempted": false,
+    "pendingUiWrites": 0,
+    "uiWriteUncertain": false
+  },
+  "failure": {
+    "code": "CHECK_FAILED",
+    "phase": "initializing",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "durationMs": 984
+}

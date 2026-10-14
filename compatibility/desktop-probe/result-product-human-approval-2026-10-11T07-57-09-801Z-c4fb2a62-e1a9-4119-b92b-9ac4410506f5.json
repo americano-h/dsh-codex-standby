@@ -1,0 +1,32 @@
+{
+  "kind": "production-human-approval-browser",
+  "invocationId": "c4fb2a62-e1a9-4119-b92b-9ac4410506f5",
+  "mode": "prepare-approval",
+  "at": "2026-10-11T07:56:59.275Z",
+  "pass": false,
+  "phase": "initial",
+  "humanUiPositive": false,
+  "acceptance": {
+    "A09": "not accepted; manual human UI evidence and remaining negative cases required"
+  },
+  "checks": [],
+  "observations": [],
+  "mutationUncertain": false,
+  "resourcesRetained": true,
+  "cleanupRpcAttempted": false,
+  "approvalAnswerAttempted": false,
+  "failure": {
+    "code": "BROWSER_RUN_FAILED",
+    "messageSha256": "6eb1d3f3d27066fe48b92febe0b4c7d63b836dc4f8bf6feb4d9a62cc2412fb26"
+  },
+  "readyForManualHuman": false,
+  "identities": {
+    "parentSha256": null,
+    "standbySha256": null,
+    "threadSha256": null,
+    "workspaceSha256": null,
+    "messageSha256": null,
+    "approvalSha256": null
+  },
+  "checkpointPath": "/tmp/dsh-standby-dev/desktop-approval-checkpoints/checkpoint-product-human-approval-c4fb2a62-e1a9-4119-b92b-9ac4410506f5.json"
+}

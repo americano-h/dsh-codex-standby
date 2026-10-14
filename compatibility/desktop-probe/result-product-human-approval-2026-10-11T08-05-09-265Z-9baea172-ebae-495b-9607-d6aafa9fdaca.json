@@ -1,0 +1,117 @@
+{
+  "kind": "production-human-approval-browser",
+  "invocationId": "9baea172-ebae-495b-9607-d6aafa9fdaca",
+  "mode": "prepare-approval",
+  "preflightOnly": false,
+  "at": "2026-10-11T08:04:50.860Z",
+  "pass": false,
+  "phase": "ready",
+  "stage": "manual_scene_observe",
+  "humanUiPositive": false,
+  "acceptance": {
+    "A09": "not accepted; manual human UI evidence and remaining negative cases required"
+  },
+  "checks": [
+    {
+      "name": "known-main-before-any-mutation",
+      "pass": true
+    },
+    {
+      "name": "current-parent-preset-matches-copied-source",
+      "pass": true
+    },
+    {
+      "name": "host-copied-preset-only-after-current-main-guard",
+      "pass": true
+    },
+    {
+      "name": "fresh-copied-preset-parent-receipt",
+      "pass": true
+    },
+    {
+      "name": "owned-new-parent-list-empty",
+      "pass": true
+    },
+    {
+      "name": "same-owned-standby",
+      "pass": true
+    },
+    {
+      "name": "parent-only-one-real-create-call",
+      "pass": true
+    },
+    {
+      "name": "exact-ready-create-arguments",
+      "pass": true
+    },
+    {
+      "name": "linked-create-receipt-exact-owned-message",
+      "pass": true
+    },
+    {
+      "name": "initial-parent-agent-no-tools-terminal",
+      "pass": true
+    },
+    {
+      "name": "both-terminal-empty-queue-zero-approvals",
+      "pass": true
+    },
+    {
+      "name": "ready-first-turn-no-command-file-approval",
+      "pass": true
+    },
+    {
+      "name": "checkpoint-human-followup-prompt-exact",
+      "pass": true
+    },
+    {
+      "name": "same-original-owned-thread",
+      "pass": true
+    },
+    {
+      "name": "parent-still-terminal-no-additional-turn",
+      "pass": true
+    },
+    {
+      "name": "no-parent-approval-log-events",
+      "pass": false
+    }
+  ],
+  "observations": [],
+  "mutationUncertain": false,
+  "resourcesRetained": true,
+  "cleanupRpcAttempted": false,
+  "approvalAnswerAttempted": false,
+  "initialMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+  "operatorInstructions": {
+    "parentSha256": "4a9ef80203877504f6b87ea09d679495b506f1997481e967e2aaf73eaf1338f7",
+    "copiedPresetSha256": "cfc44e1ef81d1414f87f71e872fe42a9c4705dd0c3953f2265fb25c2acc9eb08",
+    "standbyName": "standby-human-approval-9baea172-ebae-495b-9607-d6aafa9fdaca",
+    "prompt": "Use exec_command exactly once with cmd \"printf 'STANDBY_APPROVAL_9baea172ebae495b9607d6aafa9fdaca\\\\n'\" and sandbox_permissions \"require_escalated\", with justification \"One harmless printf for the human approval acceptance scene\". Do not use any other tools, files, network, environment reads, or delegation. Wait for the human to decide in the production panel; do not bypass approval, retry after rejection, or request acceptForSession. If the decision rejects/cancels the command, stop and report that decision without another command. After an allowed command finishes, reply exactly STANDBY_APPROVAL_9baea172ebae495b9607d6aafa9fdaca_DONE.",
+    "scene": "allow-once",
+    "action": "In the actual production GUI manually select this owned parent, open Codex standby, choose this standby, send the exact prompt as next turn, then click the real native decision once. This observer never sends or answers it. Retain helper and plugin."
+  },
+  "failure": {
+    "code": "CHECK_FAILED",
+    "name": "Error",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "readyForManualHuman": true,
+  "loaderDiagnostic": {
+    "loadReassignments": 1,
+    "registrations": 1,
+    "factoryMaterialized": true,
+    "applyInvoked": true,
+    "observerRegistered": true,
+    "observerApplied": true
+  },
+  "identities": {
+    "parentSha256": "4a9ef80203877504f6b87ea09d679495b506f1997481e967e2aaf73eaf1338f7",
+    "standbySha256": "03d12a80987664cc325cebf7d64ef6a8443c22052985a06e5a456e5f22f11748",
+    "threadSha256": "c085af846da2649fea5875b3f9752785ef8b029d73546ad0c5921068d97b63fe",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072",
+    "messageSha256": "6e60361c907ee5bad7549f8bfc344a7262d47b743d6b57cb499e9dca3edff40f",
+    "approvalSha256": null
+  },
+  "checkpointPath": "/tmp/dsh-standby-dev/desktop-approval-checkpoints/checkpoint-product-human-approval-9baea172-ebae-495b-9607-d6aafa9fdaca.json"
+}

@@ -1,0 +1,120 @@
+{
+  "kind": "web-ui-action",
+  "runId": "128ab1dc-649a-4a71-8a39-87e02165ea92",
+  "at": "2026-10-11T10:42:20.857Z",
+  "pass": false,
+  "checks": [
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-parent-no-existing-standbys",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ui-create-one-human-message-exact-prompt",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real-file-read-output-before-ui-steer",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "retain-synthetic-parent-and-standby-for-review",
+      "noAutomaticDomainCleanup": true
+    }
+  ],
+  "receipts": [
+    {
+      "method": "ui-create",
+      "requestIdSha256": "9ab0717a059d0b4c2f98b7202b99a20d74f349b533815bf25abf966faacbd47f",
+      "messageIdSha256": "582d3b6bf36f827db47e482d5a6682bcadeb90693ff5e240bb2d219578146bec",
+      "source": "human",
+      "acceptedFeedbackVisible": true
+    }
+  ],
+  "browserErrors": [],
+  "phase": "ui-delivery-hint-wait",
+  "hostModuleSha256": "996b7b9d6253cad2d9bc130361bd505cab8d07452a3ed130e973c64efa4d80ac",
+  "browserModuleSha256": "0c5b7b74dc13c97b50add985b0e5e3237142637a5a80067d25b7c8ef5309bb8f",
+  "fileSha256": "67b0adc139122e592553f0613c1be63a6e141c27f16d2014418f6efc01824358",
+  "uiInvocations": {
+    "createClicks": 1,
+    "sendClicks": 0
+  },
+  "acceptance": {
+    "A01": "not exercised",
+    "A04": "not exercised; successful steer path only",
+    "otherScenarios": "not exercised; Web does not substitute Desktop acceptance"
+  },
+  "oneShotClaimed": true,
+  "preflight": {
+    "ready": true,
+    "workspaceCount": 1,
+    "noKnownMainRequired": true
+  },
+  "workspaceRegistration": {
+    "authorized": true,
+    "attempted": false,
+    "created": false,
+    "reused": true,
+    "snapshotConfirmed": true
+  },
+  "ids": {
+    "workspaceSha256": "5fee0cda7823aadcab6b6368e493f07d953b3189011b4834b0629e7365ec0733",
+    "parentSha256": "c719615c485cd9f659ea0bb2ee2474d2a0c6044b390ecb8c20b8b9204eb6aa14",
+    "standbySha256": "002af164e9e80fbdf754574344514547cf84aaf17375d52f6358cbe70796c962",
+    "threadSha256": "527dd3489f40140f436ea850779e899edc25a7bf6572fbd5c41b218570e81236",
+    "turnSha256": "20421c7a10de53892ba941910b58016f5cbeba4d67a4d26a243dfa437d4afee4"
+  },
+  "commandSha256": "30b695f9f5d5d6148d2373733c994131b1ff6c1094d23f6c37d35a8eca01c2ed",
+  "promptSha256": "ba7b24a3cad2776edbb3b597cfb8f7e61b372b569bd8934f52699f67d8cfe2f3",
+  "supplementSha256": "ff50ab8cf5d87d080eeaa9eff46c5194a0de95b8933edae4c2bb5f6c24a4b5b4",
+  "lastStatus": {
+    "execution": "running",
+    "revision": 14,
+    "activeTurnSha256": "20421c7a10de53892ba941910b58016f5cbeba4d67a4d26a243dfa437d4afee4",
+    "threadSha256": "527dd3489f40140f436ea850779e899edc25a7bf6572fbd5c41b218570e81236",
+    "messages": [
+      {
+        "source": "human",
+        "state": "submitted",
+        "turnSha256": "20421c7a10de53892ba941910b58016f5cbeba4d67a4d26a243dfa437d4afee4"
+      }
+    ],
+    "approvals": [],
+    "outcomes": []
+  },
+  "nativeGeneration": 1,
+  "observedEvents": [
+    "message.accepted",
+    "tool.activity",
+    "assistant.completed",
+    "assistant.delta",
+    "command.started",
+    "command.output"
+  ],
+  "toolActivityTypes": [
+    "userMessage"
+  ],
+  "failureCode": "ACTION_FAILED_OR_UNCERTAIN",
+  "failureSha256": "4f91b272f399231664823eea7fbb450322241c4b0028c9292cfe7113085f01bb",
+  "safeErrorName": "TimeoutError",
+  "elapsedMs": 32242,
+  "mutationUncertain": false,
+  "completed": false,
+  "warningCount": 0,
+  "consoleErrorCount": 0
+}

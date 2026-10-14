@@ -1,0 +1,208 @@
+{
+  "kind": "production-queue-reconcile-browser",
+  "runSha256": "7a35662f21d1aaf71e3a0f473de67c806e83dab7e4cb384fa76a0a45838c7b56",
+  "at": "2026-10-11T07:04:32.811Z",
+  "readOnly": true,
+  "mutationCalls": 0,
+  "pass": true,
+  "passMeaning": "Read-only diagnostic collection; does not upgrade full A03 acceptance.",
+  "cleanup": [],
+  "checks": [
+    {
+      "name": "fixed-owner-parent",
+      "pass": true
+    },
+    {
+      "name": "fixed-owner-standby-unique",
+      "pass": true
+    },
+    {
+      "name": "fixed-original-binding",
+      "pass": true
+    },
+    {
+      "name": "owned-archived-quiescent",
+      "pass": true
+    },
+    {
+      "name": "original-parent-preset",
+      "pass": true
+    },
+    {
+      "name": "three-owned-messages",
+      "pass": true
+    },
+    {
+      "name": "three-distinct-original-turns",
+      "pass": true
+    }
+  ],
+  "evidence": {
+    "owner": {
+      "parentSha256": "4b99ff40e9214477dd49c6c6af7e68d45aa8d12e88c924ee7b7f19b18ecffd87",
+      "standbySha256": "1c3f01cdc95663bdb1943b3f51151e98b95975a2ed16af29834f985bfef6fa65",
+      "targetRunSha256": "fde288927ea0fc7e1bebb28413a29ac026f8d182b9af40518e6d5643f1e6e3e7",
+      "threadSha256": "77b48473b53f450bc34e7542e458990be2a85367536397a36a1ef86b3900da40",
+      "presetSha256": "78991330f889ebe0218c560661a6511eaf16f461e757d03fc7051000bfcfb957"
+    },
+    "messages": [
+      {
+        "index": 0,
+        "messageSha256": "92ff2716667a615f59970a18c1bd54f757ab9896db967f1b8e83c9144cab830c",
+        "turnSha256": "b93fc935303b4b920ae70830a23381bb95bb2f118d5ef54723f904b896c46630",
+        "sourceMatches": true,
+        "requestMatches": true,
+        "queue": true,
+        "textMatchesRequested": true,
+        "acceptedCount": 1,
+        "acceptedSeqMatches": false,
+        "enqueuedSeq": 0,
+        "submittedProjectionCount": 0,
+        "completedTerminalCount": 1,
+        "outcomeUniqueCompleted": true
+      },
+      {
+        "index": 1,
+        "messageSha256": "c5eeb46aa816a29bfe38e9ea6422941ea110d3163a9852c4b33bf3a120071f45",
+        "turnSha256": "e7becf93523fa5356a3743c2273ed1c6580f51a2a19b28429ddf4a66cc1e4dae",
+        "sourceMatches": true,
+        "requestMatches": true,
+        "queue": true,
+        "textMatchesRequested": true,
+        "acceptedCount": 1,
+        "acceptedSeqMatches": true,
+        "enqueuedSeq": 2,
+        "submittedProjectionCount": 0,
+        "completedTerminalCount": 1,
+        "outcomeUniqueCompleted": true
+      },
+      {
+        "index": 2,
+        "messageSha256": "c41bf626429bb8afcaf8803088062024916070ade27aa9824bad5cb4d6856a6a",
+        "turnSha256": "55cd19840ddc0fac74430d3e4c39701a7cef6300e7df04f9a2383bc2f846eb4b",
+        "sourceMatches": true,
+        "requestMatches": true,
+        "queue": true,
+        "textMatchesRequested": true,
+        "acceptedCount": 1,
+        "acceptedSeqMatches": true,
+        "enqueuedSeq": 12,
+        "submittedProjectionCount": 0,
+        "completedTerminalCount": 1,
+        "outcomeUniqueCompleted": true
+      }
+    ],
+    "text": [
+      {
+        "index": 0,
+        "actualBytes": 51,
+        "expectedBytes": 51,
+        "actualSha256": "ec876ad99c9951f592f3472692027207bd0c9113e4a29d885b24c6f8bd214c6a",
+        "expectedSha256": "ec876ad99c9951f592f3472692027207bd0c9113e4a29d885b24c6f8bd214c6a",
+        "trimSha256": "ec876ad99c9951f592f3472692027207bd0c9113e4a29d885b24c6f8bd214c6a",
+        "exact": true,
+        "trimExact": true,
+        "whitespaceRemovedExact": true,
+        "expectedIncluded": true,
+        "trailingWhitespaceOnly": true,
+        "whitespaceCharacterCount": 0,
+        "nonWhitespaceCharacterCount": 51
+      },
+      {
+        "index": 1,
+        "actualBytes": 58,
+        "expectedBytes": 58,
+        "actualSha256": "dd5719e15dbba088372f1f9243e731e29ff86d6dd394bce17c99aa243cb8a013",
+        "expectedSha256": "dd5719e15dbba088372f1f9243e731e29ff86d6dd394bce17c99aa243cb8a013",
+        "trimSha256": "dd5719e15dbba088372f1f9243e731e29ff86d6dd394bce17c99aa243cb8a013",
+        "exact": true,
+        "trimExact": true,
+        "whitespaceRemovedExact": true,
+        "expectedIncluded": true,
+        "trailingWhitespaceOnly": true,
+        "whitespaceCharacterCount": 0,
+        "nonWhitespaceCharacterCount": 58
+      },
+      {
+        "index": 2,
+        "actualBytes": 60,
+        "expectedBytes": 59,
+        "actualSha256": "314d5c952bceab9796162fa0ad4d83313034da00515e1a4111e5979e73fbf60b",
+        "expectedSha256": "12376903105030b31d4f2a9b9fbc04694389f1873b4288f441dcf0f29684ee15",
+        "trimSha256": "314d5c952bceab9796162fa0ad4d83313034da00515e1a4111e5979e73fbf60b",
+        "exact": false,
+        "trimExact": false,
+        "whitespaceRemovedExact": false,
+        "expectedIncluded": true,
+        "trailingWhitespaceOnly": false,
+        "whitespaceCharacterCount": 0,
+        "nonWhitespaceCharacterCount": 60
+      }
+    ],
+    "toolDispatches": [
+      {
+        "name": "codex_standby_create",
+        "callCount": 1,
+        "linkedResultCount": 1,
+        "resultSuccess": true,
+        "callSeq": 19,
+        "resultSeq": 20,
+        "receiptAcceptedUnique": true,
+        "receiptBound": true,
+        "exactArguments": true,
+        "enclosingCompletedParentTurnCount": 1
+      },
+      {
+        "name": "codex_standby_send",
+        "callCount": 1,
+        "linkedResultCount": 1,
+        "resultSuccess": true,
+        "callSeq": 37,
+        "resultSeq": 38,
+        "receiptAcceptedUnique": true,
+        "receiptBound": true,
+        "exactArguments": true,
+        "enclosingCompletedParentTurnCount": 1
+      }
+    ],
+    "projectedIntervals": [
+      {
+        "index": 0,
+        "firstSubmittedSeq": null,
+        "terminalSeq": 24,
+        "terminalAt": "2026-10-11T06:13:22.356Z"
+      },
+      {
+        "index": 1,
+        "firstSubmittedSeq": null,
+        "terminalSeq": 32,
+        "terminalAt": "2026-10-11T06:13:25.976Z"
+      },
+      {
+        "index": 2,
+        "firstSubmittedSeq": null,
+        "terminalSeq": 40,
+        "terminalAt": "2026-10-11T06:13:28.798Z"
+      }
+    ],
+    "coverage": {
+      "bothAcceptedBeforeInitialTerminal": true,
+      "historicalRunningMatches": true,
+      "historicalHumanReceiptBound": true,
+      "historicalParentReceiptBound": true,
+      "submittedIntervalsOrdered": false,
+      "nativeStartStored": false,
+      "nativeStartAcknowledgementsCovered": false,
+      "strictSingleThreadConcurrencyCovered": false,
+      "fullUiFlowCovered": false,
+      "noArtificialExactTextRequirementInA03": true
+    },
+    "a03Requirements": {
+      "dualSourceTraceability": false,
+      "acceptedWhileOriginalTurnWorking": true,
+      "receptionAndCompletionOrder": true,
+      "strictNoConcurrentNativeTurns": false
+    }
+  },
+  "browserErrors": []
+}

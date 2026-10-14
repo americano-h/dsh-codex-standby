@@ -1,0 +1,22 @@
+{
+  "kind": "production-ui-progress-read-only-reconcile-host",
+  "nonce": "c034ddbb-2064-460c-8e00-45015327c443",
+  "hostModuleSha256": "931c7fab8dd9802a7da3a3a4819f4c0fa1e6b7c03459b08ac86610d070d06412",
+  "argvFlags": {
+    "readOnly": true,
+    "progress": false
+  },
+  "deadlineReached": false,
+  "exited": true,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "summary": {
+    "runId": "174c35f6-63f9-411c-96d3-1733954e30d4",
+    "pass": true,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-ui-progress-reconcile-174c35f6-63f9-411c-96d3-1733954e30d4.json"
+  },
+  "stdoutSha256": "cf3a3d6da4f38f762f4ca32ee3c5bc1886bcb8425ccf575af2d2484f59714e06",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

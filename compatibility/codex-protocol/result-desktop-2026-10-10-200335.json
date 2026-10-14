@@ -1,0 +1,224 @@
+{
+  "at": "2026-10-10T20:03:35.341Z",
+  "scope": "Real Desktop plugin ctx.subprocess + official JsonRpcLineTransport",
+  "version": "0.153.4",
+  "experimentalApi": false,
+  "markerSha256": "31c3af1bcd61d43da163b94e12847f1328d66bfe0f6d69d17e69299fb86ed074",
+  "checks": [
+    {
+      "name": "process 1 handshake",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic turn completed",
+      "pass": true,
+      "detail": {
+        "status": "completed"
+      }
+    },
+    {
+      "name": "first turn stored",
+      "pass": true,
+      "detail": {
+        "outputSha256": "1afc73e07986a0444e7c0c6597933b433f4ecd86863ae4754be1cbadbdbc4a53"
+      }
+    },
+    {
+      "name": "process 1 managed exit",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "process 2 handshake",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "disk read same thread",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "disk read original turn",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "resume same thread",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic turn completed",
+      "pass": true,
+      "detail": {
+        "status": "completed"
+      }
+    },
+    {
+      "name": "followup recalls marker",
+      "pass": true,
+      "detail": {
+        "outputSha256": "31c3af1bcd61d43da163b94e12847f1328d66bfe0f6d69d17e69299fb86ed074",
+        "markerNotResent": true
+      }
+    },
+    {
+      "name": "process 2 managed exit",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "requests": [
+    {
+      "process": 1,
+      "method": "initialize",
+      "paramKeys": [
+        "clientInfo",
+        "capabilities"
+      ],
+      "result": {
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ],
+        "userAgent": "dsh_standby_desktop_recovery/0.153.4 (Mac OS 26.6.2; arm64) unknown (dsh_standby_desktop_recovery; 0.1.0)"
+      }
+    },
+    {
+      "process": 1,
+      "method": "thread/start",
+      "paramKeys": [
+        "cwd",
+        "ephemeral",
+        "approvalPolicy",
+        "approvalsReviewer",
+        "sandbox",
+        "developerInstructions"
+      ],
+      "result": {
+        "threadIdHash": "212d61bb4092d6d7b5dd7e1db02066534b7a0931bf17f7ce505b8cc30ca104a5",
+        "ephemeral": false,
+        "model": "gpt-6-astra",
+        "approvalPolicy": "never",
+        "approvalsReviewer": "user",
+        "sandbox": {
+          "type": "readOnly",
+          "networkAccess": false
+        }
+      }
+    },
+    {
+      "process": 1,
+      "method": "turn/start",
+      "paramKeys": [
+        "threadId",
+        "input"
+      ],
+      "result": {
+        "turnIdHash": "5a083a3a16c21882eb62dab052f82ecba3169d5904771f55e8a45cbaf7fc52df",
+        "status": "inProgress"
+      }
+    },
+    {
+      "process": 2,
+      "method": "initialize",
+      "paramKeys": [
+        "clientInfo",
+        "capabilities"
+      ],
+      "result": {
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ],
+        "userAgent": "dsh_standby_desktop_recovery/0.153.4 (Mac OS 26.6.2; arm64) unknown (dsh_standby_desktop_recovery; 0.1.0)"
+      }
+    },
+    {
+      "process": 2,
+      "method": "thread/read",
+      "paramKeys": [
+        "threadId",
+        "includeTurns"
+      ],
+      "result": {
+        "threadIdHash": "212d61bb4092d6d7b5dd7e1db02066534b7a0931bf17f7ce505b8cc30ca104a5",
+        "turnCount": 1
+      }
+    },
+    {
+      "process": 2,
+      "method": "thread/resume",
+      "paramKeys": [
+        "threadId",
+        "cwd",
+        "approvalPolicy",
+        "approvalsReviewer",
+        "sandbox"
+      ],
+      "result": {
+        "threadIdHash": "212d61bb4092d6d7b5dd7e1db02066534b7a0931bf17f7ce505b8cc30ca104a5",
+        "turnCount": 1,
+        "model": "gpt-6-astra",
+        "approvalsReviewer": "user"
+      }
+    },
+    {
+      "process": 2,
+      "method": "turn/start",
+      "paramKeys": [
+        "threadId",
+        "input"
+      ],
+      "result": {
+        "turnIdHash": "d80b00fd9063bfed26cf73319501a9de9822151f003a24aca8228b55c6cfc0e5",
+        "status": "inProgress"
+      }
+    }
+  ],
+  "serverRequests": [],
+  "events": {
+    "remoteControl/status/changed": 2,
+    "thread/started": 1,
+    "mcpServer/startupStatus/updated": 14,
+    "thread/status/changed": 5,
+    "turn/started": 2,
+    "item/started": 4,
+    "item/completed": 4,
+    "item/agentMessage/delta": 25,
+    "thread/tokenUsage/updated": 2,
+    "account/rateLimits/updated": 2,
+    "turn/completed": 2,
+    "deprecationNotice": 2,
+    "thread/goal/cleared": 1
+  },
+  "processes": [
+    {
+      "number": 1,
+      "outcome": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "waitForExit": true,
+      "stderrBytes": 0
+    },
+    {
+      "number": 2,
+      "outcome": {
+        "exitCode": 0,
+        "signal": null
+      },
+      "waitForExit": true,
+      "stderrBytes": 0
+    }
+  ],
+  "pass": true,
+  "threadIdHash": "212d61bb4092d6d7b5dd7e1db02066534b7a0931bf17f7ce505b8cc30ca104a5",
+  "realTurnCount": 2
+}

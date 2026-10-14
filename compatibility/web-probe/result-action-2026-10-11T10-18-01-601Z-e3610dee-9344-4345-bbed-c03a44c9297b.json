@@ -1,0 +1,41 @@
+{
+  "kind": "web-ui-action",
+  "runId": "e3610dee-9344-4345-bbed-c03a44c9297b",
+  "at": "2026-10-11T10:18:00.704Z",
+  "pass": false,
+  "checks": [],
+  "cleanup": [
+    {
+      "action": "retain-synthetic-parent-and-standby-for-review",
+      "noAutomaticDomainCleanup": true
+    }
+  ],
+  "receipts": [],
+  "browserErrors": [],
+  "phase": "initializing",
+  "hostModuleSha256": "84bb007c864a2c1b94eeb1b9d72028f41cbd6bbe2a1aa42c9e30638af4596a70",
+  "browserModuleSha256": "77ad4583802909092b14e9a4e9bcab05eff4f5af54c345d13d369aeb7a3dad15",
+  "fileSha256": "67b0adc139122e592553f0613c1be63a6e141c27f16d2014418f6efc01824358",
+  "uiInvocations": {
+    "createClicks": 0,
+    "sendClicks": 0
+  },
+  "acceptance": {
+    "A01": "not exercised",
+    "A04": "not exercised; successful steer path only",
+    "otherScenarios": "not exercised; Web does not substitute Desktop acceptance"
+  },
+  "oneShotClaimed": true,
+  "preflight": {
+    "ready": true,
+    "workspaceCount": 0,
+    "noKnownMainRequired": true
+  },
+  "failureCode": "PREFLIGHT_BLOCKED_NO_REGISTERED_WORKSPACE_OR_PUBLIC_CONTEXT",
+  "failureSha256": "d64e68c5d55f5aa48d5845b580f37c26996dc9ab6df715ca6342437570989431",
+  "elapsedMs": 898,
+  "mutationUncertain": false,
+  "completed": false,
+  "warningCount": 0,
+  "consoleErrorCount": 0
+}

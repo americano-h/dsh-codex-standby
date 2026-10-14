@@ -1,0 +1,25 @@
+{
+  "kind": "production-desktop-isolation-host",
+  "runId": "2ac580c1-9f4a-41c7-a135-2b1b2363260d",
+  "at": "2026-10-11T06:46:29.502Z",
+  "cancelled": false,
+  "cwdSha256": "5d60fc490b86c4f311af78e44ef9676dfb59d15034d123a26d7c47728abcd866",
+  "emptyCwdRemoved": true,
+  "exited": true,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "summary": {
+    "kind": "production-desktop-isolation",
+    "runId": "2ac580c1-9f4a-41c7-a135-2b1b2363260d",
+    "pass": true,
+    "checks": 273,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-isolation2-2026-10-11T06-46-29-496Z-2ac580c1-9f4a-41c7-a135-2b1b2363260d.json",
+    "retainedForHuman": false
+  },
+  "stdoutBytes": 318,
+  "stderrBytes": 0,
+  "stdoutSha256": "642ccbe649447193f42a0052d2e45ca8cd41eaa27f4c7eea9313e15fb48f6565",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

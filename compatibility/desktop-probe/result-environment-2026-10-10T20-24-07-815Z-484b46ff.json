@@ -1,0 +1,171 @@
+{
+  "at": "2026-10-10T20:24:07.815Z",
+  "tag": "dsh-v0.2.0-rc.2",
+  "scope": "real-Desktop-plugin-ctx.subprocess-synthetic-environment",
+  "actualDesktopContext": true,
+  "syntheticOnly": true,
+  "modelInference": false,
+  "realCredentialsRead": false,
+  "realCredentialsModified": false,
+  "sources": [
+    {
+      "path": "packages/subprocess/subprocess/src/index.ts",
+      "sha256": "19e3fde571d0cd1f76e95696477a7d38677529aaf51b07c429965f2e4330065f",
+      "lines": {
+        "sensitivePattern": 47,
+        "ambientScrub": 66,
+        "caseInsensitiveRules": 69
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/subprocess/subprocess/src/index.ts"
+    },
+    {
+      "path": "packages/subprocess/subprocess-local/src/spawn.ts",
+      "sha256": "1087f9ed1704167865e1a35cea0604f335cc348ac17da9c83c542fc454d00ae0",
+      "lines": {
+        "explicitMergeAfterScrub": 44
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/subprocess/subprocess-local/src/spawn.ts"
+    }
+  ],
+  "checks": [
+    {
+      "name": "required real host subprocess service available",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "parent verified absolute Node executable supplied",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only synthetic names originally absent",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only parent synthetic environment restored immediately",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only harmless managed child exits cleanly",
+      "pass": true,
+      "detail": {
+        "exitCode": 0,
+        "signal": null,
+        "waitForExit": true,
+        "stderrBytes": 0
+      }
+    },
+    {
+      "name": "ambient-only child output contains only expected booleans",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only credential-shaped ambient names stripped",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only mixedcase ambient DSH prefix stripped",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only ordinary ambient placeholder survives",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ambient-only explicit placeholder behavior matches",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub synthetic names originally absent",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub parent synthetic environment restored immediately",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub harmless managed child exits cleanly",
+      "pass": true,
+      "detail": {
+        "exitCode": 0,
+        "signal": null,
+        "waitForExit": true,
+        "stderrBytes": 0
+      }
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub child output contains only expected booleans",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub credential-shaped ambient names stripped",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub mixedcase ambient DSH prefix stripped",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub ordinary ambient placeholder survives",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "explicit-synthetic-key-after-scrub explicit placeholder behavior matches",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "runs": [
+    {
+      "label": "ambient-only",
+      "explicitSyntheticKey": false,
+      "observed": {
+        "STANDBY_SYNTHETIC_KEY": false,
+        "STANDBY_SYNTHETIC_TOKEN": false,
+        "STANDBY_SYNTHETIC_PASSWORD": false,
+        "STANDBY_SYNTHETIC_SECRET": false,
+        "STANDBY_SYNTHETIC_VISIBLE": true,
+        "dSh_STANDBY_SYNTHETIC": false,
+        "ordinaryEqualsPlaceholder": true,
+        "explicitEqualsPlaceholder": false
+      },
+      "outputSha256": "000b10cf78c314c8186ee0269b7a5cd548522716a1cf320c8b57b4174b5174f2",
+      "childScriptSha256": "0326ce8652fbf49c569372cc157921a674d6be7c24e0977d173b8e48f219014d"
+    },
+    {
+      "label": "explicit-synthetic-key-after-scrub",
+      "explicitSyntheticKey": true,
+      "observed": {
+        "STANDBY_SYNTHETIC_KEY": true,
+        "STANDBY_SYNTHETIC_TOKEN": false,
+        "STANDBY_SYNTHETIC_PASSWORD": false,
+        "STANDBY_SYNTHETIC_SECRET": false,
+        "STANDBY_SYNTHETIC_VISIBLE": true,
+        "dSh_STANDBY_SYNTHETIC": false,
+        "ordinaryEqualsPlaceholder": true,
+        "explicitEqualsPlaceholder": true
+      },
+      "outputSha256": "803628aa78f03e49b16086fa6ad822c8e3f136beb62815d3fd4d73ce2a345d14",
+      "childScriptSha256": "0326ce8652fbf49c569372cc157921a674d6be7c24e0977d173b8e48f219014d"
+    }
+  ],
+  "pass": true,
+  "limitations": [
+    "Tests only named synthetic ambient placeholders through the actual service; no real credential values inspected.",
+    "Explicit env forwarding is intentionally demonstrated with a synthetic placeholder, not a real credential."
+  ]
+}

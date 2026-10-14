@@ -1,0 +1,244 @@
+{
+  "at": "2026-10-10T20:17:17.285Z",
+  "tag": "dsh-v0.2.0-rc.2",
+  "scope": "real-Desktop-plugin-context-with-new-synthetic-parent-sessions",
+  "actualDesktopContext": true,
+  "actualUserArchive": false,
+  "modelInference": false,
+  "syntheticParents": [
+    {
+      "label": "default",
+      "idSha256": "f688b7798ed4e81e662c1fe4c4a05587fa955777aacc6ea44efc59c18df72bbc",
+      "headerOnly": true,
+      "inference": false
+    },
+    {
+      "label": "stopActivity",
+      "idSha256": "a50465e61cea404e4c2a4f46e882e5abf91ece6c8057df63641a6b6f12fccc82",
+      "headerOnly": true,
+      "inference": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/session/session-persistence/src/index.ts",
+      "sha256": "ac78517e2518f7baf00b4353944b96bb8040ee1edd9f2986ab663842eb763cb0",
+      "lines": {
+        "create": 150,
+        "open": 165,
+        "stat": 194
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/session/session-persistence/src/index.ts"
+    },
+    {
+      "path": "packages/session/session-persistence/src/handle.ts",
+      "sha256": "2fd8b5c5188ffdf5adee78a260b3dd0a9be97e5eb9fcdb5aafae5a8ed5471a31",
+      "lines": {
+        "header": 63,
+        "flush": 109,
+        "close": 116
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/session/session-persistence/src/handle.ts"
+    },
+    {
+      "path": "packages/workspace/workspace/src/index.ts",
+      "sha256": "6130c03aee1809e193c278e69fdea37c2c840dbc1550f5ca9b183bf6319292df",
+      "lines": {
+        "getter": 342,
+        "archive": 363,
+        "persist": 378,
+        "stop": 383
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/workspace/workspace/src/index.ts"
+    },
+    {
+      "path": "packages/storage/storage-domain/src/domain.ts",
+      "sha256": "e9801b98454e45c530ea90293e6aaf3cba2d532ddf751a7e869fbe2524b12958",
+      "lines": {
+        "durableSet": 195,
+        "emit": 197
+      },
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.0-rc.2/packages/storage/storage-domain/src/domain.ts"
+    }
+  ],
+  "checks": [
+    {
+      "name": "required actual host public services available",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real host archive getter array",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "default public create flush close read-header",
+      "pass": true,
+      "detail": {
+        "idMatches": true,
+        "cwdMatches": true,
+        "readAccess": true,
+        "inheritedEventCount": 0
+      }
+    },
+    {
+      "name": "stopActivity public create flush close read-header",
+      "pass": true,
+      "detail": {
+        "idMatches": true,
+        "cwdMatches": true,
+        "readAccess": true,
+        "inheritedEventCount": 0
+      }
+    },
+    {
+      "name": "default real managed worker ready",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic write and dispatch admitted before archive",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "actual default archive sends no target stop",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "silent real worker frozen within 1000ms default archive discovery",
+      "pass": true,
+      "detail": {
+        "delayAfterArchiveResolvedMs": 68.76187500357628,
+        "emittedActivityEvents": 0
+      }
+    },
+    {
+      "name": "archived default parent gates writes and dispatch",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "default managed process range empty",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "stopActivity real managed worker ready",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "actual stop hook observes commit before stop",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "actual stopActivity invokes target hook once and freezes",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "archived stopActivity parent gates writes and dispatch",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "stopActivity managed process range empty",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "default unarchive unfreezes with queue paused",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "stopActivity unarchive unfreezes with queue paused",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "unarchive dispatches no additional target stop",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "timeline": [
+    {
+      "event": "post-durability-archive-global",
+      "parent": "default"
+    },
+    {
+      "event": "freeze-and-terminate",
+      "parent": "default",
+      "cause": "independent-getter-monitor"
+    },
+    {
+      "event": "post-durability-archive-global",
+      "parent": "default"
+    },
+    {
+      "event": "post-durability-archive-global",
+      "parent": "stopActivity"
+    },
+    {
+      "event": "target-stop-hook",
+      "parent": "stopActivity",
+      "committedBeforeStop": true,
+      "domainArchived": true,
+      "getterArchived": true
+    },
+    {
+      "event": "freeze-and-terminate",
+      "parent": "stopActivity",
+      "cause": "workspace/session-stop"
+    },
+    {
+      "event": "post-durability-archive-global",
+      "parent": "stopActivity"
+    }
+  ],
+  "processes": [
+    {
+      "parent": "default",
+      "waitForExit": true,
+      "outcome": {
+        "exitCode": null,
+        "signal": "SIGTERM"
+      },
+      "terminateIssued": true
+    },
+    {
+      "parent": "stopActivity",
+      "waitForExit": true,
+      "outcome": {
+        "exitCode": null,
+        "signal": "SIGTERM"
+      },
+      "terminateIssued": true
+    }
+  ],
+  "discoveryLimitMs": 1000,
+  "monitorIntervalMs": 100,
+  "pass": true,
+  "limitations": [
+    "Parents are new synthetic header-only sessions; no real user archive tested.",
+    "Worker is a harmless real managed Node subprocess, not Codex or a model turn.",
+    "Persist-before-stop uses official post-durability domain/changed and public domain global state; no raw workspace file or user history read.",
+    "Synthetic headers remain archived because SessionPersistence exposes no public delete method."
+  ],
+  "syntheticCwd": "/tmp/dsh-standby-dev/actual-lifecycle-8e6iLw",
+  "syntheticCleanup": [
+    {
+      "parent": "default",
+      "leftArchived": true
+    },
+    {
+      "parent": "stopActivity",
+      "leftArchived": true
+    }
+  ]
+}

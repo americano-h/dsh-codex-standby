@@ -1,0 +1,55 @@
+{
+  "kind": "production-ui-progress",
+  "runId": "ff214c7b-0b57-4043-871c-8dcd3c8e8632",
+  "at": "2026-10-11T06:25:04.576Z",
+  "pass": false,
+  "passMeaning": "Only bounded A05 progress/reopen/refresh and partial A18 production mounting/new stream checks; never full A01–A18 or native approval acceptance.",
+  "acceptance": {
+    "A05": "not exercised",
+    "A18": "not exercised",
+    "A09": "not exercised; human approval remains required"
+  },
+  "checks": [
+    {
+      "name": "real-panel-context-public-navigation",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "initial-context-main-is-known-synthetic",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "retain-for-human-review",
+      "pass": false,
+      "humanApprovalRequired": false,
+      "mutationUncertain": true,
+      "ownsConfirmedParent": false,
+      "ownsConfirmedStandby": false,
+      "progressCompleted": false
+    }
+  ],
+  "receipts": [],
+  "streamGenerations": [
+    {
+      "label": "failure-final-read",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": []
+    }
+  ],
+  "browserErrors": [],
+  "ids": {
+    "previousContextMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072"
+  },
+  "failure": {
+    "code": "RUNNER_FAILURE",
+    "messageSha256": "3b48cec0e5bc950affa56c052f177bdd8930fa12b7daf16e6ca414784973672d"
+  },
+  "durationMs": 899
+}

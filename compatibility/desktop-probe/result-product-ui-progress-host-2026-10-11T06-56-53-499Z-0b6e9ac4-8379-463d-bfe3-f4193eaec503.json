@@ -1,0 +1,36 @@
+{
+  "kind": "production-ui-progress-host",
+  "runId": "0b6e9ac4-8379-463d-bfe3-f4193eaec503",
+  "at": "2026-10-11T06:59:48.743Z",
+  "generation": "progress-dual-boundary-v2",
+  "hostModuleSha256": "77f5c516c1da29c82d13176749de41c1f148b4e9c7cef10079a93fba17b337d9",
+  "hostLoadedApplySha256": "441d027624dd31e31d31ab6a0d02298dfa2e53cd93d9bec74e636a7de2f1c359",
+  "argvFlags": {
+    "progress": true,
+    "authorizeProgressWrites": true,
+    "preflightOnly": false
+  },
+  "configFlags": {
+    "mode": "progress",
+    "preflightOnly": false,
+    "authorizeProgressWrites": true
+  },
+  "deadlineReached": false,
+  "cancelled": false,
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "summary": {
+    "kind": "production-ui-progress",
+    "runId": "b21adfdd-7c40-441d-a190-80e139cf7720",
+    "pass": false,
+    "checks": 8,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-ui-progress-2026-10-11T06-59-48-644Z-b21adfdd-7c40-441d-a190-80e139cf7720.json"
+  },
+  "stdoutBytes": 287,
+  "stderrBytes": 0,
+  "stdoutSha256": "5324a7b03403333c5537bb2ead399369dd10326aea9377edf40f12be315ce7da",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

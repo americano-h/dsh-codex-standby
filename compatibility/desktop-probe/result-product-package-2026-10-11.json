@@ -1,0 +1,12 @@
+{
+  "kind": "auth-fix-development-package",
+  "package": "dsh-codex-standby",
+  "version": "0.3.0-dev.1",
+  "path": "/private/tmp/dsh-standby-dev/production-package-authfix/dsh-codex-standby-0.3.0-dev.1.tgz",
+  "bytes": 417838,
+  "sha256": "7436a9b8ebc175d4d9b6d9044291bc0adbf37ff96bbbc451bcc95d496eac604f",
+  "check": "generate/typecheck/114 tests/build exit 0 before pack",
+  "published": false,
+  "fullDesktopAcceptance": "pending",
+  "note": "Current auth fix package; previous temporary production-package tarball predates these fixes."
+}

@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-10T20:11:18.399Z",
+  "scope": "Source-backed clean Typert generation and method-level approval guard; no Desktop or Codex approval execution",
+  "command": "node compatibility/typert-generation/run.mjs /tmp/dsh-standby-dev/typert-probe-final2",
+  "exitCode": 0,
+  "version": "0.2.0-rc.2",
+  "root": "/tmp/dsh-standby-dev/typert-probe-final2",
+  "packageRoot": "/tmp/dsh-standby-dev/typert-probe-final2/packages/probe",
+  "discovered": [
+    {
+      "package": "@deepseek-ai/dsh-agent",
+      "root": "packages/agent-types",
+      "faces": [
+        "host"
+      ]
+    },
+    {
+      "package": "@deepseek-ai/dsh-session",
+      "root": "packages/session-types",
+      "faces": [
+        "host"
+      ]
+    },
+    {
+      "package": "@deepseek-ai/dsh-typert-protocol",
+      "root": "packages/protocol-types",
+      "faces": [
+        "host"
+      ]
+    },
+    {
+      "package": "dsh-codex-standby-desktop-probe",
+      "root": "packages/probe",
+      "faces": [
+        "host"
+      ]
+    }
+  ],
+  "artifactCount": 1,
+  "remoteMethods": [
+    "events",
+    "hostIdentity",
+    "pending",
+    "ping",
+    "reply",
+    "ticks"
+  ],
+  "sourceFiles": [
+    "compatibility/desktop-probe/generated-source/index.ts",
+    "compatibility/desktop-probe/generated-source/types.ts"
+  ],
+  "strictHostTypecheck": true,
+  "strictConsumerTypecheck": true,
+  "skipLibCheck": true,
+  "hostExports": [
+    "TYPERT"
+  ],
+  "remoteExports": [
+    "TYPERT_REMOTE",
+    "default"
+  ],
+  "generatedFiles": [
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "limitations": [
+    "No Desktop loading is covered here.",
+    "Official generator discovers projects only under the build workspace packages directory.",
+    "Dependency declaration files use skipLibCheck; probe and consumer sources use strict mode."
+  ],
+  "sources": [
+    {
+      "file": "index.ts",
+      "sha256": "fe46b3d1e7773a9e79caf607c0d61608e996c8e0ce03170e2b0c7bbb364d59f5",
+      "freshReplayMatches": true,
+      "liveSourceMatches": true
+    },
+    {
+      "file": "types.ts",
+      "sha256": "593094ca226423f98d47d49cce53d31a8fe868c04940b792c0c16432f43746ed",
+      "freshReplayMatches": true,
+      "liveSourceMatches": true
+    }
+  ],
+  "approvalGuard": {
+    "command": "node compatibility/typert-generation/approval-guard-check.mjs /tmp/dsh-standby-dev/typert-probe-final2",
+    "exitCode": 0,
+    "directReplyRejected": true,
+    "foreignPeerRejected": true,
+    "nonDeclineRejected": true,
+    "syntheticRouteKept": true,
+    "operatorDelegateAwaited": true,
+    "pendingDelegated": true
+  },
+  "liveTemporaryWorkspaceUnmodified": true
+}

@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-10T20:20:32.780Z",
+  "scope": "Browser-triggered real Desktop direct synthetic two-turn probe",
+  "runId": "c4c39875-d2fa-47cf-b596-fba0f06a6e9d",
+  "version": "0.153.4",
+  "checks": [
+    {
+      "name": "explicit on-request policy",
+      "pass": true
+    },
+    {
+      "name": "explicit user reviewer",
+      "pass": true
+    },
+    {
+      "name": "read-only sandbox",
+      "pass": true
+    },
+    {
+      "name": "persistent thread",
+      "pass": true
+    },
+    {
+      "name": "thread identity available",
+      "pass": true
+    },
+    {
+      "name": "owned turn id available",
+      "pass": true
+    },
+    {
+      "name": "terminal belongs to exact thread",
+      "pass": true
+    },
+    {
+      "name": "authoritative terminal completed",
+      "pass": true
+    },
+    {
+      "name": "first turn stored marker",
+      "pass": true
+    },
+    {
+      "name": "owned turn id available",
+      "pass": true
+    },
+    {
+      "name": "terminal belongs to exact thread",
+      "pass": true
+    },
+    {
+      "name": "authoritative terminal completed",
+      "pass": true
+    },
+    {
+      "name": "second turn recalls marker hash",
+      "pass": true
+    },
+    {
+      "name": "two turns share exact thread",
+      "pass": true
+    }
+  ],
+  "turns": [
+    {
+      "number": 1,
+      "turnHash": "3262ed0960c0dd31740bc10672b014783ba6819bb051683584594819d159931e",
+      "threadHash": "f2e9391b3eab6af252457b7afd0ed6732a2666c28651a1fa8eff7f2df7dbfea0",
+      "terminalStatus": "completed",
+      "syntheticTextHash": "1afc73e07986a0444e7c0c6597933b433f4ecd86863ae4754be1cbadbdbc4a53",
+      "markerNotResent": false
+    },
+    {
+      "number": 2,
+      "turnHash": "80aef0e19199ea558fbbe578d41483ac15e7609d9396ca15b021c9b340b88b98",
+      "threadHash": "f2e9391b3eab6af252457b7afd0ed6732a2666c28651a1fa8eff7f2df7dbfea0",
+      "terminalStatus": "completed",
+      "syntheticTextHash": "d649f22c61b32308900d200639cffd201786dc6e47c913b86d3406b278107a72",
+      "markerNotResent": true
+    }
+  ],
+  "serverRequests": [],
+  "pass": true,
+  "markerHash": "d649f22c61b32308900d200639cffd201786dc6e47c913b86d3406b278107a72",
+  "threadHash": "f2e9391b3eab6af252457b7afd0ed6732a2666c28651a1fa8eff7f2df7dbfea0",
+  "cleanup": {
+    "managed": true,
+    "waitForExit": true,
+    "processSettled": true,
+    "processRejected": false,
+    "stderrBytes": 0
+  }
+}

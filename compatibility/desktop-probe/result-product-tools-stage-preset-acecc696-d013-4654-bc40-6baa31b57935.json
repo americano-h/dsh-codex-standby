@@ -1,0 +1,16 @@
+{
+  "kind": "disabled-official-preset-profile-staging",
+  "pass": true,
+  "documentSha256": "4e53c4b27d3c700cb108c125ae8db706fc2b7b33d535b71165e0dfdf6a61c3e5",
+  "parsedTreeSha256": "4953e5aadb3a6ea683910892077bc956ba8477a09f635dee8eafa51494586e1d",
+  "profileWriteAttempted": true,
+  "expectedProfileSha256": "6f15c31b9db46b7f16bae6bf9ed24169790fa3be8c8f4abaa4c5c87ee4849245",
+  "profileBeforeSha256": "6f15c31b9db46b7f16bae6bf9ed24169790fa3be8c8f4abaa4c5c87ee4849245",
+  "appendedPatchSha256": "ea0a9db0d99e04df66720e4d9e462a7f4b06976159addbdf5a9e28901314135a",
+  "expectedProfileAfterSha256": "a624ce330d4234adb26a3f4573c42e223d7b131a5ec1b2a11f3f6b58f3c598fd",
+  "profileAfterSha256": "a624ce330d4234adb26a3f4573c42e223d7b131a5ec1b2a11f3f6b58f3c598fd",
+  "originalPatchItems": 16,
+  "appendedPatchItems": 1,
+  "declaredPresetRows": 21,
+  "code": "STAGE_PRESET_DISABLED_DECLARATION_APPENDED"
+}

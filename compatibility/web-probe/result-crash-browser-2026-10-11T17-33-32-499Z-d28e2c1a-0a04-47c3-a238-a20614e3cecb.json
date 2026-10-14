@@ -1,0 +1,22 @@
+{
+  "kind": "web-crash-recovery-browser",
+  "runId": "d28e2c1a-0a04-47c3-a238-a20614e3cecb",
+  "sourceRunId": "ec158e50-9ba0-4274-8fc9-1ddc6d606599",
+  "hostModuleSha256": "b2dfb80d0bb75e0409b124dc24fd54eeadea9981d2935eb215cd2a552dff5ad1",
+  "browserModuleSha256": "6e727c446581e0895c9f38eb806953d6bcff0019b3835c2ab511212b652f1378",
+  "readOnlyPass": true,
+  "resumePass": false,
+  "scenarioPass": true,
+  "A08": "incomplete; bounded recovery subset only",
+  "browserErrors": [],
+  "observationMs": 2129,
+  "generation": 1,
+  "execution": "recovery_required",
+  "parentSha256": "609f8faab0f63ae98681f49d5f7f7f6ec11efe4443af53b585258b4f4e7f2da1",
+  "threadSha256": "2c6c520f43060fc18dfbab8157760a2c3029ac17363462135cb6dc0727a1634d",
+  "standbySha256": "0747fe8b38bfed980221e27152855af8095b9f45fdae0eb558f2c67aaf291eed",
+  "messageSha256": "e6e23e00374981476d310a014108f3d8d4e2ff14d84dd04fb46b19e204b77ab0",
+  "resumeInvoked": false,
+  "noAutomaticInspectOrResend": true,
+  "sceneRetained": true
+}

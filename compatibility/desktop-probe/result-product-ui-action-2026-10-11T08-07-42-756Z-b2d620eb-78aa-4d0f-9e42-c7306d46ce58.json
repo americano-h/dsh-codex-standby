@@ -1,0 +1,192 @@
+{
+  "kind": "production-ui-action",
+  "runId": "b2d620eb-78aa-4d0f-9e42-c7306d46ce58",
+  "at": "2026-10-11T08:06:57.259Z",
+  "pass": false,
+  "checks": [
+    {
+      "name": "real-panel-context-public-navigation",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "initial-context-main-is-known-synthetic",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "operations-namespaces-resolved-before-any-write",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-server-parent-not-initial-context-main",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ui-create-one-human-message-exact-prompt",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real-file-read-output-before-ui-steer",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "retain-for-human-review",
+      "pass": false,
+      "humanApprovalRequired": false,
+      "mutationUncertain": false,
+      "ownsConfirmedParent": true,
+      "ownsConfirmedStandby": true,
+      "actionsCompleted": false
+    }
+  ],
+  "receipts": [
+    {
+      "method": "ui-create",
+      "requestIdSha256": "31d5eec8475d17fc2c6002f68579abe5ca944d04f3fcdf93e7df8f19fce3f494",
+      "messageIdSha256": "072f6d689a2a9b1bfdcb066591dc5f5443c484c1a2c601782ec383ff231a7aa4",
+      "source": "human",
+      "acceptedFeedbackVisible": true
+    }
+  ],
+  "browserErrors": [],
+  "phase": "one-real-ui-create",
+  "generation": "a01-a04-ui-single-steer-v1",
+  "hostModuleSha256": "e276ad55d5bc26c1fd1c2d740b373761e18b1e629b7fd830f3d301e0e05ab548",
+  "browserModuleSha256": "272fa43b83ac8dc3ed6473a62bedebe7c7e6f9e5cfbc7644075b64ecb5993cf1",
+  "fileSha256": "67b0adc139122e592553f0613c1be63a6e141c27f16d2014418f6efc01824358",
+  "filePrefixSha256": "ac3a3ddbbf69b3aef2ce3cf6d50d3f015b79e9bf5d5c7e975e139835513e46c4",
+  "uiInvocations": {
+    "createClicks": 1,
+    "sendClicks": 0
+  },
+  "acceptance": {
+    "A01": "not exercised",
+    "A04": "not exercised; only successful native steer path can pass",
+    "A03": "not exercised; no queued followup",
+    "A09": "not exercised; leave any approval pending",
+    "A08": "not exercised",
+    "A18": "not exercised; no transport manipulation"
+  },
+  "mode": "actions",
+  "argvFlags": {
+    "actions": true,
+    "authorizeActionWrites": true,
+    "authorizeSteer": true,
+    "preflightOnly": false,
+    "actionsAuthorized": true
+  },
+  "ids": {
+    "previousContextMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072",
+    "parentSha256": "fca04796915ba05b61c8526030af80c25c45248a17f24967878424540919d978",
+    "standbySha256": "9c350d6269a80ce84d22c066ff472d2f1542c9b1b5c37e9776c6ce017afe58a2",
+    "threadSha256": "115b0af7c5dda1904f27226a8d2edf9aadeb791f2c2dd38b0a2c3d0674d21f75",
+    "turnSha256": "81d79e4a13657595047337b484ba2b8e9a242c6eb49ed7f36b5707a87c1c5906"
+  },
+  "preflight": {
+    "rows": [
+      {
+        "context": "production-panel-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": false,
+        "methodCallable": false,
+        "classification": "missing-injection"
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.workspace.archiveSession",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      }
+    ],
+    "ready": true,
+    "parentCreate": {
+      "path": "remote.session.create",
+      "stage": "callable-resolved-no-invocation",
+      "invocationAttempted": false,
+      "receiptReceived": false
+    }
+  },
+  "commandSha256": "4ba81223ca357fda4f25d1367b39732aeeff28009e74dd8f200e7614654084d4",
+  "promptSha256": "b03f22716e8294eb295ecbe192384852d13644b60e102d34929a6c8ebc9e6c2a",
+  "supplementSha256": "10760e40f2ae4bb515b9c82f82b912fe6bc261384ee01c62ec0ce7ec5fbf10ad",
+  "lastStatus": {
+    "execution": "running",
+    "revision": 14,
+    "activeTurnSha256": "81d79e4a13657595047337b484ba2b8e9a242c6eb49ed7f36b5707a87c1c5906",
+    "threadSha256": "115b0af7c5dda1904f27226a8d2edf9aadeb791f2c2dd38b0a2c3d0674d21f75",
+    "messages": [
+      {
+        "source": "human",
+        "state": "submitted",
+        "turnSha256": "81d79e4a13657595047337b484ba2b8e9a242c6eb49ed7f36b5707a87c1c5906"
+      }
+    ],
+    "approvals": [],
+    "outcomes": []
+  },
+  "nativeGeneration": 1,
+  "invocationDiagnostic": {
+    "parentCreate": {
+      "path": "remote.session.create",
+      "stage": "envelope-received",
+      "invocationAttempted": true,
+      "receiptReceived": true
+    },
+    "preflight": [
+      {
+        "context": "production-panel-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": false,
+        "methodCallable": false,
+        "classification": "missing-injection"
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.workspace.archiveSession",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      }
+    ],
+    "writeObservation": "DOM single-click counters and saved public messages; no RPC wrappers"
+  },
+  "failure": {
+    "code": "RUNNER_FAILURE",
+    "phase": "one-real-ui-create",
+    "messageSha256": "4688c61c7c1e8e61cb2d148f82611d5991f41499698e7305c15f393db2f8d605"
+  },
+  "durationMs": 29375
+}

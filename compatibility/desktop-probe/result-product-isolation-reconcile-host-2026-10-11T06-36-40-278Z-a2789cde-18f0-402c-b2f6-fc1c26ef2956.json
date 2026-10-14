@@ -1,0 +1,25 @@
+{
+  "kind": "production-desktop-isolation-reconcile-host",
+  "runId": "a2789cde-18f0-402c-b2f6-fc1c26ef2956",
+  "mode": "cleanup",
+  "at": "2026-10-11T06:36:40.278Z",
+  "cancelled": false,
+  "exited": true,
+  "outcome": {
+    "exitCode": 0,
+    "signal": null
+  },
+  "summary": {
+    "kind": "production-desktop-isolation-reconcile",
+    "runId": "a2789cde-18f0-402c-b2f6-fc1c26ef2956",
+    "mode": "cleanup",
+    "pass": true,
+    "checks": 76,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-isolation-reconcile-2026-10-11T06-36-40-272Z-a2789cde-18f0-402c-b2f6-fc1c26ef2956.json",
+    "retainedForHuman": false
+  },
+  "stdoutBytes": 353,
+  "stderrBytes": 0,
+  "stdoutSha256": "24aa194753f00830789247f1a9b4097bebf0c2aa0e166b009ed19dde2e407358",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

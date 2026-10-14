@@ -1,0 +1,12 @@
+{
+  "kind": "product-desktop-browser",
+  "mode": "smoke",
+  "time": "2026-10-11T03-43-16-092Z",
+  "origin": "http://127.0.0.1:19387",
+  "outcome": {
+    "exitCode": 1,
+    "signal": null
+  },
+  "exited": true,
+  "output": "{\"type\":\"standby-product-progress\",\"phase\":\"read-only-generated-list\",\"runId\":\"26e0d661-8541-4492-9282-b47440271745\"}\n{\"type\":\"standby-product-result\",\"pass\":false,\"runId\":\"26e0d661-8541-4492-9282-b47440271745\",\"resultPath\":\"/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-browser-2026-10-11T03-43-16-280Z-26e0d661-8541-4492-9282-b47440271745.json\",\"checks\":[{\"name\":\"production-slot-mounted-and-unique-mainView\",\"pass\":true,\"detail\":{}},{\"name\":\"read-only-generated-list-human-guard-accepted\",\"pass\":false,\"detail\":{\"sameMainView\":true,\"envelopeOk\":false,\"code\":\"codexStandby/ACCESS_DENIED\",\"summary\":\"An authenticated operator invocation is required.\"}}],\"failure\":{\"phase\":\"read-only-generated-list\",\"name\":\"Error\",\"messageSha256\":\"058ca8dcd463e7e1e1d7c36d50678668ca63ff41dd3fd55f718c4b7002f6e69e\",\"summary\":\"Check failed: [opaque]\"}}\n"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "production-approval-preset-readonly",
+  "schema": 1,
+  "runId": "d2fbd23a-6c8e-42a6-aa37-fe9f7baeb730",
+  "at": "2026-10-11T07:55:22.788Z",
+  "pass": true,
+  "expectedMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+  "sceneMutations": 0,
+  "actualPresetSha256": "fe6d3468cf5c74d8ec2a95b40f2e05338c37a4202f8fad692d2b64a9cf9b468a",
+  "defaultPresetSha256": "fe6d3468cf5c74d8ec2a95b40f2e05338c37a4202f8fad692d2b64a9cf9b468a",
+  "actualEqualsDefault": true,
+  "asOfSeq": 3,
+  "scope": "known-live-session-only; production browser must separately verify current mainView",
+  "checkpointPath": "/tmp/dsh-standby-dev/desktop-approval-preset-checkpoints/checkpoint-product-approval-preset-d2fbd23a-6c8e-42a6-aa37-fe9f7baeb730.json",
+  "code": "KNOWN_LIVE_PRESET_OBSERVED"
+}

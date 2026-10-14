@@ -1,0 +1,71 @@
+{
+  "kind": "production-ui-progress",
+  "runId": "044624f9-230d-4a62-968e-256ebddf2d6b",
+  "at": "2026-10-11T06:31:18.821Z",
+  "pass": false,
+  "passMeaning": "Only bounded A05 progress/reopen/refresh and partial A18 production mounting/new stream checks; never full A01–A18 or native approval acceptance.",
+  "acceptance": {
+    "A05": "not exercised",
+    "A18": "not exercised",
+    "A09": "not exercised; human approval remains required"
+  },
+  "checks": [
+    {
+      "name": "real-panel-context-public-navigation",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "initial-context-main-is-known-synthetic",
+      "pass": false,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "retain-for-human-review",
+      "pass": false,
+      "humanApprovalRequired": false,
+      "mutationUncertain": false,
+      "ownsConfirmedParent": false,
+      "ownsConfirmedStandby": false,
+      "progressCompleted": false
+    }
+  ],
+  "receipts": [],
+  "streamGenerations": [
+    {
+      "label": "failure-final-read",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": []
+    }
+  ],
+  "browserErrors": [],
+  "mode": "progress",
+  "phase": "initializing",
+  "priorCreateFailure": "Unresolved historical mutation uncertainty; this runner neither retries nor reconciles that run.",
+  "ids": {
+    "previousContextMainSha256": "6a7bbf27b4d83673a32f8bc86a65b5f776b5ecf09f81657ac5b307491f05767e",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072"
+  },
+  "invocationDiagnostic": {
+    "parentCreate": {
+      "path": "remote.session.create",
+      "stage": "not-resolved",
+      "invocationAttempted": false,
+      "receiptReceived": false
+    },
+    "preflight": [],
+    "productionCreateAttempted": false,
+    "pendingUiWrites": 0,
+    "uiWriteUncertain": false
+  },
+  "failure": {
+    "code": "CHECK_FAILED",
+    "phase": "initializing",
+    "messageSha256": "c11bb8b0b5e9eecb6b16d3090501f8f31dc2477e9d3bb0a69bc89ac3414cb5a5"
+  },
+  "durationMs": 971
+}

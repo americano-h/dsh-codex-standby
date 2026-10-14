@@ -1,0 +1,21 @@
+{
+  "kind": "production-ui-progress-read-only-reconcile",
+  "runId": "22abc9e8-206f-40cf-a039-6ca8d63dc469",
+  "pass": false,
+  "mode": "read-only",
+  "historicalRunId": "0b134e75-5f6c-47ea-b04d-407754447ae2",
+  "noDomainWrites": true,
+  "coverage": "Saved-state inspection only; does not retroactively pass reopen/refresh or native approval",
+  "hostModuleSha256": "931c7fab8dd9802a7da3a3a4819f4c0fa1e6b7c03459b08ac86610d070d06412",
+  "browserModuleSha256": "8667e5f4012273e5be2cb7337b1a528ca2e546f2a688378d43d5c438658a1de0",
+  "argvFlags": {
+    "readOnly": true,
+    "progress": false
+  },
+  "reads": [],
+  "mainViewSha256": [],
+  "failure": {
+    "messageSha256": "e1d80430f5dbfa79eb0823f4fc9e382e6224e406dbd77e0f3d1b0b947f54c388"
+  },
+  "durationMs": 833
+}

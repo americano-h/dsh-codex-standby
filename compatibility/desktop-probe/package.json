@@ -1,0 +1,9 @@
+{
+  "name": "dsh-codex-standby-desktop-probe",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {".": "./lib/index.js", "./client": "./lib/client.js", "./remote": "./lib/typert.remote-client.js", "./cordis.patch.yml": "./cordis.patch.yml", "./package.json": "./package.json"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "inject": ["@deepseek-ai/dsh-api-gateway", "@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-client-ui-session"]}},
+  "scripts": {"build": "node build.mjs"}
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "web-access",
+  "runId": "a3f73c9a-74c4-4c94-9fe7-14d09e7bb0f6",
+  "sourceRunId": "b7bb7506-8817-4a89-bdb5-46a2903a0f8e",
+  "at": "2026-10-11T11:07:00.220Z",
+  "hostModuleSha256": "a1f837a87d7bbfd397d6ea850a5702a1cef83f089394ef35bab8233c77e5c00a",
+  "browserModuleSha256": "940f2f906aa08d1cbf7ab121f59b522824c5b3c7a45e33c76e0ed324008c7b85",
+  "pass": true,
+  "phase": "completed",
+  "checks": [
+    {
+      "name": "owned-source-scene",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "matching-host-claim",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "owned-A-terminal-no-pending",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "reuse-owned-A-workspace",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "synthetic-approval-not-present",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "wrong-parent-status-ownership-denied",
+      "pass": true,
+      "detail": {
+        "accessDenied": true,
+        "ownershipStage": true
+      }
+    },
+    {
+      "name": "wrong-parent-send-ownership-denied",
+      "pass": true,
+      "detail": {
+        "accessDenied": true,
+        "ownershipStage": true
+      }
+    },
+    {
+      "name": "wrong-parent-stop-ownership-denied",
+      "pass": true,
+      "detail": {
+        "accessDenied": true,
+        "ownershipStage": true
+      }
+    },
+    {
+      "name": "wrong-parent-approve-ownership-denied",
+      "pass": true,
+      "detail": {
+        "accessDenied": true,
+        "ownershipStage": true
+      }
+    },
+    {
+      "name": "forged-identity-rejected-before-store-path",
+      "pass": true,
+      "detail": {
+        "accessDenied": true,
+        "storeIdentityStage": true
+      }
+    },
+    {
+      "name": "owned-A-public-status-unchanged",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "owned-A-journal-bytes-and-sequence-unchanged",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "invocations": {
+    "parentCreate": 1,
+    "status": 1,
+    "send": 1,
+    "stop": 1,
+    "approve": 1,
+    "forgedStatus": 1
+  },
+  "scope": "A12 public Remote ownership denial only; model tools not exercised; Web is not Desktop acceptance",
+  "mutationUncertain": false,
+  "before": {
+    "statusSha256": "2a833df18859a5eca5dd1f0c7b56cdddde01a45ce45b1a27c0855be4c0bddc41",
+    "journal": {
+      "sha256": "d17eb1ecfb47ebd0a08a67d0e3d0f7410ad2beaa32ac6048df2421063f6ccca1",
+      "seq": 29,
+      "bytes": 36451
+    }
+  },
+  "ids": {
+    "sourceParentSha256": "2200094ae643e0bc85cb856662385c275367b673bb234a77f738daf5272f5a35",
+    "parentBSha256": "66f19df8ae14889941ccc6c164635c7a35688c51b0f4edc4687bbc1b30f2e362",
+    "standbySha256": "b67b6d63673ed9c8c639a4a35475b330e98ed835238d43df3bfcfaa53e502a61",
+    "workspaceSha256": "5fee0cda7823aadcab6b6368e493f07d953b3189011b4834b0629e7365ec0733"
+  },
+  "after": {
+    "statusSha256": "2a833df18859a5eca5dd1f0c7b56cdddde01a45ce45b1a27c0855be4c0bddc41",
+    "journal": {
+      "sha256": "d17eb1ecfb47ebd0a08a67d0e3d0f7410ad2beaa32ac6048df2421063f6ccca1",
+      "seq": 29,
+      "bytes": 36451
+    }
+  }
+}

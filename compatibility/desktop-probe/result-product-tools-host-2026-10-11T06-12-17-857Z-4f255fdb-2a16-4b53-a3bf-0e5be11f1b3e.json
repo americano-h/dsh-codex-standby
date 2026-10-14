@@ -1,0 +1,31 @@
+{
+  "kind": "production-model-tools-host",
+  "runId": "4f255fdb-2a16-4b53-a3bf-0e5be11f1b3e",
+  "at": "2026-10-11T06:12:17.857Z",
+  "pass": true,
+  "providersBefore": [
+    "codex",
+    "spawn",
+    "fork"
+  ],
+  "sourcePresetSha256": "fe6d3468cf5c74d8ec2a95b40f2e05338c37a4202f8fad692d2b64a9cf9b468a",
+  "syntheticPresetSha256": "78991330f889ebe0218c560661a6511eaf16f461e757d03fc7051000bfcfb957",
+  "copiedDeclaredRows": 19,
+  "appendedRows": 2,
+  "childExited": true,
+  "exitCode": 0,
+  "stdoutSha256": "fcd0063e4d98b52f7c9203b65c4bab0406bdc95456064c75ba3fdf53257b77a3",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "summary": {
+    "pass": true,
+    "checks": 18,
+    "resultFile": "/Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/desktop-probe/result-product-tools-2026-10-11T06-13-29-220Z-4f255fdb-2a16-4b53-a3bf-0e5be11f1b3e.json"
+  },
+  "providersAfter": [
+    "codex",
+    "spawn",
+    "fork"
+  ],
+  "syntheticDefinitionRetainedUntilHelperDisposal": true,
+  "cancelled": false
+}

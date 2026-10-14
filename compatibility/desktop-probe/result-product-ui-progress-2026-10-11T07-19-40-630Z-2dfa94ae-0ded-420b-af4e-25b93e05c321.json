@@ -1,0 +1,616 @@
+{
+  "kind": "production-ui-progress",
+  "runId": "2dfa94ae-0ded-420b-af4e-25b93e05c321",
+  "at": "2026-10-11T07:18:54.449Z",
+  "pass": true,
+  "passMeaning": "Only bounded A05 progress/reopen/refresh and partial A18 production mounting/new stream checks; never full A01–A18 or native approval acceptance.",
+  "acceptance": {
+    "A05": "passed bounded real eight-part command output with close/reopen while running, same standby/thread/turn, page refresh, saved timeline and one execution",
+    "A18": "partial: actual production root/child mount, generated watch handles and ready frames on close/reopen and refreshed carrier; no deliberate transport-failure reconnect or full A18 claim",
+    "A09": "not exercised; human approval remains required"
+  },
+  "checks": [
+    {
+      "name": "real-panel-context-public-navigation",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "initial-context-main-is-known-synthetic",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "operations-namespaces-resolved-before-any-write",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "fresh-server-parent-not-initial-context-main",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "real-command-ui-and-public-progress-running",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "reopen-same-running-standby-thread-turn",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "refresh-same-context-selection-thread-history",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "exactly-one-execution-eight-real-output-lines",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "actual-generated-watch-ready-dense-replay-cursors",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "ui-command-history-has-no-duplicate-terminal-events",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-standby-archived-confirmed",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-mainView-guard",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "own-view-closed-context-initial-main-restored",
+      "pass": true,
+      "detail": {}
+    }
+  ],
+  "cleanup": [
+    {
+      "action": "own-standby-archive",
+      "pass": true
+    },
+    {
+      "action": "own-parent-archive",
+      "pass": true
+    }
+  ],
+  "receipts": [
+    {
+      "method": "create",
+      "requestIdSha256": "06e00d4c892c52497dc1d4305b1c8e29151de33fc57b563bffecbcded0c4a720",
+      "agentIdSha256": "4a80ea01e0d955467026e7d6bbd5adae575ea32d196393bdc39071ece84742cf",
+      "messageIdSha256": "022c6a3a1acc5c123ec47d10517e2a4332d502541ca0bc7d7cf49d6afb9705b8",
+      "accepted": true,
+      "deliveryState": "queued",
+      "revision": 1
+    },
+    {
+      "method": "archive",
+      "requestIdSha256": "9f4e631eb90bc0f6ebf886a26acce6bab370b76d177272ceaff0e9955d4b847a",
+      "agentIdSha256": "4a80ea01e0d955467026e7d6bbd5adae575ea32d196393bdc39071ece84742cf",
+      "accepted": true,
+      "deliveryState": "archive",
+      "revision": 26
+    }
+  ],
+  "streamGenerations": [
+    {
+      "label": "running-before-output-wait",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": [
+        {
+          "afterSeq": 0,
+          "ready": [
+            {
+              "highWater": 1,
+              "generation": 1,
+              "carrierGeneration": 1
+            }
+          ],
+          "events": [
+            {
+              "seq": 1,
+              "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+              "kind": "message.accepted"
+            }
+          ],
+          "disposed": false,
+          "identityMatches": true
+        }
+      ]
+    },
+    {
+      "label": "before-close",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": [
+        {
+          "afterSeq": 0,
+          "ready": [
+            {
+              "highWater": 1,
+              "generation": 1,
+              "carrierGeneration": 1
+            }
+          ],
+          "events": [
+            {
+              "seq": 1,
+              "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+              "kind": "message.accepted"
+            },
+            {
+              "seq": 2,
+              "eventIdSha256": "e3677b78ffacc238569ecc228dcd57a8a2496ddba1b954ecd32e457ba9352941",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 3,
+              "eventIdSha256": "fc5bbee90b89644019ff326fa035cf0f212735bdec5451f0a999b664318a6f6b",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 4,
+              "eventIdSha256": "cd84d6888958eade255caf505963cf5ebbff767740169ba1ac0d084ecabd338f",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 5,
+              "eventIdSha256": "90ba45e1cbf0aac67e153fe1f98a6dd9da6e192834bddbc759f330eddffdb3dc",
+              "kind": "assistant.delta"
+            },
+            {
+              "seq": 6,
+              "eventIdSha256": "09f5da112f769cc456c87b72094435e8bc3e15151ade14a8dbcedf59230753f4",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 7,
+              "eventIdSha256": "84cc2af2775fba7f00788d784da0176209ee86d49964beaa0bd631be7e28b81c",
+              "kind": "command.started"
+            },
+            {
+              "seq": 8,
+              "eventIdSha256": "1b5ee0bc5284b88804beb7c7bd69e5e2758ef8fd35433153f5f8d1f851efb3aa",
+              "kind": "command.output"
+            }
+          ],
+          "disposed": false,
+          "identityMatches": true
+        }
+      ]
+    },
+    {
+      "label": "after-reopen",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": [
+        {
+          "afterSeq": 0,
+          "ready": [
+            {
+              "highWater": 1,
+              "generation": 1,
+              "carrierGeneration": 1
+            }
+          ],
+          "events": [
+            {
+              "seq": 1,
+              "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+              "kind": "message.accepted"
+            },
+            {
+              "seq": 2,
+              "eventIdSha256": "e3677b78ffacc238569ecc228dcd57a8a2496ddba1b954ecd32e457ba9352941",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 3,
+              "eventIdSha256": "fc5bbee90b89644019ff326fa035cf0f212735bdec5451f0a999b664318a6f6b",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 4,
+              "eventIdSha256": "cd84d6888958eade255caf505963cf5ebbff767740169ba1ac0d084ecabd338f",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 5,
+              "eventIdSha256": "90ba45e1cbf0aac67e153fe1f98a6dd9da6e192834bddbc759f330eddffdb3dc",
+              "kind": "assistant.delta"
+            },
+            {
+              "seq": 6,
+              "eventIdSha256": "09f5da112f769cc456c87b72094435e8bc3e15151ade14a8dbcedf59230753f4",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 7,
+              "eventIdSha256": "84cc2af2775fba7f00788d784da0176209ee86d49964beaa0bd631be7e28b81c",
+              "kind": "command.started"
+            },
+            {
+              "seq": 8,
+              "eventIdSha256": "1b5ee0bc5284b88804beb7c7bd69e5e2758ef8fd35433153f5f8d1f851efb3aa",
+              "kind": "command.output"
+            }
+          ],
+          "disposed": true,
+          "identityMatches": true
+        },
+        {
+          "afterSeq": 0,
+          "ready": [
+            {
+              "highWater": 8,
+              "generation": 1,
+              "carrierGeneration": 1
+            }
+          ],
+          "events": [
+            {
+              "seq": 1,
+              "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+              "kind": "message.accepted"
+            },
+            {
+              "seq": 2,
+              "eventIdSha256": "e3677b78ffacc238569ecc228dcd57a8a2496ddba1b954ecd32e457ba9352941",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 3,
+              "eventIdSha256": "fc5bbee90b89644019ff326fa035cf0f212735bdec5451f0a999b664318a6f6b",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 4,
+              "eventIdSha256": "cd84d6888958eade255caf505963cf5ebbff767740169ba1ac0d084ecabd338f",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 5,
+              "eventIdSha256": "90ba45e1cbf0aac67e153fe1f98a6dd9da6e192834bddbc759f330eddffdb3dc",
+              "kind": "assistant.delta"
+            },
+            {
+              "seq": 6,
+              "eventIdSha256": "09f5da112f769cc456c87b72094435e8bc3e15151ade14a8dbcedf59230753f4",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 7,
+              "eventIdSha256": "84cc2af2775fba7f00788d784da0176209ee86d49964beaa0bd631be7e28b81c",
+              "kind": "command.started"
+            },
+            {
+              "seq": 8,
+              "eventIdSha256": "1b5ee0bc5284b88804beb7c7bd69e5e2758ef8fd35433153f5f8d1f851efb3aa",
+              "kind": "command.output"
+            },
+            {
+              "seq": 9,
+              "eventIdSha256": "a4b6d0240bdc16de181be8438674704cea6cf927d5478058db35688942aed1bf",
+              "kind": "command.output"
+            }
+          ],
+          "disposed": false,
+          "identityMatches": true
+        }
+      ]
+    },
+    {
+      "label": "after-refresh",
+      "root": true,
+      "child": true,
+      "pluginRestored": true,
+      "streams": [
+        {
+          "afterSeq": 0,
+          "ready": [
+            {
+              "highWater": 9,
+              "generation": 1,
+              "carrierGeneration": 1
+            }
+          ],
+          "events": [
+            {
+              "seq": 1,
+              "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+              "kind": "message.accepted"
+            },
+            {
+              "seq": 2,
+              "eventIdSha256": "e3677b78ffacc238569ecc228dcd57a8a2496ddba1b954ecd32e457ba9352941",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 3,
+              "eventIdSha256": "fc5bbee90b89644019ff326fa035cf0f212735bdec5451f0a999b664318a6f6b",
+              "kind": "tool.activity"
+            },
+            {
+              "seq": 4,
+              "eventIdSha256": "cd84d6888958eade255caf505963cf5ebbff767740169ba1ac0d084ecabd338f",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 5,
+              "eventIdSha256": "90ba45e1cbf0aac67e153fe1f98a6dd9da6e192834bddbc759f330eddffdb3dc",
+              "kind": "assistant.delta"
+            },
+            {
+              "seq": 6,
+              "eventIdSha256": "09f5da112f769cc456c87b72094435e8bc3e15151ade14a8dbcedf59230753f4",
+              "kind": "assistant.completed"
+            },
+            {
+              "seq": 7,
+              "eventIdSha256": "84cc2af2775fba7f00788d784da0176209ee86d49964beaa0bd631be7e28b81c",
+              "kind": "command.started"
+            },
+            {
+              "seq": 8,
+              "eventIdSha256": "1b5ee0bc5284b88804beb7c7bd69e5e2758ef8fd35433153f5f8d1f851efb3aa",
+              "kind": "command.output"
+            },
+            {
+              "seq": 9,
+              "eventIdSha256": "a4b6d0240bdc16de181be8438674704cea6cf927d5478058db35688942aed1bf",
+              "kind": "command.output"
+            }
+          ],
+          "disposed": false,
+          "identityMatches": true
+        }
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "mode": "progress",
+  "phase": "owned-parent-archive",
+  "generation": "b21progress-source-memo-v3",
+  "hostModuleSha256": "9401bd916b969b171ec741d8ec460b1f45a4ef340c6acc6e25713bc5c041c341",
+  "browserModuleSha256": "46177aeda6d28730c059a1a0731776e52be9940c1145e23ec04918cc69501ca8",
+  "argvFlags": {
+    "progress": true,
+    "authorizeProgressWrites": true,
+    "preflightOnly": false,
+    "progressAuthorized": true
+  },
+  "priorCreateFailure": "Unresolved historical mutation uncertainty; this runner neither retries nor reconciles that run.",
+  "ids": {
+    "previousContextMainSha256": "33973ac86dfa9a5573c8c1c7f264808a6c3faabba5f94d16e5eb28e2f9fbf91d",
+    "workspaceSha256": "ccd61da19104185fe6d0717d1690921cc36f7be78d03ddefd0f69f9badb1b072",
+    "parentSha256": "e662c0bda56ff30f85ddf15b0a2c6bd1bb37cfe4b202795e2904baa3f110ab35",
+    "standbySha256": "4a80ea01e0d955467026e7d6bbd5adae575ea32d196393bdc39071ece84742cf",
+    "threadSha256": "caff115683e96e8da01531f0ed279a1100a57e7b11ea4e2bf158b4a0aaffb673",
+    "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52"
+  },
+  "preflight": {
+    "rows": [
+      {
+        "context": "production-panel-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": false,
+        "methodCallable": false,
+        "classification": "missing-injection"
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.session.create",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      },
+      {
+        "context": "operations-child",
+        "path": "remote.workspace.archiveSession",
+        "namespaceAvailable": true,
+        "methodCallable": true,
+        "classification": null
+      }
+    ],
+    "ready": true,
+    "parentCreate": {
+      "path": "remote.session.create",
+      "stage": "callable-resolved-no-invocation",
+      "invocationAttempted": false,
+      "receiptReceived": false
+    }
+  },
+  "promptSha256": "3c18f82e1a5beee2e9ec4e44b537f5c1c5b5582d2ad2c8ba9d5bab93f7b6490a",
+  "commandSha256": "4b4af82d8d34b90773eb05c41b63871c20cecb526393c87b98402e5d44a664bb",
+  "lastStatus": {
+    "execution": "paused",
+    "revision": 26,
+    "activeTurnSha256": null,
+    "threadSha256": "caff115683e96e8da01531f0ed279a1100a57e7b11ea4e2bf158b4a0aaffb673",
+    "messages": [
+      {
+        "source": "human",
+        "state": "completed",
+        "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52"
+      }
+    ],
+    "approvals": [],
+    "outcomes": [
+      {
+        "status": "completed",
+        "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52"
+      }
+    ]
+  },
+  "lastProgressEvents": [
+    {
+      "seq": 1,
+      "kind": "message.accepted",
+      "turnSha256": null,
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 2,
+      "kind": "tool.activity",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 3,
+      "kind": "tool.activity",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 4,
+      "kind": "assistant.completed",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 5,
+      "kind": "assistant.delta",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 6,
+      "kind": "assistant.completed",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 7,
+      "kind": "command.started",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": false
+    },
+    {
+      "seq": 8,
+      "kind": "command.output",
+      "turnSha256": "20da3b0e4c6119990d1da37df7701a41396ee538bb4fe5c8bdd0c64831879e52",
+      "containsFirstProgressLine": true
+    }
+  ],
+  "latestStreamSnapshot": {
+    "label": "latest-output-wait",
+    "root": true,
+    "child": true,
+    "pluginRestored": true,
+    "streams": [
+      {
+        "afterSeq": 0,
+        "ready": [
+          {
+            "highWater": 1,
+            "generation": 1,
+            "carrierGeneration": 1
+          }
+        ],
+        "events": [
+          {
+            "seq": 1,
+            "eventIdSha256": "689400ae17c383be489bd9260db11afc3e11a13b470a2a02a35011ebbb85a48c",
+            "kind": "message.accepted"
+          },
+          {
+            "seq": 2,
+            "eventIdSha256": "e3677b78ffacc238569ecc228dcd57a8a2496ddba1b954ecd32e457ba9352941",
+            "kind": "tool.activity"
+          },
+          {
+            "seq": 3,
+            "eventIdSha256": "fc5bbee90b89644019ff326fa035cf0f212735bdec5451f0a999b664318a6f6b",
+            "kind": "tool.activity"
+          },
+          {
+            "seq": 4,
+            "eventIdSha256": "cd84d6888958eade255caf505963cf5ebbff767740169ba1ac0d084ecabd338f",
+            "kind": "assistant.completed"
+          },
+          {
+            "seq": 5,
+            "eventIdSha256": "90ba45e1cbf0aac67e153fe1f98a6dd9da6e192834bddbc759f330eddffdb3dc",
+            "kind": "assistant.delta"
+          },
+          {
+            "seq": 6,
+            "eventIdSha256": "09f5da112f769cc456c87b72094435e8bc3e15151ade14a8dbcedf59230753f4",
+            "kind": "assistant.completed"
+          },
+          {
+            "seq": 7,
+            "eventIdSha256": "84cc2af2775fba7f00788d784da0176209ee86d49964beaa0bd631be7e28b81c",
+            "kind": "command.started"
+          },
+          {
+            "seq": 8,
+            "eventIdSha256": "1b5ee0bc5284b88804beb7c7bd69e5e2758ef8fd35433153f5f8d1f851efb3aa",
+            "kind": "command.output"
+          }
+        ],
+        "disposed": false,
+        "identityMatches": true
+      }
+    ]
+  },
+  "progressWindow": {
+    "enteredOnRealOutputDelta": true,
+    "firstLineSeenAtEntry": true,
+    "requiresExactEightLinesAtCompletion": true
+  },
+  "progress": {
+    "beforeCloseSeq": 8,
+    "afterReopenSeq": 9,
+    "sameRunningTurn": true
+  },
+  "commandMetadata": {
+    "expectedLiteralSha256": "4b4af82d8d34b90773eb05c41b63871c20cecb526393c87b98402e5d44a664bb",
+    "nativeDisplaySha256": "dcfdb4172ead021689cd563c8e391dc4fe6ea7a3c88eb0be37c6414f08d8f44a",
+    "matchedFiniteForm": "/bin/zsh:double",
+    "allowedForms": 7
+  },
+  "cursorBehavior": {
+    "componentRemountReplaysFromZero": 3,
+    "transportFailureReconnect": "not exercised",
+    "identityAndTimelineCursorVerified": true
+  },
+  "durationMs": 44795
+}
