@@ -1,21 +1,21 @@
 # DSH Codex Standby
 
-[简体中文](README.zh.md) · Version `0.1.0`
+[English](README-en.md) · 版本 `0.1.0`
 
-DSH Codex Standby lets DeepSeek Harness delegate a task to a local Codex CLI from an ongoing conversation. It was built for work that spans several rounds of review and follow-up. DSH keeps the task context in a native child conversation, and Codex resumes the thread associated with that child when you return to it.
+DSH Codex Standby 让 DeepSeek Harness 在会话中把任务委派给本机 Codex CLI。插件面向需要多轮审阅和追问的工作。DSH 在原生子会话中保留任务上下文，回到该子会话时，Codex 会继续使用已绑定的 thread。
 
-## What it does
+## 功能
 
-- **Delegate with context.** Select **@Codex standby** in the main conversation and send a task. The child receives relevant conversation context, current instructions and the workspace. It forwards the task to the local Codex CLI.
-- **Resume the same task.** Results from parent-assigned tasks return to the parent. Follow-ups typed in the child stay there. The parent can reference that child with `@` to look up prior results without starting a new Codex turn.
-- **Use DSH's conversation controls.** Open a child from its card or sidebar, queue follow-ups while it is busy, and stop the active turn. Workspace access and approvals follow the task's permissions.
-- **Choose a Codex model.** Set a plugin default, select a model for a single child, or use the current CLI configuration. The interface follows DSH's language setting and includes eight translations.
+- **带着上下文委派。** 在主会话选择 **@Codex standby** 并发送任务。子会话继承相关上下文、本轮要求和工作区，再把任务交给本机 Codex CLI 执行。
+- **在同一会话续问。** 主会话发起的任务完成后自动回报。用户在子会话直接追问，答复留在子会话。主会话可以用 `@` 引用该子会话，查阅已有结果，无需发起新的 Codex 轮次。
+- **沿用 DSH 会话操作。** 通过任务卡片或侧栏打开子会话，忙时排队，必要时停止当前轮次。工作区访问和审批遵循该任务的权限。
+- **选择 Codex 模型。** 可设置插件默认模型、为单个子会话选模，或沿用 CLI 当前配置。界面跟随 DSH 通用语言，提供八种语言。
 
-## Install
+## 安装
 
-You need DSH `0.2.3-alpha.2` and a local Codex CLI that is available to the DSH process and already signed in. Use `dsh --version` and `codex login status` to check. The release can be installed into a compatible DSH Profile, including `web` and `desktop`. The interactive workflow was tested in DSH Web on macOS.
+需要 DSH `0.2.3-alpha.2`，以及 DSH 进程可访问、已登录的本机 Codex CLI。可用 `dsh --version` 和 `codex login status` 检查。正式版支持安装到兼容的 DSH Profile，包括 `web` 和 `desktop`。交互流程在 macOS 的 DSH Web 上实测过。
 
-Clone the repository or download the [prebuilt bundle](deploy/dsh-codex-standby-0.1.0.tgz). Keep the bundle at a stable path so the profile can reinstall it.
+可以克隆仓库，也可以直接下载[预编译安装包](deploy/dsh-codex-standby-0.1.0.tgz)。请将安装包保存在固定路径，供该 Profile 后续重装。
 
 ```sh
 git clone https://github.com/americano-h/dsh-codex-standby.git
@@ -23,22 +23,22 @@ cd dsh-codex-standby
 dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.1.0.tgz"
 ```
 
-For `--profile desktop`, open DSH Desktop once to initialize its Profile, then fully quit it before running the install command. You can also specify a compatible custom Profile by name. If you downloaded the bundle separately, pass its absolute path. Start `dsh web` or reopen DSH Desktop, depending on the Profile you chose.
+安装到 DSH Desktop 时使用 `--profile desktop`。先打开一次 DSH Desktop 初始化 Profile，完全退出后再执行安装命令。也可指定兼容的自定义 Profile。若单独下载了安装包，传入其绝对路径。安装后按所选 Profile 启动 `dsh web` 或重新打开 DSH Desktop。
 
-Run `shasum -a 256 deploy/dsh-codex-standby-0.1.0.tgz` to verify the bundle. The expected SHA-256 is `121d50a8bd0066d054307b4790adbedb91d04df5ba70a5dd1e1ce44416446375`.
+使用 `shasum -a 256 deploy/dsh-codex-standby-0.1.0.tgz` 校验安装包。SHA-256 应为 `121d50a8bd0066d054307b4790adbedb91d04df5ba70a5dd1e1ce44416446375`。
 
-To update, install the new bundle into the same Profile. To uninstall, run `dsh plugin --profile web remove dsh-codex-standby`, substituting your Profile name as needed.
+升级时将新包安装到同一个 Profile。卸载可运行 `dsh plugin --profile web remove dsh-codex-standby`，其中 `web` 按实际 Profile 替换。
 
-## Try it and configure it
+## 试用与设置
 
-1. In **Settings → Codex Standby**, check that the plugin is enabled. If DSH cannot find the CLI, set the Codex executable to its absolute path.
-2. In a main conversation, select **@Codex standby** and send “Calculate 19 + 22 without changing any files.” The parent should receive **41**.
-3. Open the child and ask it to add 9. The child should reply **50**. Reference the child from the parent with `@` to ask what it returned.
-4. To add a model, enter its ID and display name under **Model catalog**, then save. Select it as the plugin default or in a child's model picker. **Use CLI configuration** follows the Codex CLI's current default.
+1. 在 **设置 → Codex Standby** 中确认插件已启用。若 DSH 找不到 CLI，可填写 Codex 可执行文件的绝对路径。
+2. 在主会话选择 **@Codex standby**，发送“请只读计算 19 + 22”。主会话应收到 **41**。
+3. 打开子会话并追问“再加 9”。子会话应答复 **50**。回到主会话，用 `@` 引用该子会话即可查询已有结果。
+4. 在 **模型目录** 填写模型 ID 和显示名称并保存，即可设为插件默认，或在子会话中单独选择。选择 **沿用 CLI 配置** 时使用 Codex CLI 当前的默认模型。
 
-## Build from source
+## 从源码构建
 
-Use the Node.js version required by [package.json](package.json). The DSH compatibility baseline uses Node.js `24.22.3` and pnpm `11.28.5`.
+使用 [package.json](package.json) 声明的 Node.js 版本。DSH 兼容基线使用 Node.js `24.22.3` 和 pnpm `11.28.5`。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -46,6 +46,6 @@ npm run check
 npm run install:profile -- web
 ```
 
-`npm run check` generates the host bindings, checks types and builds both bundles. It also runs the automated tests when the local test directory is available. For a release build, pass `desktop` or another compatible Profile to `install:profile`. Development builds with a `-dev` suffix use `npm run install:web` and the isolated `web` Profile.
+`npm run check` 会生成宿主绑定、检查类型并构建宿主端和客户端。本地有测试目录时也会执行自动化测试。构建正式版时，`install:profile` 可以指定 `desktop` 或其他兼容 Profile。带 `-dev` 后缀的开发版使用 `npm run install:web` 安装到隔离的 `web` Profile。
 
-The [source](src), [build scripts](scripts), [host configuration](cordis.patch.yml), [translations](locale) and dependency lockfile are part of the repository. [Issue tracker](https://github.com/americano-h/dsh-codex-standby/issues)
+仓库包含[源码](src)、[构建脚本](scripts)、[宿主配置](cordis.patch.yml)、[语言文件](locale)和依赖锁文件。[问题反馈](https://github.com/americano-h/dsh-codex-standby/issues)
