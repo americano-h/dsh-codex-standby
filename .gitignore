@@ -1,5 +1,59 @@
+# Development inputs. The deploy tarball contains the built runtime.
+/src/
+/scripts/
+/tests/
+/config/
+/locale/
+/icon.png
+/cordis.patch.yml
+/package.json
+/pnpm-workspace.yaml
+/pnpm-lock.yaml
+/package-lock.json
+/yarn.lock
+/tsconfig*.json
+
+# Requirements, project memory and test evidence
+/AGENTS.md
+/CLAUDE.md
+/PRD.md
+/prd_v*.md
+/spec.md
+/log.md
+/archive/
+/compatibility/
+/review/
+/design/
+/research/
+
+# Dependencies, generated files and local builds
 node_modules/
-node_modules
-lib/
+.pnpm-store/
+/lib/
+/dist/
+/coverage/
+/release/
+/*.tgz
 *.tsbuildinfo
+
+# Superseded deployment bundles
+/deploy/archive/
+/deploy/dsh-codex-standby-0.1.0.tgz
+/deploy/dsh-codex-standby-0.1.0-dev.[1-6].tgz
+
+# Local profiles, credentials, logs and editor state
+.dsh/
+.codex/
+.agents/
+/profiles/
+/plugin-data/
+/codex-standby.config.json
+.env
+.env.*
+.npmrc
+*.log
+*.tmp
 .DS_Store
+.obsidian/
+.vscode/
+.idea/

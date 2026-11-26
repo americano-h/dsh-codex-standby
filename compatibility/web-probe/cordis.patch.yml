@@ -1,9 +1,0 @@
-# Preparation only. Parent must add to isolated standby-dev explicitly after review.
-# No dsh.bundle / dsh.client auto-registration. Never mount in Desktop.
-- insert:
-    - id: codex-standby-web-smoke
-      name: /Users/mac/d/dsh-subagents/dsh-codex-standby/compatibility/web-probe/smoke-host.mjs
-      config:
-        run: false
-        expectedPort: 19388
-        nodePath: /Users/mac/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node

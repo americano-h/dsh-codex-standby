@@ -1,1 +1,0 @@
-{"name":"dsh-codex-standby-web-probe","version":"0.0.0","private":true,"type":"module","exports":{".":"./smoke-host.mjs","./package.json":"./package.json"}}

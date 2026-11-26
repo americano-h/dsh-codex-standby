@@ -1,9 +1,0 @@
-{
-  "kind": "production-tools-queue-inspection-host",
-  "runId": "918b3336-4b33-4f9d-9fdd-24078cc7f0a9",
-  "readOnly": true,
-  "exitCode": 0,
-  "exited": true,
-  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-}
