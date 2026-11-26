@@ -1,0 +1,15 @@
+{
+  "codexExecutable": "codex",
+  "autoUpdateCodex": false,
+  "codexUpdateCommand": [
+    "npm",
+    "install",
+    "--global",
+    "@openai/codex@latest"
+  ],
+  "maxProcesses": 3,
+  "idleProcessTtlMs": 600000,
+  "resumeQueueOnRestart": false,
+  "enabled": true,
+  "wakeBudget": 5
+}

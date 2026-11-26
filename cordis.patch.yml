@@ -1,0 +1,5 @@
+# Activate the host contribution via the DSH bundle installer.
+- insert:
+    - id: codex-standby
+      name: dsh-codex-standby
+      config: {}
