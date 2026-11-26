@@ -25,8 +25,6 @@ dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.1.0.tgz"
 
 安装到 DSH Desktop 时使用 `--profile desktop`。先打开一次 DSH Desktop 初始化 Profile，完全退出后再执行安装命令。也可指定兼容的自定义 Profile。若单独下载了安装包，传入其绝对路径。安装后按所选 Profile 启动 `dsh web` 或重新打开 DSH Desktop。
 
-使用 `shasum -a 256 deploy/dsh-codex-standby-0.1.0.tgz` 校验安装包。SHA-256 应为 `121d50a8bd0066d054307b4790adbedb91d04df5ba70a5dd1e1ce44416446375`。
-
 升级时将新包安装到同一个 Profile。卸载可运行 `dsh plugin --profile web remove dsh-codex-standby`，其中 `web` 按实际 Profile 替换。
 
 ## 试用与设置

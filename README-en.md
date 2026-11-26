@@ -25,8 +25,6 @@ dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.1.0.tgz"
 
 For `--profile desktop`, open DSH Desktop once to initialize its Profile, then fully quit it before running the install command. You can also specify a compatible custom Profile by name. If you downloaded the bundle separately, pass its absolute path. Start `dsh web` or reopen DSH Desktop, depending on the Profile you chose.
 
-Run `shasum -a 256 deploy/dsh-codex-standby-0.1.0.tgz` to verify the bundle. The expected SHA-256 is `121d50a8bd0066d054307b4790adbedb91d04df5ba70a5dd1e1ce44416446375`.
-
 To update, install the new bundle into the same Profile. To uninstall, run `dsh plugin --profile web remove dsh-codex-standby`, substituting your Profile name as needed.
 
 ## Try it and configure it
