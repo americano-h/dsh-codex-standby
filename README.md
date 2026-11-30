@@ -128,10 +128,10 @@ codex login status
 
 ### 方式一：从 npm 安装
 
-在 DSH 的「插件 → 添加插件」中输入 `dsh-codex-standby`，或使用命令行：
+在 DSH 的「插件 → 添加插件」中输入 `dsh-codex-standby@0.1.1`，或使用命令行：
 
 ```sh
-dsh plugin --profile web add dsh-codex-standby
+dsh plugin --profile web add dsh-codex-standby@0.1.1
 ```
 
 若 npm 镜像还未同步，可在命令末尾加上 `--registry=https://registry.npmjs.org`。

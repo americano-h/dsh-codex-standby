@@ -128,10 +128,10 @@ codex login status
 
 ### Option 1: install from npm
 
-Enter `dsh-codex-standby` under **Plugins → Add plugin** in DSH, or run:
+Enter `dsh-codex-standby@0.1.1` under **Plugins → Add plugin** in DSH, or run:
 
 ```sh
-dsh plugin --profile web add dsh-codex-standby
+dsh plugin --profile web add dsh-codex-standby@0.1.1
 ```
 
 If your npm mirror has not synced yet, append `--registry=https://registry.npmjs.org`.
