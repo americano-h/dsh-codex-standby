@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-standby",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Persistent Codex standby for DeepSeek Harness",
   "type": "module",
@@ -29,6 +29,8 @@
     "./icon": "./icon.png"
   },
   "files": [
+    "README.md",
+    "README-en.md",
     "config/config.default.json",
     "cordis.patch.yml",
     "lib/index.js",
@@ -79,20 +81,20 @@
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.1",
-    "@deepseek-ai/dsh-agent": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-agent-preset-registry": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-app-boot": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-client-connection": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-config-editor": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-llm": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-sdk-protocol": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-subagent": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-subprocess": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-typert-registry": "0.2.3-alpha.2",
-    "@deepseek-ai/dsh-workspace": "0.2.3-alpha.2"
+    "@deepseek-ai/cordis": "~4.1.0 || 4.2.0-alpha.1",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-agent-preset-registry": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-app-boot": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-config-editor": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-sdk-protocol": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-subagent": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-subprocess": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-typert-registry": "0.2.2-rc.5 || 0.2.3-alpha.2",
+    "@deepseek-ai/dsh-workspace": "0.2.2-rc.5 || 0.2.3-alpha.2"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.2.0-alpha.1",
@@ -139,7 +141,7 @@
     "typescript": "5.9.3"
   },
   "engines": {
-    "dsh": "0.2.3-alpha.2",
+    "dsh": "0.2.2-rc.5 || 0.2.3-alpha.2",
     "node": "^24.22.3 || >=26.13.1"
   },
   "icon": "./icon.png"

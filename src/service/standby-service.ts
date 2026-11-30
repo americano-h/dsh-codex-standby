@@ -207,31 +207,62 @@ export class StandbyService {
     }
     const cursor = this.owned(parent, childId).record.nextEventSeq - 1
     try {
-      for await (const _ of this.watch(parent, childId, cursor, signal)) {
-        signal.throwIfAborted()
-        const doc = this.owned(parent, childId)
-        const message = doc.messages.find(row => row.messageId === receipt.messageId)
-        const outcome = doc.outcomes.find(row => row.turnId === (message?.codexTurnId ?? 'startup:' + receipt.messageId))
-        if (outcome) return outcome
-        if (!message || ['cancelled', 'failed', 'delivery_unknown'].includes(message.state) ||
-            ['recovery_required', 'unavailable'].includes(doc.record.execution)) {
-          throw new Error(doc.record.diagnosticCode ?? message?.state ?? 'Unknown delivery')
-        }
-      }
+      return await this.waitForChildOutcome(parent, childId, receipt, cursor, signal)
     } finally {
       if (signal.aborted) {
         const doc = this.owned(parent, childId)
         const message = doc.messages.find(row => row.messageId === receipt.messageId)
+        const bounded = (task: Promise<unknown>) => Promise.race([
+          task.catch(() => {}),
+          new Promise<void>(resolve => { const timer = setTimeout(resolve, 5000); timer.unref?.() }),
+        ])
         if (message?.state === 'queued') {
-          await this.queue(parent, { agent_id: childId, request_id: randomUUID(), action: 'cancel', message_id: message.messageId })
+          await bounded(this.queue(parent, { agent_id: childId, request_id: randomUUID(), action: 'cancel', message_id: message.messageId }))
         } else if (message && ['dispatch_prepared', 'submitted'].includes(message.state) &&
             (!message.codexTurnId || message.codexTurnId === doc.record.activeTurnId)) {
-          await this.stop(parent, { agent_id: childId, request_id: randomUUID() })
+          await bounded(this.stop(parent, { agent_id: childId, request_id: randomUUID() }))
         }
       }
     }
-    signal.throwIfAborted()
-    throw new Error('Standby bridge closed before this turn completed.')
+  }
+
+/**
+   * State changes that only rewrite the durable record (process exit,
+   * interrupt grace, disposal) do not append an event. Waiting for `watch`
+   * frames alone can therefore leave the bridge pending forever; observe
+   * every repository commit and re-check the derived state instead.
+   */
+  private waitForChildOutcome(parent: ParentIdentity, childId: string, receipt: WriteReceipt, afterSeq: number, signal: AbortSignal): Promise<TurnOutcome> {
+    return new Promise<TurnOutcome>((resolve, reject) => {
+      let settled = false
+      let unsubscribe = () => {}
+      const finish = (action: () => void) => {
+        if (settled) return
+        settled = true
+        unsubscribe()
+        signal.removeEventListener('abort', onAbort)
+        action()
+      }
+      const onAbort = () => finish(() => reject(signal.reason instanceof Error ? signal.reason : new Error('ABORTED')))
+      const inspect = () => {
+        try {
+          const document = this.owned(parent, childId)
+          const message = document.messages.find(row => row.messageId === receipt.messageId)
+          const outcome = document.outcomes.find(row => row.turnId === (message?.codexTurnId ?? 'startup:' + receipt.messageId))
+          if (outcome) return finish(() => resolve(outcome))
+          if (!message || ['cancelled', 'failed', 'delivery_unknown'].includes(message.state) ||
+              ['recovery_required', 'unavailable'].includes(document.record.execution)) {
+            throw new Error(document.record.diagnosticCode ?? message?.state ?? 'Unknown delivery')
+          }
+        } catch (error) { finish(() => reject(error)) }
+      }
+      unsubscribe = this.repository.subscribe(document => {
+        if (document.record.agentId === childId && document.record.nextEventSeq - 1 >= afterSeq) inspect()
+      })
+      signal.addEventListener('abort', onAbort, { once: true })
+      if (signal.aborted) return onAbort()
+      inspect()
+    })
   }
   private newMessage(agentId: AgentId, requestId: string, text: string, source: MessageRecord['source'], mode: 'queue' | 'steer'): MessageRecord {
     return { agentId, requestId: requestId as RequestId, messageId: randomUUID() as MessageId, text, source, deliveryMode: mode, state: 'queued', codexTurnId: null, enqueuedSeq: 0, createdAt: new Date().toISOString(), replacesMessageId: null }
