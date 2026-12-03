@@ -184,6 +184,24 @@
     "Remove model": "Remover modelo",
     "Standby model": "Modelo do Standby",
     "Model IDs must be unique.": "Os IDs dos modelos devem ser únicos.",
-    "Reorder model": "Reordenar modelo"
+    "Reorder model": "Reordenar modelo",
+    "Child permissions": "Permissões da sessão filha",
+    "Inherit parent permissions": "Herdar permissões da sessão principal",
+    "Read only": "Somente leitura",
+    "Workspace write": "Gravação no espaço de trabalho",
+    "Full access": "Acesso total",
+    "Auto review": "Revisão automática do DSH",
+    "Unavailable in this host": "Indisponível neste host",
+    "Default Codex approval policy": "Política de aprovação padrão do Codex",
+    "Read-only turns never request escalation. Codex approvals are routed to you.": "Turnos somente leitura não solicitam elevação. Você decide as aprovações do Codex.",
+    "On request": "Sob demanda",
+    "Untrusted commands": "Comandos não confiáveis",
+    "Never request approval": "Nunca solicitar aprovação",
+    "Outside current permission": "Fora da permissão atual",
+    "Retry the same reply": "Repetir a mesma resposta",
+    "Reconnecting to Codex approvals": "Reconectando às aprovações do Codex",
+    "Codex error": "Erro do Codex",
+    "Codex token usage": "Uso de tokens do Codex",
+    "Shared Codex configuration": "Configuração compartilhada do Codex"
   }
 }

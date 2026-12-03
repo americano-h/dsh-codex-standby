@@ -1,16 +1,19 @@
 import { randomUUID } from 'node:crypto'
 import type { StandbyConfig } from '../config.ts'
 import type { StandbyRepository } from '../persistence/repository.ts'
-import type { ConnectionFactory, CodexConnection, NormalizedTurn } from '../protocol/adapter.ts'
-import type { EventProjector } from '../events/projector.ts'
+import { normalizeTurn, type ConnectionFactory, type CodexConnection, type NormalizedTurn } from '../protocol/adapter.ts'
+import { turnEvidence, type EventProjector } from '../events/projector.ts'
 import type { ApprovalBroker } from '../approvals/broker.ts'
 import type { StandbyScheduler } from './scheduler.ts'
 import type { AgentId, CommitInput, MessageId, ThreadId, TurnId, TurnOutcome, StandbyFact } from '../types.ts'
+import { narrowPermission } from '../host/adapter.ts'
+import type { ChildPermission, StandbyRecord } from '../types.ts'
 import { fail, isObject } from '../host/seams.ts'
 
 export interface ControllerDependencies {
   repository: StandbyRepository; factory: ConnectionFactory; projector: EventProjector;
   approvals: ApprovalBroker; scheduler: StandbyScheduler; config: StandbyConfig;
+  livePermission?: (record: StandbyRecord) => ChildPermission | undefined;
   archived: (parentSessionId: string) => boolean;
   onError: (agentId: string, stage: string, error: unknown) => void;
 }
@@ -29,7 +32,7 @@ export class AgentController {
   private cleanupFailure: unknown
   private disposal: Promise<void> | undefined
   private processClosure: Promise<void> | undefined
-  private awaitingStart: { generation: number; threadId: string; messageId: MessageId; events: { method: string; params: unknown; bytes: number }[]; bytes: number } | undefined
+  private awaitingStart: { generation: number; threadId: string; messageId: MessageId; events: { method: string; params: unknown; bytes: number }[]; bytes: number; ready: PromiseWithResolvers<void> } | undefined
   private readonly unregisterOwner: () => void
   constructor(readonly agentId: AgentId, private readonly dependencies: ControllerDependencies) {
     this.unregisterOwner = dependencies.scheduler.registerOwner(agentId, () => this.serialize(async () => {
@@ -72,17 +75,17 @@ export class AgentController {
     if (this.dependencies.archived(this.record.parentSessionId)) { await this.freezeParent(); fail('AGENT_ARCHIVED', 'Parent session is archived.', 'parent.archive') }
     if (this.record.parentFrozen || this.record.lifecycle !== 'active') fail('AGENT_ARCHIVED', 'Standby is frozen or archived.', 'controller.lifecycle')
   }
-  private async connect(recover = false, selectedModel: string | null = this.dependencies.config.model ?? null): Promise<CodexConnection> {
-    try { return await this.connectOwned(recover, selectedModel) }
+  private async connect(recover = false, selectedModel: string | null = this.dependencies.config.model ?? null, policyKey?: string): Promise<CodexConnection> {
+    try { return await this.connectOwned(recover, selectedModel, policyKey) }
     catch (error) { if (!this.cleanupFailure) await this.closeProcess(); throw error }
   }
-  private async connectOwned(recover: boolean, selectedModel: string | null): Promise<CodexConnection> {
+  private async connectOwned(recover: boolean, selectedModel: string | null, policyKey?: string): Promise<CodexConnection> {
     if (this.cleanup) await this.cleanup
     if (this.cleanupFailure) throw this.cleanupFailure
     const model = selectedModel ?? undefined
     const { codexExecutable, reasoningEffort } = this.dependencies.config
-    const launchSettings = JSON.stringify([codexExecutable, model, reasoningEffort])
-    if (this.connection && this.launchSettings !== launchSettings && !this.record.activeTurnId) await this.closeProcess()
+    const launchSettings = JSON.stringify([codexExecutable, model, reasoningEffort, policyKey])
+    if (this.connection && !recover && this.launchSettings !== launchSettings && !this.record.activeTurnId) await this.closeProcess()
     if (this.connection) return this.connection
     if (!this.dependencies.scheduler.hasLease(this.agentId)) await this.dependencies.scheduler.acquire(this.agentId, this.record.cwdRealpath)
     await this.checkWritable()
@@ -95,14 +98,20 @@ export class AgentController {
       codexExecutable: this.dependencies.config.codexExecutable,
       autoUpdateCodex: false,
       reasoningEffort: this.dependencies.config.reasoningEffort,
-      sandbox: this.record.sandbox,
+      sandbox: this.record.nativeChild ? 'workspace-write' : this.record.sandbox,
       rpcAckTimeoutMs: this.dependencies.config.rpcAckTimeoutMs, graceMs: this.dependencies.config.disposeGraceMs,
     }, {
       onNotification: (method, params) => {
         this.notifications = this.notifications.then(() => this.onNotification(generation, method, params)).catch(error => this.handleFailure('notification', error))
         return this.notifications
       },
-      onServerRequest: (method, params, token) => this.dependencies.approvals.handle(this.agentId, generation, method, params, token),
+      onServerRequest: async (method, params, token) => {
+        const starting = this.awaitingStart
+        await this.notifications
+        if (!this.record.activeTurnId && starting?.generation === generation &&
+          isObject(params) && params.threadId === starting.threadId) await starting.ready.promise
+        return this.dependencies.approvals.handle(this.agentId, generation, method, params, token)
+      },
       onExit: async () => {
         if (this.closed || this.closingProcess || generation !== this.record.generation) return
         await this.handleFailure('process-exit', new Error('Process exited'))
@@ -148,21 +157,31 @@ export class AgentController {
     if (!message) { await this.closeProcess(); return }
     let connection: CodexConnection
     const model = message.model === undefined ? this.dependencies.config.model : message.model ?? undefined
-    try { connection = await this.connect(false, model ?? null) } catch (error) { await this.handleFailure('connect', error); return }
+    const live = this.dependencies.livePermission?.(this.record)
+    const readOnly = this.record.nativeChild ? message.readOnly !== false ||
+      (live !== undefined && narrowPermission(live, message.permission ?? 'workspace-write') === 'read-only') : message.readOnly
+    const approvalPolicy = this.record.nativeChild ? message.approvalPolicy ?? this.dependencies.config.approvalPolicy : undefined
+    // Session allowances belong to one process. Discard them when the next turn changes scope.
+    const policyKey = this.record.nativeChild ? JSON.stringify([readOnly, message.permission, live, approvalPolicy]) : undefined
+    try { connection = await this.connect(false, model ?? null, policyKey) } catch (error) { await this.handleFailure('connect', error); return }
     if (!this.dependencies.config.enabled || this.record.queuePaused || this.record.parentFrozen) return
     const threadId = this.record.codexThreadId!
     const operationId = randomUUID()
+    const latestPermission = this.dependencies.livePermission?.(this.record)
+    const effectiveReadOnly = readOnly || (latestPermission !== undefined && narrowPermission(latestPermission, message.permission ?? 'workspace-write') === 'read-only')
+    const turnReadOnly = this.record.nativeChild ? effectiveReadOnly : readOnly
     await this.commit([
-      { type: 'message.delivery', messageId: message.messageId, state: 'dispatch_prepared' },
+      { type: 'message.delivery', messageId: message.messageId, state: 'dispatch_prepared', ...(turnReadOnly === undefined ? {} : { readOnly: turnReadOnly }) },
       { type: 'execution.changed', execution: 'starting' },
       { type: 'intent.prepared', intent: { operationId, kind: 'turn.start', generation: this.record.generation, messageId: message.messageId, turnId: null, approvalId: null, state: 'prepared', createdAt: new Date().toISOString() } },
     ])
     let attempted = false
     try {
       await this.checkWritable()
-      this.awaitingStart = { generation: this.record.generation, threadId, messageId: message.messageId, events: [], bytes: 0 }
+      this.awaitingStart = { generation: this.record.generation, threadId, messageId: message.messageId, events: [], bytes: 0, ready: Promise.withResolvers<void>() }
       attempted = true
-      const turn = await connection.startTurn(threadId, message.text, { model, effort: this.dependencies.config.reasoningEffort, ...(message.readOnly === undefined ? {} : { readOnly: message.readOnly }) })
+      const turn = await connection.startTurn(threadId, message.text, { model, effort: this.dependencies.config.reasoningEffort,
+        ...(turnReadOnly === undefined ? {} : { readOnly: turnReadOnly }), ...(approvalPolicy ? { approvalPolicy } : {}) })
       // ACK binding shares the notification queue: later notifications cannot fall between clearing
       // the early buffer and durably establishing activeTurnId, or overtake buffered events.
       const binding = this.notifications.then(async () => {
@@ -176,6 +195,7 @@ export class AgentController {
           { type: 'intent.settled', operationId, state: 'confirmed' },
           ...(!outcome ? [{ type: 'execution.changed' as const, execution: this.boundExecution(), activeTurnId: turn.id as TurnId }] : []),
         ])
+        this.awaitingStart?.ready.resolve()
         this.awaitingStart = undefined
         const buffered = awaiting.events.splice(0)
         awaiting.bytes = 0
@@ -187,6 +207,7 @@ export class AgentController {
       // Fence binding failures before queued callbacks resume, so a late turn/started cannot
       // bind a failed ACK or replay its early buffer while delivery is being marked unknown.
       const settledBinding = binding.catch(async error => {
+        this.awaitingStart?.ready.resolve()
         this.awaitingStart = undefined
         await this.markUnknown(operationId, message.messageId)
         await this.handleFailure('turn.start', error)
@@ -194,9 +215,18 @@ export class AgentController {
       this.notifications = settledBinding.then(() => undefined, () => undefined)
       await settledBinding
     } catch (error) {
+      this.awaitingStart?.ready.resolve()
       this.awaitingStart = undefined
-      if (!attempted || this.definiteRejection(error)) await this.commit([{ type: 'intent.settled', operationId, state: 'rejected' }, { type: 'message.delivery', messageId: message.messageId, state: attempted ? 'failed' : 'cancelled' }])
-      else await this.markUnknown(operationId, message.messageId)
+      if (!attempted || this.definiteRejection(error)) {
+        const facts: StandbyFact[] = [
+          { type: 'intent.settled', operationId, state: 'rejected' },
+          { type: 'message.delivery', messageId: message.messageId, state: attempted ? 'failed' : 'cancelled' },
+        ]
+        if (this.record.nativeChild && !this.record.activeTurnId) {
+          facts.push(this.unboundOutcome(message.messageId, attempted ? 'CODEX_TURN_REJECTED' : 'INTERRUPTED'))
+        }
+        await this.commit(facts)
+      } else await this.markUnknown(operationId, message.messageId)
       await this.handleFailure('turn.start', error)
     }
   }
@@ -233,8 +263,27 @@ export class AgentController {
     })
   }
   private definiteRejection(error: unknown): boolean { return isObject(error) && typeof error.code === 'number' }
+  private unboundOutcome(messageId: MessageId, code: string): Extract<StandbyFact, { type: 'turn.terminal' }> {
+    const turnId = ('startup:' + messageId) as TurnId
+    const completedAt = new Date().toISOString()
+    const outcome: TurnOutcome = { turnId, completedAt, status: code === 'INTERRUPTED' ? 'interrupted' : 'failed',
+      partial: false, selection: 'empty', errorCode: code, emptyOutputCode: 'EMPTY_FINAL_OUTPUT', text: '' }
+    return {
+      type: 'turn.terminal', outcome,
+      notification: { completionId: turnId, turnId, terminalRevision: this.record.revision + 1,
+        autoReport: !this.record.nativeChild, state: 'pending', createdAt: completedAt },
+    }
+  }
   private async markUnknown(operationId: string, messageId?: MessageId): Promise<void> {
-    await this.commit([{ type: 'intent.settled', operationId, state: 'unknown' }, ...(messageId ? [{ type: 'message.delivery' as const, messageId, state: 'delivery_unknown' as const }] : []), { type: 'execution.changed', execution: 'recovery_required', queuePaused: true, diagnosticCode: 'DELIVERY_UNKNOWN' }])
+    const facts: StandbyFact[] = [{ type: 'intent.settled', operationId, state: 'unknown' },
+      { type: 'execution.changed', execution: 'recovery_required', queuePaused: true, diagnosticCode: 'DELIVERY_UNKNOWN' }]
+    if (messageId) {
+      facts.push({ type: 'message.delivery', messageId, state: 'delivery_unknown' })
+      if (this.record.nativeChild && !this.document.messages.find(row => row.messageId === messageId)?.codexTurnId) {
+        facts.push(this.unboundOutcome(messageId, 'DELIVERY_UNKNOWN'))
+      }
+    }
+    await this.commit(facts)
   }
   private eventTurnId(params: unknown): string | undefined {
     if (!isObject(params)) return undefined
@@ -267,11 +316,28 @@ export class AgentController {
     if (turnId === this.record.activeTurnId && ['waiting_approval', 'waiting_input'].includes(this.record.execution) && method.startsWith('item/') && !this.document.approvals.some(approval => approval.state === 'pending')) {
       await this.commit([{ type: 'execution.changed', execution: 'running' }])
     }
+    if (turnId === this.record.activeTurnId && method === 'turn/completed') {
+      await this.projectTerminal(normalizeTurn(params.turn))
+      return
+    }
+    if (turnId && method === 'item/completed' && isObject(params.item)) {
+      const { id, status, type } = params.item
+      if ((type === 'commandExecution' || type === 'fileChange') && typeof id === 'string' && typeof status === 'string') {
+        await this.dependencies.approvals.reconcileItem(this.agentId, generation, turnId, id, status)
+      }
+    }
     const result = await this.dependencies.projector.project(this.agentId, generation, method, params)
     if (result.terminal) this.afterTerminal()
   }
   private async projectTerminal(turn: NormalizedTurn): Promise<void> {
-    const result = await this.dependencies.projector.project(this.agentId, this.record.generation, 'turn/completed', { threadId: this.record.codexThreadId, turn })
+    for (const item of turn.items) {
+      if ((item.type === 'commandExecution' || item.type === 'fileChange') && typeof item.payload.status === 'string') {
+        await this.dependencies.approvals.reconcileItem(this.agentId, this.record.generation, turn.id, item.id, item.payload.status)
+      }
+    }
+    const result = await this.dependencies.projector.project(this.agentId, this.record.generation, 'turn/completed', {
+      threadId: this.record.codexThreadId, turn: { ...turn, items: turn.items.map(item => item.payload) },
+    })
     if (result.terminal) this.afterTerminal()
   }
   private afterTerminal(): void {
@@ -310,16 +376,22 @@ export class AgentController {
    * Process exit, interrupt-grace expiry and disposal previously committed only
    * `execution.changed`, leaving `runInChild` and the UI waiting forever.
    */
-  private async failActiveTurn(code: string, text: string, execution: 'recovery_required' | 'unavailable' = 'recovery_required'): Promise<void> {
+  private async failActiveTurn(code: string, execution: 'recovery_required' | 'unavailable' = 'recovery_required'): Promise<void> {
     const turnId = this.record.activeTurnId
     if (!turnId || this.document.outcomes.some(outcome => outcome.turnId === turnId)) return
-    const items = this.document.items.filter(item => item.turnId === turnId && item.kind === 'agentMessage')
-    const partialText = items.map(item => item.text).filter(Boolean).join('\n')
+    await this.dependencies.projector.flush(this.agentId)
+    const doc = this.document
+    if (doc.record.activeTurnId !== turnId || doc.outcomes.some(outcome => outcome.turnId === turnId)) return
+    const items = doc.items.filter(item => item.turnId === turnId && item.kind === 'agentMessage' && item.phase !== 'commentary' && item.text.trim())
+    const body = items.findLast(item => item.phase === 'final_answer') ?? items.at(-1)
+    const partialText = body?.text ?? ''
     const completedAt = new Date().toISOString()
     const outcome: TurnOutcome = {
       turnId, completedAt, status: code === 'INTERRUPTED' ? 'interrupted' : 'failed',
-      text: partialText || text, partial: !!partialText,
-      selection: partialText ? 'latest_null_phase' : 'empty', errorCode: code,
+      ...turnEvidence(doc, turnId, doc.record.generation),
+      text: partialText, partial: !!body,
+      selection: body ? body.phase === 'final_answer' ? 'final_answer' : 'partial' : 'empty', errorCode: code,
+      ...(!body ? { emptyOutputCode: 'EMPTY_FINAL_OUTPUT' as const } : {}),
     }
     const message = this.document.messages.find(item => item.codexTurnId === turnId && item.state === 'submitted')
     const facts: StandbyFact[] = [
@@ -337,20 +409,13 @@ export class AgentController {
     const unknown = this.document.intents.some(intent => intent.state === 'prepared' || intent.state === 'unknown')
     const safeCode = isObject(error) && typeof error.code === 'string' && ['codexStandby/THREAD_NOT_FOUND', 'codexStandby/RUNTIME_UNAVAILABLE', 'codexStandby/AUTH_REQUIRED', 'codexStandby/PROTOCOL_UNSUPPORTED'].includes(error.code) ? error.code.slice('codexStandby/'.length) : 'PROCESS_EXITED'
     const state: StandbyFact = { type: 'execution.changed', execution: unknown || this.record.activeTurnId ? 'recovery_required' : 'unavailable', queuePaused: true, diagnosticCode: unknown && safeCode === 'PROCESS_EXITED' ? 'DELIVERY_UNKNOWN' : safeCode }
-    const queued = this.document.messages.find(message => message.state === 'queued')
-    if (stage === 'connect' && !unknown && !this.record.activeTurnId && queued) {
-      // No backend turn exists yet. Keep its identity separate from the native thread/turn IDs.
-      const turnId = ('startup:' + queued.messageId) as TurnId
-      const completedAt = new Date().toISOString()
-      const outcome: TurnOutcome = { turnId, completedAt, status: 'failed', partial: false, selection: 'empty', errorCode: safeCode,
-        text: 'Codex 未启动本轮，任务未执行。请检查本机 CLI 路径、登录与兼容性，再明确续接。 (' + safeCode + ')' }
-      await this.dependencies.repository.commit(this.agentId, {
-        facts: [state,
-          { type: 'turn.terminal', outcome, notification: { completionId: turnId, turnId, terminalRevision: this.record.revision + 1, autoReport: !this.record.nativeChild, state: 'pending', createdAt: completedAt } }],
-        events: [{ generation: this.record.generation, turnId, itemId: null, kind: 'turn.terminal', data: { status: 'failed', code: safeCode } }],
-      })
+    const queued = stage === 'connect' ? this.document.messages.find(message => message.state === 'queued') : undefined
+    if (queued && !this.record.activeTurnId && !this.document.outcomes.some(outcome => outcome.turnId === 'startup:' + queued.messageId)) {
+      const terminal = this.unboundOutcome(queued.messageId, unknown ? 'DELIVERY_UNKNOWN' : safeCode)
+      await this.commit([state, terminal], [{ generation: this.record.generation, turnId: terminal.outcome.turnId, itemId: null,
+        kind: 'turn.terminal', data: { status: terminal.outcome.status, code: terminal.outcome.errorCode } }])
     } else if (this.record.activeTurnId) {
-      await this.failActiveTurn(safeCode, `Codex 进程在轮次完成前退出，本轮未完成，已保留部分输出。可续接或重试。 (${safeCode})`, state.execution === 'unavailable' ? 'unavailable' : 'recovery_required')
+      await this.failActiveTurn(this.record.execution === 'stopping' ? 'INTERRUPTED' : unknown ? 'DELIVERY_UNKNOWN' : safeCode, state.execution === 'unavailable' ? 'unavailable' : 'recovery_required')
     } else await this.commit([state])
     this.deferCleanup(stage)
   }
@@ -390,7 +455,7 @@ export class AgentController {
       if (timer) clearTimeout(timer)
       if (resolveWait) this.terminalWaiters.delete(resolveWait)
       if (this.record.activeTurnId) {
-        await this.failActiveTurn('INTERRUPTED', '本轮已停止，部分输出已保留。', 'recovery_required')
+        await this.failActiveTurn('INTERRUPTED')
         await this.closeProcess()
       }
     })
@@ -508,7 +573,7 @@ export class AgentController {
       await this.closeProcess()
       await this.notifications
       await this.dependencies.projector.flush(this.agentId)
-      if (this.record.activeTurnId) await this.failActiveTurn('CHILD_DISPOSED', '子会话已结束，本轮未完成，已保留部分输出。', 'recovery_required')
+      if (this.record.activeTurnId) await this.failActiveTurn('CHILD_DISPOSED')
       else await this.commit([{ type: 'execution.changed', execution: 'paused', queuePaused: true }])
       if (this.cleanupFailure) throw this.cleanupFailure
     })()

@@ -1,15 +1,18 @@
 import { questions, validAnswers } from './questions.js'
 import { createHash, randomUUID } from 'node:crypto'
+import { isAbsolute, relative, resolve } from 'node:path'
+import { realpath, lstat } from 'node:fs/promises'
 import { isDeepStrictEqual } from 'node:util'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
 import type { StandbyRepository } from '../persistence/repository.js'
-import { protocolObject, protocolString, serverRequestKind } from '../protocol/adapter.js'
+import { normalizeApprovalResponse, protocolObject, protocolString, serverRequestKind } from '../protocol/adapter.js'
 import type { CommandExecutionApprovalDecision } from '../protocol/generated/v2/CommandExecutionApprovalDecision.js'
 import type { FileChangeApprovalDecision } from '../protocol/generated/v2/FileChangeApprovalDecision.js'
 import type { CommandExecutionRequestApprovalParams } from '../protocol/generated/v2/CommandExecutionRequestApprovalParams.js'
 import type { FileChangeRequestApprovalParams } from '../protocol/generated/v2/FileChangeRequestApprovalParams.js'
 import { asJson } from '../events/projector.js'
-import type { ApprovalRecord, CommitInput, JsonValue, StandbyDocument, StandbyErrorReason, TurnId, RequestEntry } from '../types.js'
+import { narrowPermission } from '../host/adapter.js'
+import type { ApprovalRecord, ChildPermission, StandbyRecord, CommitInput, JsonValue, StandbyDocument, StandbyErrorReason, TurnId, RequestEntry } from '../types.js'
 
 type Repository = Pick<StandbyRepository, 'get' | 'commit' | 'list' | 'subscribe'>
 type Pending = { agentId: string; generation: number; turnId: string; approvalId: string; token: string; resolve: (value: unknown) => void; reject: (error: unknown) => void }
@@ -38,11 +41,13 @@ function offered(params: Record<string, unknown>, kind: 'command' | 'file'): Jso
     }
   }
   const compatible = native.map(value => asJson(value))
-  if (!('availableDecisions' in params)) return compatible
-  if (!Array.isArray(params.availableDecisions) || !params.availableDecisions.length) throw invalid()
-  const decisions = params.availableDecisions.map(value => asJson(value))
-  if (decisions.some(decision => !compatible.some(value => isDeepStrictEqual(value, decision)))) throw invalid()
-  return decisions.filter((decision, index) => decisions.findIndex(value => isDeepStrictEqual(value, decision)) === index)
+  if (params.availableDecisions == null) return compatible
+  if (!Array.isArray(params.availableDecisions)) throw invalid()
+  const method = kind === 'command' ? 'item/commandExecution/requestApproval' : 'item/fileChange/requestApproval'
+  return params.availableDecisions.flatMap(decision => {
+    try { return [asJson(normalizeApprovalResponse(method, params, { decision }).decision)] }
+    catch { return [] } // An unsupported variant does not discard the legal choices around it.
+  })
 }
 function scope(params: Record<string, unknown>, kind: 'command' | 'file'): JsonValue {
   const keys: (keyof CommandExecutionRequestApprovalParams | keyof FileChangeRequestApprovalParams)[] = kind === 'command'
@@ -53,6 +58,26 @@ function scope(params: Record<string, unknown>, kind: 'command' | 'file'): JsonV
   if (kind === 'command' && params.kind !== undefined && params.kind !== 'command' && params.kind !== 'writeStdin') throw invalid()
   if (params.commandActions != null && !Array.isArray(params.commandActions)) throw invalid()
   return asJson(Object.fromEntries(keys.filter(key => params[key] !== undefined).map(key => [key, params[key]])))
+}
+
+async function insideWorkspace(workspace: string, target: string): Promise<boolean> {
+  const path = resolve(workspace, target)
+  const under = (value: string) => {
+    const offset = relative(workspace, value)
+    return offset !== '..' && !offset.startsWith('../') && !isAbsolute(offset)
+  }
+  if (!under(path)) return false
+  let current = path
+  while (under(current)) {
+    try { return under(await realpath(current)) }
+    catch (cause) {
+      if (!(cause && typeof cause === 'object' && 'code' in cause && cause.code === 'ENOENT')) return false
+      if (await lstat(current).then(() => true, error => error.code !== 'ENOENT')) return false
+      if (current === workspace) return false
+      current = resolve(current, '..')
+    }
+  }
+  return false
 }
 
 /** Owns each handler's unique pending Promise. UI authorization belongs to the parent Remote guard. */
@@ -66,10 +91,9 @@ export class ApprovalBroker {
   private readonly background = new Set<Promise<void>>()
   private readonly failures: unknown[] = []
   private readonly unsubscribe: () => void
-  private readonly childApprovals = new Map<AbortController, string>()
   private closed = false
   private disposal?: Promise<void>
-  constructor(private readonly repo: Repository, private readonly askChild?: (id: string, reason: string, signal: AbortSignal) => Promise<boolean>) {
+  constructor(private readonly repo: Repository, private readonly livePermission?: (record: StandbyRecord) => ChildPermission | undefined) {
     this.unsubscribe = repo.subscribe(doc => {
       if (this.closed) return
       const stale = doc.approvals.some(value => this.activeState(value) && !this.valid(doc, value.generation, value.threadId, value.turnId))
@@ -78,7 +102,7 @@ export class ApprovalBroker {
   }
   private activeState(value: ApprovalRecord): boolean { return value.state === 'pending' || value.state === 'reply_prepared' }
   private valid(doc: StandbyDocument, generation: number, threadId: string, turnId: string): boolean {
-    return !this.closed && this.invalidated.get(doc.record.agentId) !== generation && doc.record.generation === generation && doc.record.codexThreadId === threadId && doc.record.activeTurnId === turnId && doc.record.lifecycle === 'active' && !doc.record.parentFrozen && !doc.outcomes.some(value => value.turnId === turnId)
+    return !this.closed && this.invalidated.get(doc.record.agentId) !== generation && doc.record.generation === generation && doc.record.codexThreadId === threadId && doc.record.activeTurnId === turnId && doc.record.lifecycle === 'active' && !doc.record.parentFrozen && doc.record.execution !== 'stopping' && !doc.outcomes.some(value => value.turnId === turnId)
   }
   private run<T>(agentId: string, action: () => Promise<T>): Promise<T> {
     const task = (this.tails.get(agentId) ?? Promise.resolve()).then(action)
@@ -107,29 +131,6 @@ export class ApprovalBroker {
     const kind = category === 'question' ? 'question' : method === 'item/commandExecution/requestApproval' ? 'command' : 'file'
     if (kind === 'question') questions(raw.questions)
     const offeredDecisions = kind === 'question' ? [] : offered(raw, kind)
-    const record = this.repo.get(agentId).record
-    if (kind !== 'question' && record.sandbox === 'read-only') return { decision: 'decline' }
-    if (record.nativeChild) {
-      const doc = this.repo.get(agentId)
-      if (!this.valid(doc, generation, threadId, turnId)) throw expired()
-      if (kind === 'question') throw new Error('Ask the user in the child conversation: ' + questions(raw.questions).map(q => q.text).join(' / '))
-      const messages = doc.messages.filter(message => message.codexTurnId === turnId)
-      if (!messages.length || messages.some(message => message.readOnly !== false) || !offeredDecisions.includes('accept') || !this.askChild) return { decision: 'decline' }
-      const controller = new AbortController()
-      this.childApprovals.set(controller, agentId)
-      const cancel = this.repo.subscribe(next => {
-        if (next.record.agentId === agentId && !this.valid(next, generation, threadId, turnId)) controller.abort()
-      })
-      try {
-        const allowed = await this.askChild(agentId, 'Codex · ' + kind + '\n' + JSON.stringify(scope(raw, kind)), controller.signal)
-        return { decision: allowed && this.valid(this.repo.get(agentId), generation, threadId, turnId) ? 'accept' : 'decline' }
-      } finally { cancel(); this.childApprovals.delete(controller) }
-    }
-    const availableDecisions = record.sandbox === 'workspace-write'
-      ? offeredDecisions.filter(value => value === 'accept' || value === 'decline' || value === 'cancel')
-      : offeredDecisions
-    if (kind !== 'question' && !availableDecisions.length) return { decision: 'decline' }
-    const objectScope = kind === 'question' ? asJson(raw.questions) : scope(raw, kind)
     // This Promise's owner is the official onRequest handler. The noop rejection observer
     // prevents shutdown before that owner awaits it from producing an unhandled rejection.
     let resolve!: Pending['resolve']
@@ -142,7 +143,26 @@ export class ApprovalBroker {
         const doc = this.repo.get(agentId)
         if (!this.valid(doc, generation, threadId, turnId)) throw expired()
         if (this.tokens.has(requestToken) || doc.approvals.some(value => value.requestToken === requestToken)) throw invalid()
-        const approval: ApprovalRecord = { approvalId, agentId: doc.record.agentId, threadId: doc.record.codexThreadId!, turnId: turnId as TurnId, requestToken, generation, kind, scope: objectScope, availableDecisions, state: 'pending', decision: null, createdAt: new Date().toISOString() }
+        if (kind === 'question' && doc.record.nativeChild) throw new Error('Ask the user in the child conversation: ' + questions(raw.questions).map(q => q.text).join(' / '))
+        const objectScope = kind === 'question' ? asJson(raw.questions) : scope(raw, kind)
+        const item = doc.items.find(item => item.turnId === turnId && item.itemId === raw.itemId)
+        if (kind === 'file' && item?.details && objectScope && !Array.isArray(objectScope) && typeof objectScope === 'object') {
+          const changes = protocolObject(item.details).changes
+          if (Array.isArray(changes)) objectScope.paths = asJson(changes.map(change => {
+            const entry = protocolObject(change)
+            return { path: entry.path, moveTo: protocolObject(entry.kind).move_path }
+          }))
+        }
+        const availableDecisions = kind === 'question' ? [] : await this.allowed(doc, turnId, kind, objectScope, offeredDecisions)
+        if (!this.valid(this.repo.get(agentId), generation, threadId, turnId)) throw expired()
+        if (kind !== 'question' && (!availableDecisions.length || this.permission(doc, turnId) === 'read-only')) {
+          await this.repo.commit(agentId, { facts: [], events: [{ generation, turnId: turnId as TurnId, itemId: raw.itemId as string, kind: 'approval.resolved', data: { state: 'policy_denied' } }] })
+          const refusal = offeredDecisions.includes('decline') ? 'decline' : offeredDecisions.includes('cancel') ? 'cancel' : null
+          if (!refusal) throw invalid()
+          resolve({ decision: refusal })
+          return
+        }
+        const approval: ApprovalRecord = { approvalId, agentId: doc.record.agentId, threadId: doc.record.codexThreadId!, turnId: turnId as TurnId, requestToken, generation, kind, scope: objectScope, availableDecisions, offeredDecisions, state: 'pending', decision: null, createdAt: new Date().toISOString() }
         const handler: Pending = { agentId, generation, turnId, approvalId, token: requestToken, resolve, reject }
         this.pending.set(approvalId, handler)
         this.tokens.set(requestToken, approvalId)
@@ -154,6 +174,62 @@ export class ApprovalBroker {
       })
     } catch (cause) { reject(cause); throw cause }
     return response
+  }
+  private permission(doc: StandbyDocument, turnId: string): ChildPermission | undefined {
+    if (!doc.record.nativeChild) return doc.record.sandbox
+    const message = doc.messages.find(row => row.codexTurnId === turnId)
+    if (!message || message.readOnly !== false || message.approvalPolicy === 'never') return 'read-only'
+    const stored = message.permission ?? 'workspace-write'
+    const live = this.livePermission?.(doc.record)
+    return live ? narrowPermission(live, stored) : stored
+  }
+  private async allowed(doc: StandbyDocument, turnId: string, kind: 'command' | 'file', scope: JsonValue, offered: JsonValue[]) {
+    const permission = this.permission(doc, turnId)
+    if (permission === undefined && !doc.record.nativeChild) return offered
+    const details = protocolObject(scope)
+    let canAllow = permission !== 'read-only'
+    if (doc.record.nativeChild && permission !== 'danger-full-access') {
+      if (kind === 'command') canAllow &&= !details.networkApprovalContext && !details.proposedNetworkPolicyAmendments &&
+        typeof details.cwd === 'string' && await insideWorkspace(doc.record.cwdRealpath, details.cwd)
+      else {
+        const item = doc.items.find(item => item.turnId === turnId && item.itemId === details.itemId)
+        const changes = item?.details && protocolObject(item.details).changes
+        canAllow &&= Array.isArray(changes) && changes.length > 0 &&
+          (details.grantRoot == null || (typeof details.grantRoot === 'string' && await insideWorkspace(doc.record.cwdRealpath, details.grantRoot)))
+        if (canAllow && Array.isArray(changes)) {
+          for (const change of changes) {
+            const raw = protocolObject(change)
+            const move = protocolObject(raw.kind).move_path
+            canAllow &&= typeof raw.path === 'string' && await insideWorkspace(doc.record.cwdRealpath, raw.path) &&
+              (move == null || (typeof move === 'string' && await insideWorkspace(doc.record.cwdRealpath, move)))
+          }
+        }
+      }
+    }
+    // Rules affect future Codex work outside the DSH child. A DSH preset cannot grant that scope.
+    return offered.filter(value => value === 'decline' || value === 'cancel' ||
+      canAllow && (value === 'accept' || value === 'acceptForSession' && permission === 'danger-full-access'))
+  }
+  /** A matching completed tool is evidence about its prepared reply. A turn end alone is not. */
+  async reconcileItem(agentId: string, generation: number, turnId: string, itemId: string, status: string): Promise<void> {
+    await this.run(agentId, async () => {
+      const doc = this.repo.get(agentId)
+      if (doc.record.generation !== generation || doc.record.activeTurnId !== turnId || doc.record.execution === 'stopping' || doc.record.parentFrozen) return
+      const matches = doc.approvals.filter(row => row.generation === generation && row.turnId === turnId && row.threadId === doc.record.codexThreadId &&
+        row.kind !== 'question' && this.activeState(row) && protocolObject(row.scope).itemId === itemId)
+      if (matches.length !== 1) return // Several callbacks on the same tool item are ambiguous.
+      const approval = matches[0]!
+      if (approval.state !== 'reply_prepared' || !this.replied.has(approval.approvalId)) return
+      const denied = approval.decision === 'decline' || approval.decision === 'cancel'
+      if (denied ? status !== 'declined' : status !== 'completed' && status !== 'failed') return
+      const intent = doc.intents.find(row => row.approvalId === approval.approvalId && row.state === 'prepared')
+      if (!intent) return
+      await this.repo.commit(agentId, {
+        facts: [{ type: 'approval.changed', approvalId: approval.approvalId, state: 'resolved' }, { type: 'intent.settled', operationId: intent.operationId, state: 'confirmed' }],
+        events: [{ generation, turnId: approval.turnId, itemId, kind: 'approval.resolved', data: { approvalId: approval.approvalId, state: 'resolved' } }],
+      })
+      this.replied.delete(approval.approvalId)
+    })
   }
   private remove(handler: Pending): void { this.pending.delete(handler.approvalId); this.tokens.delete(handler.token) }
   /** Commits intent + reply_prepared before resolving the sole transport handler.
@@ -172,7 +248,7 @@ export class ApprovalBroker {
       if (existing && (existing.approvalId !== approvalId || !isDeepStrictEqual(approval.decision, selected))) throw error('REQUEST_ID_CONFLICT', 'The request identity was already used with different input.')
       if (approval.state === 'reply_prepared') {
         if (!this.replied.has(approvalId)) { await this.expireInside(agentId, 'handler-unavailable', true); throw expired() }
-        if (!isDeepStrictEqual(approval.decision, selected)) throw error('REQUEST_ID_CONFLICT', 'This approval already has a different prepared reply.')
+        if (!existing) throw expired()
         return
       }
       const handler = this.pending.get(approvalId)
@@ -180,13 +256,17 @@ export class ApprovalBroker {
         await this.expireInside(agentId, 'handler-unavailable', false)
         throw expired()
       }
-      if (approval.kind === 'question' ? !validAnswers(approval.scope, selected) : !approval.availableDecisions.some(value => isDeepStrictEqual(value, selected))) throw invalid()
+      const allowed = approval.kind === 'question' ? [] : await this.allowed(doc, approval.turnId, approval.kind, approval.scope, approval.availableDecisions)
+      if (approval.kind === 'question' ? !validAnswers(approval.scope, selected) : !allowed.some(value => isDeepStrictEqual(value, selected))) throw invalid()
+      if (!this.valid(this.repo.get(agentId), generation, approval.threadId, approval.turnId)) throw expired()
       doc = await this.repo.commit(agentId, {
         facts: [{ type: 'intent.prepared', intent: { operationId, kind: 'approval.reply', generation, messageId: null, turnId: approval.turnId, approvalId, state: 'prepared', createdAt: new Date().toISOString() } }, { type: 'approval.changed', approvalId, state: 'reply_prepared', decision: selected }],
         events: [{ generation, turnId: approval.turnId, itemId: null, kind: 'approval.resolved', data: { approvalId, state: 'reply_prepared', decision: selected, transportAcknowledged: false } }],
         ...(request ? { request } : {}),
       })
-      if (!this.valid(doc, generation, approval.threadId, approval.turnId)) {
+      if (!this.valid(this.repo.get(agentId), generation, approval.threadId, approval.turnId) ||
+          (approval.kind !== 'question' && selected !== 'decline' && selected !== 'cancel' &&
+            !((await this.allowed(this.repo.get(agentId), approval.turnId, approval.kind, approval.scope, [selected])).length))) {
         await this.expireInside(agentId, 'request-no-longer-active', true)
         throw expired()
       }
@@ -199,10 +279,10 @@ export class ApprovalBroker {
     const doc = this.repo.get(agentId)
     const approvals = doc.approvals.filter(value => this.activeState(value) && (all || !this.valid(doc, value.generation, value.threadId, value.turnId) || (value.state === 'pending' && !this.pending.has(value.approvalId))))
     if (!approvals.length) return
-    const facts: CommitInput['facts'] = approvals.map(value => ({ type: 'approval.changed', approvalId: value.approvalId, state: 'expired' }))
+    const facts: CommitInput['facts'] = approvals.map(value => ({ type: 'approval.changed', approvalId: value.approvalId, state: value.state === 'reply_prepared' ? 'unknown' : 'expired' }))
     for (const intent of doc.intents) if (intent.kind === 'approval.reply' && intent.state === 'prepared' && approvals.some(value => value.approvalId === intent.approvalId)) facts.push({ type: 'intent.settled', operationId: intent.operationId, state: 'unknown' })
     try {
-      await this.repo.commit(agentId, { facts, events: approvals.map(value => ({ generation: value.generation, turnId: value.turnId, itemId: null, kind: 'approval.resolved', data: { approvalId: value.approvalId, state: 'expired', reason } })) })
+      await this.repo.commit(agentId, { facts, events: approvals.map(value => ({ generation: value.generation, turnId: value.turnId, itemId: null, kind: 'approval.resolved', data: { approvalId: value.approvalId, state: value.state === 'reply_prepared' ? 'unknown' : 'expired', reason } })) })
     } finally {
       // Even a persistence failure must release the dead handler without inventing a decision.
       for (const approval of approvals) {
@@ -215,7 +295,6 @@ export class ApprovalBroker {
   /** Parent calls this on connection loss; historical tokens never route to a new handler. */
   invalidate(agentId: string, reason: string): Promise<void> {
     // Block a queued reply immediately, even if invalidation awaits an earlier append.
-    for (const [controller, child] of this.childApprovals) if (child === agentId) controller.abort()
     this.invalidated.set(agentId, this.repo.get(agentId).record.generation)
     return this.run(agentId, () => this.expireInside(agentId, reason, true))
   }
@@ -223,7 +302,6 @@ export class ApprovalBroker {
   dispose(): Promise<void> {
     if (!this.disposal) {
       this.closed = true
-      for (const controller of this.childApprovals.keys()) controller.abort()
       this.unsubscribe()
       this.disposal = (async () => {
         await Promise.all([...this.tails.values(), ...this.background])

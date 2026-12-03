@@ -15,7 +15,7 @@ type OutputItem = Wire<DomainOutputItem>
 type StandbyEvent = Wire<DomainEvent>
 type StandbyRecord = Wire<DomainRecord>
 
-type MainAgentId = Parameters<Context['remote']['codexStandby']['status']>[0]
+type MainAgentId = Parameters<Context['remote']['outsidersStandby']['status']>[0]
 
 const PAGE_SIZE = 50
 const box: React.CSSProperties = { border: '1px solid var(--border-color, #8885)', borderRadius: 8, padding: 12 }
@@ -35,7 +35,7 @@ export function valueOf<T>(result: RemoteResult<T>): T {
   if (!result.ok) throw result.error
   return result.value
 }
-function ambiguous(error: unknown): boolean {
+export function ambiguous(error: unknown): boolean {
   if (typeof error !== 'object' || error === null || !('code' in error) || typeof error.code !== 'string') return true
   return ['gateway/internal', 'gateway/cancelled', 'codexStandby/DELIVERY_UNKNOWN', 'connection/disconnected', 'connection/closed'].includes(error.code) || error.code.startsWith('connection/')
 }
@@ -61,18 +61,33 @@ function decisionLabel(decision: JsonValue, t: Translate): string {
     return label ? t(label) : decision
   }
   if (typeof decision === 'object' && decision !== null && !Array.isArray(decision)) {
-    if ('acceptWithExecpolicyAmendment' in decision) return `${t('Allow and apply command rule')} · ${JSON.stringify(decision.acceptWithExecpolicyAmendment)}`
-    if ('applyNetworkPolicyAmendment' in decision) return `${t('Apply network policy')} · ${JSON.stringify(decision.applyNetworkPolicyAmendment)}`
+    if ('acceptWithExecpolicyAmendment' in decision) return `${t('Allow and apply command rule')} · ${t('Shared Codex configuration')} · ${JSON.stringify(decision.acceptWithExecpolicyAmendment)}`
+    if ('applyNetworkPolicyAmendment' in decision) return `${t('Apply network policy')} · ${t('Shared Codex configuration')} · ${JSON.stringify(decision.applyNetworkPolicyAmendment)}`
   }
   return `${t('Choose offered decision')} · ${JSON.stringify(decision)}`
 }
+export function ApprovalDetails({ approval, t, disabled, onChoose }: {
+  approval: ApprovalRecord; t: Translate; disabled: boolean; onChoose(decision: JsonValue): void
+}) {
+  const offered = approval.offeredDecisions ?? approval.availableDecisions
+  return <><strong>{approval.kind === 'command' ? t('Command approval') : t('File change approval')}</strong>
+    <pre style={textStyle}>{JSON.stringify(approval.scope, null, 2)}</pre>
+    <div style={row}>{offered.map((decision, index) => {
+      const available = approval.availableDecisions.some(value => JSON.stringify(value) === JSON.stringify(decision))
+      return <button type="button" key={index} disabled={disabled || !available} onClick={() => onChoose(decision)}>
+        {decisionLabel(decision, t)}{available ? '' : ' · ' + t('Outside current permission')}
+      </button>
+    })}</div>
+  </>
+}
+
 function eventLabel(kind: string, t: Translate): string {
   const labels: Record<string, MessageKey> = {
     'message.accepted': 'Message accepted', 'message.delivery': 'Message delivery', 'agent.state': 'Standby status',
     'assistant.delta': 'Assistant output', 'assistant.completed': 'Assistant finished',
     'command.started': 'Command started', 'command.output': 'Command output', 'command.completed': 'Command finished',
     'tool.activity': 'Tool activity', 'file.changed': 'File changed', 'approval.pending': 'Approval requested', 'approval.resolved': 'Approval answered',
-    'turn.terminal': 'Turn ended', 'recovery.required': 'Review required', 'output.truncated': 'Output truncated',
+    'turn.terminal': 'Turn ended', 'turn.error': 'Codex error', 'turn.usage': 'Codex token usage', 'recovery.required': 'Review required', 'output.truncated': 'Output truncated',
     'agent.renamed': 'Name changed', 'agent.lifecycle': 'Archive status changed', 'result.claimed': 'Result claimed',
   }
   const label = labels[kind]
@@ -129,7 +144,7 @@ export function StandbyDetail({ ctx, mainId, standbyId, t, language = 'en', onCh
   const dates = React.useMemo(() => new Intl.DateTimeFormat(language, { dateStyle: 'short', timeStyle: 'medium' }), [language])
   const localTime = (at: string) => dates.format(new Date(at))
   // Cordis traces nested services with a fresh proxy on each property read.
-  const api = React.useMemo(() => ctx.remote.codexStandby, [ctx])
+  const api = React.useMemo(() => ctx.remote.outsidersStandby, [ctx])
   const [snapshot, setSnapshot] = React.useState<StandbySnapshot | null>(null)
   const [events, setEvents] = React.useState<StandbyEvent[]>([])
   const [eventCursor, setEventCursor] = React.useState<string | null>(null)
@@ -310,12 +325,12 @@ export function StandbyDetail({ ctx, mainId, standbyId, t, language = 'en', onCh
     {approvals.filter(a => a.kind === 'question').map(a => <QuestionForm key={a.approvalId} scope={a.scope} t={t}
       disabled={readOnly || control.state.busy || a.state !== 'pending'}
       submit={answer => runControl('answer:' + a.approvalId + JSON.stringify(answer), id => api.approve(mainId, standbyId, id, a.approvalId, answer))} />)}
-    {approvals.some(a => a.kind !== 'question') && <section style={box}><h3>{t('Approval required')}</h3>{approvals.filter(a => a.kind !== 'question').map(approval => <div key={approval.approvalId}><strong>{approval.kind === 'command' ? t('Command approval') : t('File change approval')}</strong><pre style={textStyle}>{JSON.stringify(approval.scope, null, 2)}</pre><div style={row}>{approval.availableDecisions.map((decision, index) => <button key={index} disabled={readOnly || (control.state.busy || control.state.unknown) || pendingReplies.has(approval.approvalId)} onClick={() => {
+    {approvals.some(a => a.kind !== 'question') && <section style={box}><h3>{t('Approval required')}</h3>{approvals.filter(a => a.kind !== 'question').map(approval => <div key={approval.approvalId}><ApprovalDetails approval={approval} t={t} disabled={readOnly || control.state.busy || control.state.unknown || pendingReplies.has(approval.approvalId)} onChoose={decision => {
       const latest = current.current
       if (!latest || !isCurrentApproval(approval, latest.record)) return
       setPendingReplies(old => new Set(old).add(approval.approvalId))
       void control.start(`approval:${approval.approvalId}:${JSON.stringify(decision)}`, id => api.approve(mainId, standbyId, id, approval.approvalId, decision))
-    }}>{decisionLabel(decision, t)}</button>)}</div>{pendingReplies.has(approval.approvalId) && <p>{t('Reply pending confirmation. Refresh to inspect its status.')}</p>}</div>)}</section>}
+    }} />{pendingReplies.has(approval.approvalId) && <p>{t('Reply pending confirmation. Refresh to inspect its status.')}</p>}</div>)}</section>}
     {unknown.length > 0 && <section style={box}><h3>{t('Delivery needs review')}</h3>{unknown.map(entry => <div key={entry.messageId}><pre style={textStyle}>{entry.text}</pre><small>{entry.messageId}</small><div style={row}><button disabled={readOnly || (control.state.busy || control.state.unknown)} onClick={() => runControl(`inspect:${entry.messageId}`, id => api.reconcile(mainId, standbyId, id, 'inspect', entry.messageId))}>{t('Inspect saved evidence')}</button><button onClick={() => setAcknowledged(old => new Set(old).add(entry.messageId))}>{t('Mark reviewed in this panel')}</button><button disabled={readOnly || (control.state.busy || control.state.unknown) || !acknowledged.has(entry.messageId)} onClick={() => runControl(`acknowledge:${entry.messageId}`, id => api.reconcile(mainId, standbyId, id, 'acknowledge', entry.messageId))}>{t('Acknowledge uncertainty and unlock queue')}</button><button disabled={readOnly || (control.state.busy || control.state.unknown) || !acknowledged.has(entry.messageId)} onClick={() => runControl(`resend:${entry.messageId}`, id => api.reconcile(mainId, standbyId, id, 'resend', entry.messageId))}>{t('Resend as new request (may repeat effects)')}</button></div></div>)}</section>}
     <section><h3>{t('Messages and queue')}</h3>{snapshot.messages.filter((entry, index, entries) => index >= entries.length - 100 || ['queued', 'delivery_unknown', 'dispatch_prepared'].includes(entry.state)).map(entry => <article key={entry.messageId} style={{ ...box, marginBottom: 8 }}><div style={row}><strong>{entry.source === 'human' ? t('You') : t('Main agent')}</strong><span>{stateLabel(entry.state, t)} · {entry.deliveryMode === 'queue' ? t('Next turn') : t('Immediate supplement')}</span><small>{localTime(entry.createdAt)}</small></div><pre style={textStyle}>{entry.text}</pre>{entry.state === 'queued' && <button disabled={readOnly || (control.state.busy || control.state.unknown)} onClick={() => runControl(`cancel:${entry.messageId}`, id => api.queue(mainId, standbyId, id, 'cancel', entry.messageId))}>{t('Cancel queued message')}</button>}</article>)}{snapshot.messages.length > 100 && <p>{t('Showing the latest 100 messages and all pending messages. Older activity is available in history.')}</p>}</section>
     <section><div style={row}><h3>{t('Output and activity')}</h3><label><input type="checkbox" checked={follow} onChange={event => setFollow(event.target.checked)} /> {t('Follow latest')}</label><select aria-label={t('Choose turn')} value={turnId ?? ''} onChange={event => setTurnId(event.target.value || undefined)}><option value="">{t('Latest result')}</option>{record.activeTurnId && <option value={record.activeTurnId}>{t('Current turn')}</option>}{snapshot.outcomes.slice(-100).reverse().map(outcome => <option key={outcome.turnId} value={outcome.turnId}>{localTime(outcome.completedAt)} · {stateLabel(outcome.status, t)}</option>)}</select></div>

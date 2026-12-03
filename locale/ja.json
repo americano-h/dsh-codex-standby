@@ -184,6 +184,24 @@
     "Remove model": "モデルを削除",
     "Standby model": "Standby モデル",
     "Model IDs must be unique.": "モデル ID は重複できません。",
-    "Reorder model": "モデルを並べ替え"
+    "Reorder model": "モデルを並べ替え",
+    "Child permissions": "子セッションの権限",
+    "Inherit parent permissions": "親セッションの権限を継承",
+    "Read only": "読み取り専用",
+    "Workspace write": "ワークスペースへの書き込み",
+    "Full access": "フルアクセス",
+    "Auto review": "DSH 自動レビュー",
+    "Unavailable in this host": "このホストでは利用不可",
+    "Default Codex approval policy": "Codex の既定の承認ポリシー",
+    "Read-only turns never request escalation. Codex approvals are routed to you.": "読み取り専用のターンでは昇格を要求しません。Codex の承認は利用者が行います。",
+    "On request": "要求時",
+    "Untrusted commands": "信頼されていないコマンド",
+    "Never request approval": "承認を要求しない",
+    "Outside current permission": "現在の権限範囲外",
+    "Retry the same reply": "同じ返答を再試行",
+    "Reconnecting to Codex approvals": "Codex の承認に再接続しています",
+    "Codex error": "Codex エラー",
+    "Codex token usage": "Codex トークン使用量",
+    "Shared Codex configuration": "Codex の共有設定"
   }
 }

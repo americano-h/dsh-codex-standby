@@ -9,6 +9,7 @@ import { decorateGraph } from './graph-cards.ts'
 import { registerModelPicker, ModelOptions, modelsChanged } from './model-picker.tsx'
 import { registerConversations } from './mentions.tsx'
 import { registerStandbyLocale, type Translate } from './locale.ts'
+import { registerApprovals } from './approvals.tsx'
 import { failureText, valueOf } from './standby-panel.tsx'
 import logo from '../../icon.png'
 import TYPERT_REMOTE from '../../lib/typert.remote-client.js'
@@ -21,11 +22,11 @@ function Logo({ size = 16 }: { size?: number }) {
 }
 export async function apply(ctx: Context): Promise<void> {
   await ctx.remote.$mount(TYPERT_REMOTE)
-  ctx.plugin({ name: 'codex-standby-surfaces', inject: ['locale', 'slots', 'sessions', 'sidebarRight', 'inputTriggers', 'remote.codexStandby'], apply: mount })
+  ctx.plugin({ name: 'codex-standby-surfaces', inject: ['locale', 'slots', 'sessions', 'sidebarRight', 'inputTriggers', 'remote.outsidersStandby'], apply: mount })
 }
 function mount(ctx: Context): void {
   const { t, useLanguage } = registerStandbyLocale(ctx)
-  const api = ctx.remote.codexStandby
+  const api = ctx.remote.outsidersStandby
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section', id: kind, order: 95, label: 'Codex Standby',
   }, function SettingsPage() {
@@ -54,16 +55,17 @@ function mount(ctx: Context): void {
     } },
   }))
   registerModelPicker(ctx, t, useLanguage)
+  registerApprovals(ctx, t, useLanguage)
   registerConversations(ctx, t)
 }
 
 const defaults: StandbySettingsInput = {
-  models: [], enabled: true, model: null, reasoningEffort: null, codexExecutable: null, maxProcesses: 3, wakeBudget: 5,
+  models: [], enabled: true, approvalPolicy: 'on-request', model: null, reasoningEffort: null, codexExecutable: null, maxProcesses: 3, wakeBudget: 5,
 }
 const efforts = { none: 'None', minimal: 'Minimal', low: 'Low', medium: 'Medium', high: 'High', xhigh: 'Extra high' } as const
 
 function Settings({ ctx, t }: { ctx: Context; t: Translate }) {
-  const api = React.useMemo(() => ctx.remote.codexStandby, [ctx])
+  const api = React.useMemo(() => ctx.remote.outsidersStandby, [ctx])
   const [draft, setDraft] = React.useState<StandbySettings>()
   const [feedback, setFeedback] = React.useState<{ error: true; cause: unknown } | { error: false }>()
   const dragIndex = React.useRef<number | null>(null)
@@ -104,6 +106,14 @@ function Settings({ ctx, t }: { ctx: Context; t: Translate }) {
     <div style={{ borderTop: '1px solid var(--dsw-alias-border-default, #8885)' }}>
       <SettingRow title={t('Enable Codex')} description={t('Disabling pauses new deliveries. History remains available.')}>
         <Switch label={t('Enable Codex')} checked={draft.enabled} disabled={disabled('enabled')} onChange={value => update('enabled', value)} />
+      </SettingRow>
+      <SettingRow title={t('Default Codex approval policy')} description={t('Read-only turns never request escalation. Codex approvals are routed to you.')}>
+        <select aria-label={t('Default Codex approval policy')} disabled={disabled('approvalPolicy')} value={draft.approvalPolicy ?? 'on-request'}
+          onChange={event => update('approvalPolicy', event.target.value as StandbySettingsInput['approvalPolicy'])}>
+          <option value="on-request">{t('On request')}</option>
+          <option value="untrusted">{t('Untrusted commands')}</option>
+          <option value="never">{t('Never request approval')}</option>
+        </select>
       </SettingRow>
       <section aria-label={t('Model catalog')}>
         <h3>{t('Model catalog')}</h3>

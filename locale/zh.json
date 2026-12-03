@@ -184,6 +184,24 @@
     "Remove model": "删除模型",
     "Standby model": "Standby 模型",
     "Model IDs must be unique.": "模型 ID 不能重复。",
-    "Reorder model": "调整模型顺序"
+    "Reorder model": "调整模型顺序",
+    "Child permissions": "子会话权限",
+    "Inherit parent permissions": "继承主会话权限",
+    "Read only": "只读",
+    "Workspace write": "工作区可写",
+    "Full access": "完全权限",
+    "Auto review": "DSH 自动审查",
+    "Unavailable in this host": "当前宿主不可用",
+    "Default Codex approval policy": "Codex 默认审批策略",
+    "Read-only turns never request escalation. Codex approvals are routed to you.": "只读轮次禁用提权请求。Codex 审批交由你决定。",
+    "On request": "按需询问",
+    "Untrusted commands": "不受信任的命令",
+    "Never request approval": "从不请求审批",
+    "Outside current permission": "超出当前授权范围",
+    "Retry the same reply": "重试同一答复",
+    "Reconnecting to Codex approvals": "正在重新连接 Codex 审批",
+    "Codex error": "Codex 错误",
+    "Codex token usage": "Codex token 用量",
+    "Shared Codex configuration": "Codex 共享配置"
   }
 }

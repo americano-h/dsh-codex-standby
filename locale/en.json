@@ -184,6 +184,24 @@
     "Remove model": "Remove model",
     "Standby model": "Standby model",
     "Model IDs must be unique.": "Model IDs must be unique.",
-    "Reorder model": "Reorder model"
+    "Reorder model": "Reorder model",
+    "Child permissions": "Child permissions",
+    "Inherit parent permissions": "Inherit parent permissions",
+    "Read only": "Read only",
+    "Workspace write": "Workspace write",
+    "Full access": "Full access",
+    "Auto review": "DSH auto review",
+    "Unavailable in this host": "Unavailable in this host",
+    "Default Codex approval policy": "Default Codex approval policy",
+    "Read-only turns never request escalation. Codex approvals are routed to you.": "Read-only turns never request escalation. Codex approvals are routed to you.",
+    "On request": "On request",
+    "Untrusted commands": "Untrusted commands",
+    "Never request approval": "Never request approval",
+    "Outside current permission": "Outside current permission",
+    "Retry the same reply": "Retry the same reply",
+    "Reconnecting to Codex approvals": "Reconnecting to Codex approvals",
+    "Codex error": "Codex error",
+    "Codex token usage": "Codex token usage",
+    "Shared Codex configuration": "Shared Codex configuration"
   }
 }

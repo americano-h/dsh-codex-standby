@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
-import type { StandbySettings, StandbySettingsInput } from './types.ts'
+import { childPermissions, type ChildPermission, type StandbySettings, type StandbySettingsInput } from './types.ts'
 import { dirname, resolve } from 'node:path'
 
 /** Only trusted plugin configuration can select runtime details. */
@@ -10,6 +10,8 @@ const catalog = z.array(z.object({ id: modelId, name: z.string().trim().min(1).m
   .refine(rows => new Set(rows.map(row => row.id)).size === rows.length, 'Duplicate model ID')
 export const Config = z.object({
   models: catalog.optional(),
+  approvalPolicy: z.enum(['on-request', 'untrusted', 'never']).default('on-request'),
+  childPermissions: z.record(z.string(), z.enum(childPermissions)).optional(),
   childModels: z.record(z.string(), modelId.nullable()).optional(),
   runtimeVersion: z.literal('0.153.4').default('0.153.4'),
   toolPrefix: z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/).default('outsiders_standby_'),
@@ -41,6 +43,7 @@ export const PluginConfig = z.object(Object.fromEntries(
   Object.entries(Config.shape).map(([key, field]) => [key, field instanceof z.ZodDefault ? field.removeDefault().optional() : field]),
 )).strict()
 export const SettingsInput = z.object({
+  approvalPolicy: Config.shape.approvalPolicy.removeDefault().optional(),
   models: catalog.optional(),
   enabled: z.boolean(),
   wakeBudget: Config.shape.wakeBudget.removeDefault(),
@@ -103,9 +106,9 @@ export class ProfileSettings {
   private writes: Promise<unknown> = Promise.resolve()
   constructor(private readonly config: StandbyConfig, private readonly row: unknown, private readonly onSaved: () => void) {}
   get(): StandbySettings {
-    const { enabled, model, reasoningEffort, codexExecutable, maxProcesses, wakeBudget } = this.config
+    const { enabled, model, reasoningEffort, codexExecutable, maxProcesses, wakeBudget, approvalPolicy } = this.config
     const locked = Object.keys(SettingsInput.shape).filter(key => (this.row as Record<string, unknown> | undefined)?.[key] !== undefined)
-    return { enabled, models: modelsOf(this.config), model: model ?? null, reasoningEffort: reasoningEffort ?? null, codexExecutable: codexExecutable === 'codex' ? null : codexExecutable, maxProcesses, wakeBudget, locked }
+    return { enabled, approvalPolicy, models: modelsOf(this.config), model: model ?? null, reasoningEffort: reasoningEffort ?? null, codexExecutable: codexExecutable === 'codex' ? null : codexExecutable, maxProcesses, wakeBudget, locked }
   }
   save(input: StandbySettingsInput): Promise<StandbySettings> {
     return this.write(file => {
@@ -134,6 +137,18 @@ export class ProfileSettings {
       file.childModels = { ...this.config.childModels, [parent + '/' + child]: model }
     })
     return this.options(parent, child)
+  }
+  permission(parent: string, child: string): ChildPermission | null {
+    return this.config.childPermissions?.[parent + '/' + child] ?? null
+  }
+  async selectPermission(parent: string, child: string, permission: ChildPermission | null) {
+    await this.write(file => {
+      const selections = { ...file.childPermissions as Record<string, ChildPermission> | undefined }
+      const key = parent + '/' + child
+      if (permission === null) delete selections[key]
+      else selections[key] = permission
+      file.childPermissions = selections
+    })
   }
   private write(update: (file: Record<string, unknown>) => void) {
     const result = this.writes.then(async () => {

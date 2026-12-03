@@ -11,5 +11,6 @@
   "idleProcessTtlMs": 600000,
   "resumeQueueOnRestart": false,
   "enabled": true,
+  "approvalPolicy": "on-request",
   "wakeBudget": 5
 }

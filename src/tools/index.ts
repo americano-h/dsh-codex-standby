@@ -3,11 +3,16 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-subagent'
 import { defineTool, ToolArgsError, validateJsonSchemaValue, type ToolDefinition, type ToolRunContext } from '@deepseek-ai/dsh-tools'
-import type { StandbyHost } from '../host/adapter.ts'
+import { applyNativePermission, narrowPermission, nativePermission, type StandbyHost } from '../host/adapter.ts'
+import { childPermissions, type ChildPermission } from '../types.ts'
+import { realpath } from 'node:fs/promises'
+import { asJson } from '../events/projector.ts'
 import type { StandbyService } from '../service/standby-service.ts'
 import { turnOrigin } from '../host/settlement.ts'
 
 export const provider = 'codex-standby'
+const rolePrefix = 'You are the native intermediary for Codex standby for the lifetime of this conversation.'
+const permissionField = { type: 'string', enum: [...childPermissions], description: 'Only narrow the active permission for this assignment. Omit to follow the child permission.' } as const
 const required = { type: 'string', required: true } as const
 const result = { schema: { type: 'json' } as const, render: (_args: unknown, value: unknown) => [{ type: 'text' as const, text: JSON.stringify(value) }] }
 
@@ -21,12 +26,21 @@ function currentChildTurn(agent: Agent) {
   const events = agent.session.snapshotEvents()
   const start = events.findLastIndex(e => e.type === 'turn/start' && agent.session.isOwnSeq(e.seq))
   const parent = agent.session.header.parentSession
-  if (start >= 0 && parent) return { seq: events[start].seq, source: turnOrigin(events.slice(start), parent) }
+  if (start >= 0 && parent) {
+    const turn = events.slice(start)
+    const first = turn.find(event => event.type === 'user/message' &&
+      (event.data.source.kind === 'user' || event.data.source.kind === 'agent-message'))
+    const firstPart = first?.type === 'user/message' ? first.data.content[0] : undefined
+    const delegated = firstPart?.type === 'text' && firstPart.text.startsWith(rolePrefix)
+      ? childPermissions.find(permission => firstPart.text.endsWith('\nStandby permission: ' + permission))
+      : undefined
+    return { seq: events[start].seq, source: turnOrigin(turn, parent), delegated }
+  }
 }
 
 /** A model-generated relay also wakes the recipient, independently of native settlement. */
 export function guardChildRelay({ name, agent }: { name: string; agent?: Agent }) {
-  if (name === 'send_message' && agent && binding(agent) && currentChildTurn(agent)?.source !== 'parent_agent') {
+  if (name === 'send_message' && agent && binding(agent) && agent.session.header.parentSession) {
     return 'Answer in this child conversation. Its parent can read the reply by referencing this conversation.'
   }
 }
@@ -62,7 +76,7 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
   try {
     tool(defineTool({
       name: prefix + 'create', description: 'Use this tool for [Delegate to Codex Standby]. Delegate via a native continuable DSH child. Include the task, current-turn decisions, paths, constraints, references and acceptance criteria. For later work use native send_message to the returned child. Its settlement arrives automatically.',
-      parameters: { name: required, prompt: required }, output: result,
+      parameters: { name: required, prompt: required, permission: permissionField }, output: result,
       async execute(args, exec) {
         const parent = live(exec)
         if (ctx.subagents.rootOf(parent) !== parent) throw new Error('Delegate from the main conversation.')
@@ -74,7 +88,11 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
         const childId = ('c0de57ab-c0de-8' + hash.slice(0,3) + '-a' + hash.slice(3,6) + '-' + hash.slice(6,18)) as Agent['id']
         const previous = (await ctx.subagents.listDescendants(parent.id, exec.signal)).find(row => row.id === childId && row.parentId === parent.id)
         if (previous) return { childId, name: previous.path ?? childId, accepted: true }
-        const role = 'You are the native intermediary for Codex standby for the lifetime of this conversation. For each assigned task or direct follow-up, synthesize the relevant history, exact paths, constraints, task and acceptance criteria. Call ' + prefix + 'run once, wait for its result, then answer in the user’s language with findings, paths, checks and outstanding issues. Do not carry out the task yourself. Do not send a separate completion message to the parent. Preserve explicit read-only constraints.'
+        const requested = args.permission as ChildPermission | undefined
+        const inherited = nativePermission(parent)
+        if (requested && narrowPermission(inherited, requested) !== requested) throw new Error('Delegation cannot increase the main session permission.')
+        const role = rolePrefix + ' For each assigned task or direct follow-up, synthesize the relevant history, exact paths, constraints, task and acceptance criteria. Call ' + prefix + 'run once, wait for its result, then answer in the user’s language with findings, paths, checks and outstanding issues. Do not carry out the task yourself. Do not send a separate completion message to the parent. Preserve explicit read-only constraints. Report failed, interrupted or uncertain outcomes as such.' +
+          (requested ? '\nStandby permission: ' + requested : '')
         const activation = await ctx.subagents.startActivation({ parent, provider, childId, label: args.name.trim(), delivery: 'parent', maxDepth: 1,
           prompt: [{ type: 'text', text: role }, { type: 'text', text: args.prompt }], signal: exec.signal })
         void activation.result.catch(() => {}) // DSH owns and delivers this activation's final result.
@@ -83,16 +101,22 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
     }))
     tool(defineTool({
       name: prefix + 'run', description: 'Only inside a bound Codex standby child. Hand off a self-contained brief and await this exact CLI turn. Include relevant evidence, user constraints, paths and acceptance criteria. Set read_only for a no-edit assignment.',
-      parameters: { brief: required, read_only: { type: 'boolean' } }, output: result,
+      parameters: { brief: required, read_only: { type: 'boolean' }, permission: permissionField }, output: result,
       async execute(args, exec) {
         const child = live(exec)
         const descriptor = binding(child)
         const root = ctx.subagents.rootOf(child)
         if (!descriptor || root === child || child.session.header.parentSession !== root.id) throw new Error('This tool requires a bound native Codex standby child.')
         const parent = await host.identity(root)
-        const write = host.canWriteWorkspace?.(root) && host.canWriteWorkspace?.(child)
+        if (!child.session.header.cwd || await realpath(child.session.header.cwd) !== parent.cwdRealpath) throw new Error('The child workspace differs from the parent workspace.')
         const turn = currentChildTurn(child)
         if (!turn?.source) throw new Error('The origin of this child turn is unavailable.')
+        const selected = host.childPermission?.(root.id, child.id) ?? 'read-only'
+        const delegated = turn.source === 'parent_agent' && turn.delegated ? narrowPermission(selected, turn.delegated) : selected
+        const requested = args.permission as ChildPermission | undefined
+        const permission = args.read_only ? 'read-only' : requested ? narrowPermission(delegated, requested) : delegated
+        applyNativePermission(child, permission)
+        const write = permission !== 'read-only'
         const bridge = new AbortController()
         const forward = () => bridge.abort(exec.signal.reason)
         exec.signal.addEventListener('abort', forward, { once: true })
@@ -104,8 +128,8 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
         }, 1000)
         watchdog.unref?.()
         try {
-          const outcome = await service.runInChild(parent, child.id, { name: descriptor.label, prompt: args.brief, request_id: child.id + ':' + turn.seq, sandbox: write ? 'workspace-write' : 'read-only' }, bridge.signal, !!args.read_only || !write, turn.source)
-          return { status: outcome.status, turnId: outcome.turnId, text: outcome.text.slice(0, 24000), partial: outcome.partial || outcome.text.length > 24000, errorCode: outcome.errorCode }
+          const outcome = await service.runInChild(parent, child.id, { name: descriptor.label, prompt: args.brief, request_id: child.id + ':' + turn.seq, sandbox: write ? 'workspace-write' : 'read-only', delegatedPermission: permission }, bridge.signal, !write, turn.source)
+          return asJson({ ...outcome, text: outcome.text.slice(0, 24000), truncated: outcome.text.length > 24000 })
         } catch (error) {
           if (bridge.signal.aborted && !exec.signal.aborted) throw new Error('Standby bridge closed because the child conversation is no longer running.')
           throw error

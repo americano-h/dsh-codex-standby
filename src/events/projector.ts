@@ -3,7 +3,7 @@ import type { StandbyRepository } from '../persistence/repository.js'
 import { normalizeItem, normalizeTurn, protocolObject, protocolString, type NormalizedItem, type NormalizedThread, type NormalizedTurn } from '../protocol/adapter.js'
 import type { AgentMessageDeltaNotification } from '../protocol/generated/v2/AgentMessageDeltaNotification.js'
 import type { ThreadItem } from '../protocol/generated/v2/ThreadItem.js'
-import type { CommitInput, JsonValue, OutputItem, StandbyDocument, TurnId, TurnOutcome } from '../types.js'
+import type { CommitInput, JsonValue, OutputItem, StandbyDocument, TurnId, TurnOutcome, TurnDiagnostic, TurnUsage } from '../types.js'
 
 type Repository = Pick<StandbyRepository, 'get' | 'commit'>
 type InputEvent = NonNullable<CommitInput['events']>[number]
@@ -14,20 +14,53 @@ const TURN_BYTES = 20 * ITEM_BYTES
 const size = (text: string) => Buffer.byteLength(text, 'utf8')
 const invalid = () => new RemoteError('codexStandby/PROTOCOL_UNSUPPORTED', 'Invalid event fields.', { stage: 'events.project', requiresUserAction: false })
 
-/** Expose actionable codes without storing raw provider errors or credentials. */
-function turnFailureCode(error: unknown): string {
-  if (!error || typeof error !== 'object') return 'CODEX_TURN_FAILED'
-  if ('codexErrorInfo' in error) {
-    if (error.codexErrorInfo === 'unauthorized') return 'AUTH_REQUIRED'
-    if (error.codexErrorInfo === 'usageLimitExceeded' || error.codexErrorInfo === 'rateLimitExceeded') return 'CODEX_LIMIT_REACHED'
-    if (error.codexErrorInfo === 'sandboxError') return 'CODEX_SANDBOX_ERROR'
+/** Retain protocol categories and status codes without storing raw provider messages. */
+function diagnostic(error: unknown, willRetry: boolean): TurnDiagnostic {
+  const raw = error && typeof error === 'object' ? error as Record<string, unknown> : {}
+  const info = raw.codexErrorInfo
+  let category = typeof info === 'string' ? info : 'other'
+  let httpStatusCode: number | null = null
+  if (info && typeof info === 'object') {
+    for (const key of ['httpConnectionFailed', 'responseStreamConnectionFailed', 'responseStreamDisconnected', 'responseTooManyFailedAttempts', 'activeTurnNotSteerable']) {
+      if (!Object.hasOwn(info, key)) continue
+      category = key
+      const details = (info as Record<string, { httpStatusCode?: unknown } | null>)[key]
+      const status = details?.httpStatusCode
+      if (typeof status === 'number' && Number.isInteger(status) && status >= 100 && status <= 599) httpStatusCode = status
+      break
+    }
   }
-  if ('message' in error && typeof error.message === 'string' && error.message.length <= 4096) {
-    try {
-      if (JSON.parse(error.message)?.error?.code === 'model_not_found') return 'MODEL_UNAVAILABLE'
-    } catch { /* Plain provider errors are represented by the generic code. */ }
+  if (typeof raw.message === 'string' && raw.message.length <= 4096) {
+    try { if (JSON.parse(raw.message)?.error?.code === 'model_not_found') category = 'model_not_found' }
+    catch { /* Keep the protocol category for plain provider messages. */ }
   }
+  if (!/^[a-zA-Z_]{1,64}$/.test(category)) category = 'other'
+  return { category, httpStatusCode, willRetry }
+}
+
+function failureCode(error: TurnDiagnostic | undefined): string {
+  if (error?.category === 'unauthorized') return 'AUTH_REQUIRED'
+  if (error?.category === 'model_not_found') return 'MODEL_UNAVAILABLE'
+  if (['usageLimitExceeded', 'rateLimitExceeded', 'sessionBudgetExceeded'].includes(error?.category ?? '')) return 'CODEX_LIMIT_REACHED'
+  if (error?.category === 'sandboxError') return 'CODEX_SANDBOX_ERROR'
+  if (error?.httpStatusCode === 404) return 'CODEX_UPSTREAM_NOT_FOUND'
   return 'CODEX_TURN_FAILED'
+}
+
+export function turnEvidence(doc: StandbyDocument, turnId: string, generation: number) {
+  const owned = (event: StandbyDocument['events'][number]) =>
+    event.turnId === turnId && event.generation === generation && event.threadId === doc.record.codexThreadId
+  const error = doc.events.findLast(event => owned(event) && event.kind === 'turn.error' &&
+    (event.data as unknown as TurnDiagnostic).willRetry === false)?.data as unknown as TurnDiagnostic | undefined
+  const usage = doc.events.findLast(event => owned(event) && event.kind === 'turn.usage')?.data as unknown as TurnUsage | undefined
+  return { ...(error ? { error } : {}), ...(usage ? { usage } : {}) }
+}
+
+function usageOf(event: Record<string, unknown>): TurnUsage {
+  const last = protocolObject(protocolObject(event.tokenUsage).last)
+  const fields = ['totalTokens', 'inputTokens', 'cachedInputTokens', 'outputTokens', 'reasoningOutputTokens'] as const
+  if (!fields.every(key => typeof last[key] === 'number' && Number.isSafeInteger(last[key]) && last[key] >= 0)) throw invalid()
+  return Object.fromEntries(fields.map(key => [key, last[key]])) as unknown as TurnUsage
 }
 
 /** Copy wire JSON without persisting non-JSON values, prototypes or undefined properties. */
@@ -129,7 +162,7 @@ export class EventProjector {
   project(agentId: string, generation: number, method: string, params: unknown): Promise<{ terminal?: TurnOutcome }> {
     if (this.closed) return Promise.reject(invalid())
     return this.run(agentId, async () => {
-      if (!['turn/completed', 'item/started', 'item/completed', 'item/agentMessage/delta', 'item/commandExecution/outputDelta', 'item/fileChange/outputDelta'].includes(method)) return {}
+      if (!['error', 'thread/tokenUsage/updated', 'turn/completed', 'item/started', 'item/completed', 'item/agentMessage/delta', 'item/commandExecution/outputDelta', 'item/fileChange/outputDelta'].includes(method)) return {}
       const doc = this.document(agentId, generation)
       if (!doc) return {}
       const event = protocolObject(params)
@@ -144,7 +177,13 @@ export class EventProjector {
       }
       if (!this.owned(doc, event, event.turnId)) return {}
       const turnId = event.turnId
-      if (method === 'item/started' || method === 'item/completed') {
+      if (method === 'error' || method === 'thread/tokenUsage/updated') {
+        if (method === 'error' && typeof event.willRetry !== 'boolean') throw invalid()
+        const data = method === 'error' ? diagnostic(event.error, event.willRetry === true) : usageOf(event)
+        await this.repo.commit(agentId, { facts: [], events: [
+          this.event(generation, turnId, null, method === 'error' ? 'turn.error' : 'turn.usage', asJson(data)),
+        ] })
+      } else if (method === 'item/started' || method === 'item/completed') {
         const item = normalizeItem(event.item)
         if (!knownItems.has(item.type as ThreadItem['type'])) return {}
         await this.flushInside(agentId)
@@ -261,14 +300,39 @@ export class EventProjector {
     for (const item of turn.items) if (knownItems.has(item.type as ThreadItem['type'])) await this.saveItem(agentId, generation, turn.id as TurnId, item, true, recovered, true)
     const current = this.repo.get(agentId)
     if (current.record.generation !== generation || current.record.activeTurnId !== turn.id || current.outcomes.some(value => value.turnId === turn.id)) return {}
-    const candidates = current.items.filter(value => value.turnId === turn.id && value.kind === 'agentMessage' && (value.completed || turn.status !== 'completed'))
+    const evidence = turnEvidence(current, turn.id, generation)
+    const terminalError = turn.error ? diagnostic(turn.error, false) : undefined
+    const error = terminalError && terminalError.category !== 'other'
+      ? { ...terminalError, httpStatusCode: terminalError.httpStatusCode ??
+        (evidence.error?.category === terminalError.category ? evidence.error.httpStatusCode : null) }
+      : evidence.error ?? terminalError
+    const stopped = current.record.execution === 'stopping' || current.record.parentFrozen
+    const denied = current.approvals.some(approval => approval.turnId === turn.id && approval.generation === generation &&
+      ['reply_prepared', 'resolved'].includes(approval.state) && (approval.decision === 'decline' || approval.decision === 'cancel')) ||
+      current.events.some(event => event.kind === 'approval.resolved' && event.turnId === turn.id && event.generation === generation &&
+        typeof event.data === 'object' && event.data && !Array.isArray(event.data) && event.data.state === 'policy_denied')
+    const candidates = current.items.filter(value => value.turnId === turn.id && value.kind === 'agentMessage')
     const wireMessages = turn.items.filter(value => value.type === 'agentMessage')
     const finals = wireMessages.filter(value => value.phase === 'final_answer' && value.text?.trim())
     const fallback = wireMessages.filter(value => value.phase == null && value.text?.trim())
     const persistedFinals = candidates.filter(value => value.phase === 'final_answer' && value.text.trim())
     const persistedFallback = candidates.filter(value => value.phase === null && value.text.trim())
     const selected = finals.at(-1) ?? persistedFinals.at(-1) ?? fallback.at(-1) ?? persistedFallback.at(-1)
-    const outcome: TurnOutcome = { turnId: turn.id as TurnId, status: turn.status as TurnOutcome['status'], text: selected?.text ?? '', partial: turn.status !== 'completed', selection: selected ? selected.phase === 'final_answer' ? 'final_answer' : 'latest_null_phase' : 'empty', errorCode: turn.status === 'failed' ? turnFailureCode(turn.error) : !selected && turn.status === 'completed' ? 'EMPTY_FINAL_OUTPUT' : null, completedAt: new Date().toISOString() }
+    // A completed turn with a finalized answer is stronger evidence than an earlier error.
+    // Without a finalized answer, a fatal notification or denial cannot become success.
+    const hasFinal = !!(finals.length || fallback.length || candidates.some(item => item.completed && item.phase !== 'commentary' && item.text.trim()))
+    const status = turn.status === 'completed' && hasFinal ? 'completed'
+      : stopped || (turn.status === 'interrupted' && !denied) ? 'interrupted' : 'failed'
+    const body = selected ?? (status === 'completed' ? undefined : candidates.findLast(item => item.phase !== 'commentary' && item.text.trim()))
+    const errorCode = status === 'completed' ? null : status === 'interrupted' ? 'INTERRUPTED'
+      : denied ? 'CODEX_PERMISSION_DENIED' : error || turn.status === 'failed' ? failureCode(error) : 'EMPTY_FINAL_OUTPUT'
+    const outcome: TurnOutcome = {
+      ...evidence, ...(error && status !== 'completed' ? { error } : {}),
+      turnId: turn.id as TurnId, status, text: body?.text ?? '', partial: status !== 'completed' && !!body,
+      selection: body ? body.phase === 'final_answer' ? 'final_answer' : body.phase === 'commentary' ? 'partial' : 'latest_null_phase' : 'empty',
+      errorCode, ...(!body && status !== 'completed' ? { emptyOutputCode: 'EMPTY_FINAL_OUTPUT' as const } : {}),
+      completedAt: new Date().toISOString(),
+    }
     const revision = current.record.revision + 1
     await this.repo.commit(agentId, {
       facts: [

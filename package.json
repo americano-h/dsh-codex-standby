@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-standby",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "private": true,
   "description": "Persistent Codex standby for DeepSeek Harness",
   "type": "module",

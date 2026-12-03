@@ -12,7 +12,7 @@ import { createConnectionFactory } from './protocol/transport.ts'
 import { StandbyService } from './service/standby-service.ts'
 import { guardChildRelay, registerProvider } from './tools/index.ts'
 import * as standbyTools from './tools/preset.ts'
-import CodexStandby from './service/remote.ts'
+import CodexStandby, { CodexStandbyPresence } from './service/remote.ts'
 import { TYPERT } from '../lib/typert.host.js'
 
 export { Config }
@@ -29,7 +29,7 @@ function profileFacts(ctx: Context): ProfileFacts {
 export async function apply(ctx: Context, options: unknown): Promise<void> {
   const profile = profileFacts(ctx)
   const config = await loadConfig(options, profile.dir)
-  const host = createHostAdapter(ctx, profile)
+  const host = createHostAdapter(ctx, profile, (parent, child) => config.childPermissions?.[parent + '/' + child])
   const log = ctx.logger('codex-standby')
   const delivery = await registerDeliveryProjection(ctx)
   ctx.effect(() => () => delivery.dispose(), 'codex-standby delivery projection')
@@ -43,18 +43,23 @@ export async function apply(ctx: Context, options: unknown): Promise<void> {
   if (!sharedRegistry) ctx.provide('standbyCapabilities', registry)
   ctx.effect(() => registry.register('codex', {
     'session.resume': 'supported', 'turn.steer': 'supported', 'turn.interrupt': 'supported',
-    'approval.interactive': 'degraded', 'input.request': 'degraded', 'context.compact': 'unsupported',
-    'history.read': 'degraded', 'progress.events': 'supported', 'usage.report': 'unsupported', 'sandbox.readonly': 'supported',
+    'approval.interactive': 'supported', 'input.request': 'degraded', 'context.compact': 'unsupported',
+    'history.read': 'degraded', 'progress.events': 'supported', 'usage.report': 'degraded', 'sandbox.readonly': 'supported',
   }), 'Codex standby capabilities')
   ctx.provide('standbyHost', host)
   ctx.provide('standbyService', service)
   ctx.provide('standbySettings', new ProfileSettings(config, options, () => service.refreshSettings()))
-  ctx.effect(() => installSettlementRouting(ctx.subagents, () => log.warn('Could not classify standby completion. Result kept in child.')), 'codex-standby native settlement')
+  ctx.effect(() => installSettlementRouting(ctx.subagents, () => log.warn('Could not route standby completion.'), async (child, parentId, seq) => {
+    const parent = ctx.agents.get(parentId as typeof child.id)
+    if (!parent) return null
+    return service.claimNativeOutcome(await host.identity(parent), child.id, seq)
+  }), 'codex-standby native settlement')
   ctx.tools.guard(guardChildRelay)
   registerProvider(ctx)
   ctx.plugin(standbyTools, { toolPrefix: 'outsiders_standby_' })
   // The official generator declares its artifact as unknown; the registry validates it at runtime.
   ctx.typert.register(TYPERT as TypertContribution)
   ctx.plugin(CodexStandby)
+  ctx.plugin(CodexStandbyPresence)
   ctx.on('workspace/session-stop', async request => { await service.freezeParent(request.sessionId) })
 }

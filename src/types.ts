@@ -3,7 +3,16 @@
 export type Wire<T> = [JsonValue] extends [T] ? JsonValue : T extends AgentId | MessageId | RequestId | ThreadId | TurnId ? string : T extends readonly (infer U)[] ? Wire<U>[] : T extends object ? { [K in keyof T]: Wire<T[K]> } : T
 export interface StandbyModel { id: string; name: string }
 export interface ChildModelOptions { models: StandbyModel[]; model: string | null }
+export const childPermissions = ['read-only', 'workspace-write', 'danger-full-access', 'auto'] as const
+export type ChildPermission = typeof childPermissions[number]
+export type ApprovalPolicy = 'on-request' | 'untrusted' | 'never'
+export interface ChildPermissionOptions {
+  selected: ChildPermission | null
+  inherited: ChildPermission
+  available: ChildPermission[]
+}
 export interface StandbySettingsInput {
+  approvalPolicy?: ApprovalPolicy
   models?: StandbyModel[]
   enabled: boolean
   model: string | null
@@ -28,7 +37,19 @@ export type ExecutionState = 'idle' | 'queued' | 'starting' | 'running' | 'waiti
 export type DeliveryState = 'queued' | 'dispatch_prepared' | 'submitted' | 'steered' | 'completed' | 'failed' | 'cancelled' | 'delivery_unknown'
 export type OutcomeStatus = 'completed' | 'failed' | 'interrupted'
 export interface ParentIdentity { hostProfileId: string; parentSessionId: string; workspaceId: string; cwdRealpath: string }
-export interface TurnOutcome { turnId: TurnId; status: OutcomeStatus; text: string; partial: boolean; selection: 'final_answer' | 'latest_null_phase' | 'empty'; errorCode: string | null; completedAt: string }
+export interface TurnDiagnostic {
+  category: string
+  httpStatusCode: number | null
+  willRetry: boolean
+}
+export interface TurnUsage {
+  totalTokens: number
+  inputTokens: number
+  cachedInputTokens: number
+  outputTokens: number
+  reasoningOutputTokens: number
+}
+export interface TurnOutcome { turnId: TurnId; status: OutcomeStatus; text: string; partial: boolean; selection: 'final_answer' | 'latest_null_phase' | 'partial' | 'empty'; errorCode: string | null; emptyOutputCode?: 'EMPTY_FINAL_OUTPUT'; error?: TurnDiagnostic; usage?: TurnUsage; completedAt: string }
 export interface StandbyRecord extends ParentIdentity {
   /** Present when the DSH child and bridge share the same durable identity. */
   nativeChild?: boolean
@@ -41,6 +62,8 @@ export interface StandbyRecord extends ParentIdentity {
 export interface MessageRecord {
   model?: string | null
   readOnly?: boolean
+  approvalPolicy?: ApprovalPolicy
+  permission?: ChildPermission
   messageId: MessageId; agentId: AgentId; requestId: RequestId; source: 'human' | 'parent_agent';
   deliveryMode: 'queue' | 'steer'; text: string; state: DeliveryState; codexTurnId: TurnId | null;
   enqueuedSeq: number; createdAt: string; replacesMessageId: MessageId | null;
@@ -57,7 +80,7 @@ export type JsonValue = null | boolean | number | string | JsonValue[] | { [key:
 export interface ApprovalRecord {
   approvalId: string; agentId: AgentId; threadId: ThreadId; turnId: TurnId;
   requestToken: string; generation: number; kind: 'command' | 'file' | 'question';
-  scope: JsonValue; availableDecisions: JsonValue[]; state: 'pending' | 'reply_prepared' | 'resolved' | 'expired' | 'unknown';
+  scope: JsonValue; availableDecisions: JsonValue[]; offeredDecisions?: JsonValue[]; state: 'pending' | 'reply_prepared' | 'resolved' | 'expired' | 'unknown';
   decision: JsonValue | null; createdAt: string;
 }
 export interface OutputItem {
@@ -69,7 +92,7 @@ export interface CompletionNotice {
   createdAt: string;
   autoReport?: boolean; report?: { route: 'wake' | 'silent' | 'budget'; at: string };
 }
-export type EventKind = 'message.accepted' | 'message.delivery' | 'agent.state' | 'assistant.delta' | 'assistant.completed' | 'command.started' | 'command.output' | 'command.completed' | 'tool.activity' | 'file.changed' | 'approval.pending' | 'approval.resolved' | 'turn.terminal' | 'recovery.required' | 'output.truncated' | 'agent.renamed' | 'agent.lifecycle' | 'result.claimed'
+export type EventKind = 'message.accepted' | 'message.delivery' | 'agent.state' | 'assistant.delta' | 'assistant.completed' | 'command.started' | 'command.output' | 'command.completed' | 'tool.activity' | 'file.changed' | 'approval.pending' | 'approval.resolved' | 'turn.terminal' | 'turn.error' | 'turn.usage' | 'recovery.required' | 'output.truncated' | 'agent.renamed' | 'agent.lifecycle' | 'result.claimed'
 export interface StandbyEvent {
   eventId: string; agentId: AgentId; seq: number; generation: number; threadId: ThreadId | null;
   turnId: TurnId | null; itemId: string | null; at: string; kind: EventKind; data: JsonValue; recovered?: boolean;
@@ -83,7 +106,7 @@ export interface StandbyDocument {
 export type StandbyFact =
   | { type: 'created'; record: StandbyRecord; message: MessageRecord }
   | { type: 'message.accepted'; message: MessageRecord }
-  | { type: 'message.delivery'; messageId: MessageId; state: DeliveryState; turnId?: TurnId | null; deliveryMode?: 'queue' | 'steer' }
+  | { type: 'message.delivery'; messageId: MessageId; state: DeliveryState; turnId?: TurnId | null; deliveryMode?: 'queue' | 'steer'; readOnly?: boolean }
   | { type: 'execution.changed'; execution: ExecutionState; queuePaused?: boolean; activeTurnId?: TurnId | null; generation?: number; parentFrozen?: boolean; diagnosticCode?: string | null }
   | { type: 'thread.bound'; runtimeVersion?: string; threadId: ThreadId; actualModel: string | null }
   | { type: 'intent.prepared'; intent: SideEffectIntent }
@@ -126,8 +149,8 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
   }
 }
 export type StandbySandbox = 'read-only' | 'workspace-write'
-export interface CreateInput { request_id: string; name: string; prompt: string; sandbox?: StandbySandbox }
-export interface SendInput { request_id: string; agent_id: string; message: string; delivery_mode?: 'queue' | 'steer'; resume_queue?: boolean; readOnly?: boolean }
+export interface CreateInput { request_id: string; name: string; prompt: string; sandbox?: StandbySandbox; delegatedPermission?: ChildPermission }
+export interface SendInput { request_id: string; agent_id: string; message: string; delivery_mode?: 'queue' | 'steer'; resume_queue?: boolean; readOnly?: boolean; delegatedPermission?: ChildPermission }
 export interface QueueInput { request_id: string; agent_id: string; action: 'pause' | 'resume' | 'cancel'; message_id?: string }
 export interface ApprovalInput { request_id: string; agent_id: string; approval_id: string; decision: JsonValue }
 export interface MutationInput { request_id: string; agent_id: string }

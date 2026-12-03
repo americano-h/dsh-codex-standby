@@ -6,7 +6,52 @@ import { realpath, stat } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
 import { homedir } from 'node:os'
 import { digest, fail } from './seams.ts'
-import type { ParentIdentity } from '../types.ts'
+import { childPermissions, type ChildPermission, type ParentIdentity } from '../types.ts'
+
+interface PermissionPresets {
+  names: readonly string[]
+  current(session: Agent['session']): string
+  resolve(name: string): { sandbox?: string }
+  set(session: Agent['session'], name: string): void
+}
+function presetsOf(agent: Agent) {
+  return agent.ctx.get('permissionPresets') as PermissionPresets | undefined
+}
+export function nativePermissions(agent: Agent): ChildPermission[] {
+  const presets = presetsOf(agent)
+  return childPermissions.filter(permission => permission === 'read-only' || presets?.names.includes(permission))
+}
+export function nativePermission(agent: Agent): ChildPermission {
+  try {
+    const presets = presetsOf(agent)
+    const current = presets?.current(agent.session)
+    const policy = agent.ctx.get('sandboxPolicy') as { overrideOf(session: Agent['session']): string | undefined } | undefined
+    const sandbox = policy?.overrideOf(agent.session) ?? (current ? presets?.resolve(current).sandbox : undefined)
+    if (sandbox === 'read-only') return 'read-only'
+    if (current === 'auto' && presets?.names.includes('auto')) return 'auto'
+    if (sandbox === 'workspace-write' || sandbox === 'danger-full-access') return sandbox
+  } catch { /* Unknown host policies resolve to read-only. */ }
+  return 'read-only'
+}
+export function applyNativePermission(agent: Agent, permission: ChildPermission): void {
+  const presets = presetsOf(agent)
+  if (presets?.names.includes(permission)) {
+    presets.set(agent.session, permission)
+  } else if (permission === 'read-only') {
+    const policy = agent.ctx.get('sandboxPolicy') as { overrideOf(session: Agent['session']): string | undefined } | undefined
+    if (policy?.overrideOf(agent.session) !== 'read-only') {
+      const session = agent.session as unknown as { append(type: 'sandbox/mode', data: { mode: 'read-only'; source: 'delegation' }): void }
+      session.append('sandbox/mode', { mode: 'read-only', source: 'delegation' })
+    }
+    const approval = agent.ctx.get('approval') as { setPolicy(agent: Agent, policy: 'ask'): void } | undefined
+    approval?.setPolicy(agent, 'ask')
+  } else throw new Error('The host permission preset is unavailable.')
+}
+export function narrowPermission(current: ChildPermission, requested: ChildPermission): ChildPermission {
+  if (requested === current || requested === 'read-only') return requested
+  if (requested === 'workspace-write' && (current === 'auto' || current === 'danger-full-access')) return requested
+  return 'read-only'
+}
 
 /** Profile facts are launcher-owned; this narrow view never imports boot implementation values. */
 export interface ProfileFacts { name: string; dir: string; home: string }
@@ -15,12 +60,11 @@ export interface StandbyHost {
   readonly storeRoot: string
   readonly codexHomeFingerprint: string
   identity(agent: Agent | undefined): Promise<ParentIdentity>
-  canWriteWorkspace?(agent: Agent): boolean
-  approveChild?(id: string, reason: string, signal: AbortSignal): Promise<boolean>
+  childPermission?(parentId: string, childId: string): ChildPermission
   archived(parentSessionId: string): boolean
   requireOperator(caller: Context): void
 }
-export function createHostAdapter(ctx: Context, profile: ProfileFacts): StandbyHost {
+export function createHostAdapter(ctx: Context, profile: ProfileFacts, selection: (parent: string, child: string) => ChildPermission | undefined = () => undefined): StandbyHost {
   if (!profile.dir || !profile.home || !profile.name) fail('HOST_VERSION_UNSUPPORTED', 'Launcher profile facts are unavailable.', 'host.profile')
   const profileId = digest(profile.dir)
   return {
@@ -41,20 +85,11 @@ export function createHostAdapter(ctx: Context, profile: ProfileFacts): StandbyH
       if (!workspace) fail('WORKSPACE_UNAVAILABLE', 'Parent session has no registered workspace.', 'host.workspace')
       return { hostProfileId: profileId, parentSessionId: agent.id, workspaceId: workspace.id, cwdRealpath }
     },
-    canWriteWorkspace(agent) {
-      const presets = agent.ctx.get('permissionPresets') as { current(session: Agent['session']): string; resolve(name: string): { sandbox?: string } } | undefined
-      if (!presets) return false
-      try {
-        const policy = agent.ctx.get('sandboxPolicy') as { overrideOf(session: Agent['session']): string | undefined } | undefined
-        const sandbox = policy?.overrideOf(agent.session) ?? presets.resolve(presets.current(agent.session)).sandbox
-        return sandbox === 'workspace-write' || sandbox === 'danger-full-access'
-      } catch { return false }
-    },
-    async approveChild(id, reason, signal) {
-      const agent = ctx.agents.get(id as Agent['id'])
-      if (!agent || signal.aborted) return false
-      const approval = agent.ctx.get('approval') as { request(request: { agent: Agent; toolName: string; reason: string; signal: AbortSignal }): Promise<string> } | undefined
-      return await approval?.request({ agent, toolName: 'outsiders_standby_run', reason, signal }) === 'allowed-once'
+    childPermission(parentId, childId) {
+      const parent = ctx.agents.get(parentId as Agent['id'])
+      if (!parent) return 'read-only'
+      const selected = selection(parentId, childId)
+      return selected && nativePermissions(parent).includes(selected) ? selected : nativePermission(parent)
     },
     archived(parentSessionId) { return ctx.workspaceRegistry.archivedSessionIds.some(id => id === parentSessionId) },
     requireOperator(caller) {

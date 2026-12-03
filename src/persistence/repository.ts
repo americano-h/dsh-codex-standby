@@ -20,7 +20,11 @@ const execution = oneOf('idle', 'queued', 'starting', 'running', 'waiting_approv
 const delivery = oneOf('queued', 'dispatch_prepared', 'submitted', 'steered', 'completed', 'failed', 'cancelled', 'delivery_unknown')
 const intentState = oneOf('prepared', 'confirmed', 'rejected', 'unknown')
 const approvalState = oneOf('pending', 'reply_prepared', 'resolved', 'expired', 'unknown')
-const outcome = shape({ turnId: string, status: oneOf('completed', 'failed', 'interrupted'), text: string, partial: boolean, selection: oneOf('final_answer', 'latest_null_phase', 'empty'), errorCode: nullable(string), completedAt: date })
+const outcome = shape({ turnId: string, status: oneOf('completed', 'failed', 'interrupted'), text: string, partial: boolean, selection: oneOf('final_answer', 'latest_null_phase', 'partial', 'empty'), errorCode: nullable(string), completedAt: date,
+  emptyOutputCode: value => value === undefined || value === 'EMPTY_FINAL_OUTPUT',
+  error: value => value === undefined || shape({ category: string, httpStatusCode: nullable(integer), willRetry: boolean })(value),
+  usage: value => value === undefined || shape({ totalTokens: integer, inputTokens: integer, cachedInputTokens: integer, outputTokens: integer, reasoningOutputTokens: integer })(value),
+})
 const record = shape({ schemaVersion: value => value === 1, agentId: string, name: string, hostProfileId: string, parentSessionId: string, workspaceId: string, cwdRealpath: string, codexThreadId: nullable(string), codexHomeFingerprint: string, runtimeVersion: string, lifecycle: oneOf('active', 'archived'), execution, queuePaused: boolean, parentFrozen: boolean, activeTurnId: nullable(string), lastOutcome: nullable(outcome), nextEventSeq: value => integer(value) && Number(value) >= 1, revision: integer, generation: integer, createdAt: date, updatedAt: date, actualModel: nullable(string), diagnosticCode: nullable(string), sandbox: value => value === undefined || value === 'read-only' || value === 'workspace-write' })
 const messageFields = shape({ messageId: string, agentId: string, requestId: string, source: oneOf('human', 'parent_agent'), deliveryMode: oneOf('queue', 'steer'), text: string, state: delivery, codexTurnId: nullable(string), enqueuedSeq: integer, createdAt: date, replacesMessageId: nullable(string) })
 const message: Predicate = value => object(value) && messageFields(value) && (value.model === undefined || nullable(string)(value.model))
@@ -30,7 +34,7 @@ const item = shape({ itemId: string, turnId: string, kind: string, phase: nullab
 const notification = shape({ completionId: string, turnId: string, terminalRevision: integer, state: oneOf('pending', 'claimed'), createdAt: date })
 const receipt = shape({ requestId: string, agentId: string, accepted: boolean, deliveryState: string, revision: integer })
 const request = shape({ key: value => string(value) && String(value).length > 0, hash: value => string(value) && String(value).length > 0, receipt })
-const eventKind = oneOf('message.accepted', 'message.delivery', 'agent.state', 'assistant.delta', 'assistant.completed', 'command.started', 'command.output', 'command.completed', 'tool.activity', 'file.changed', 'approval.pending', 'approval.resolved', 'turn.terminal', 'recovery.required', 'output.truncated', 'agent.renamed', 'agent.lifecycle', 'result.claimed')
+const eventKind = oneOf('message.accepted', 'message.delivery', 'agent.state', 'assistant.delta', 'assistant.completed', 'command.started', 'command.output', 'command.completed', 'tool.activity', 'file.changed', 'approval.pending', 'approval.resolved', 'turn.terminal', 'turn.error', 'turn.usage', 'recovery.required', 'output.truncated', 'agent.renamed', 'agent.lifecycle', 'result.claimed')
 const inputEvent = shape({ generation: integer, turnId: nullable(string), itemId: nullable(string), kind: eventKind, data: json })
 function ensure(valid: boolean): asserts valid { if (!valid) throw storeError('STORE_CORRUPT', 'reducer.validation') }
 function optional(raw: Record<string, unknown>, field: string, predicate: Predicate): void { ensure(!(field in raw) || predicate(raw[field])) }
@@ -39,7 +43,7 @@ function validateFact(value: unknown): asserts value is StandbyFact {
   switch (value.type) {
     case 'created': ensure(record(value.record) && message(value.message)); break
     case 'message.accepted': ensure(message(value.message)); break
-    case 'message.delivery': ensure(string(value.messageId) && delivery(value.state)); optional(value, 'turnId', nullable(string)); optional(value, 'deliveryMode', oneOf('queue', 'steer')); break
+    case 'message.delivery': ensure(string(value.messageId) && delivery(value.state)); optional(value, 'turnId', nullable(string)); optional(value, 'deliveryMode', oneOf('queue', 'steer')); optional(value, 'readOnly', boolean); break
     case 'execution.changed': ensure(execution(value.execution)); optional(value, 'queuePaused', boolean); optional(value, 'activeTurnId', nullable(string)); optional(value, 'generation', integer); optional(value, 'parentFrozen', boolean); optional(value, 'diagnosticCode', nullable(string)); break
     case 'thread.bound': optional(value, 'runtimeVersion', string); ensure(string(value.threadId) && nullable(string)(value.actualModel)); break
     case 'intent.prepared': ensure(intent(value.intent)); break
@@ -92,6 +96,7 @@ export function reduceStandby(previous: StandbyDocument | undefined, agentId: st
         value.state = fact.state
         if (fact.turnId !== undefined) value.codexTurnId = fact.turnId
         if (fact.deliveryMode !== undefined) value.deliveryMode = fact.deliveryMode
+        if (fact.readOnly !== undefined) value.readOnly = fact.readOnly
         break
       }
       case 'execution.changed':

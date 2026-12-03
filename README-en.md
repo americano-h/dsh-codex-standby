@@ -1,6 +1,6 @@
 # DSH Codex Standby
 
-[简体中文](README.md) · Version `0.1.1` · Part of the DSH Standby family
+[简体中文](README.md) · Version `0.1.3` · Part of the DSH Standby family · [Changelog](CHANGELOG.md)
 
 DSH Codex Standby connects DeepSeek Harness delegation to a local Codex CLI. You keep planning in the main conversation; Codex executes the task, and the result returns to a native resumable child conversation. When you reopen that child, Codex continues the same thread.
 
@@ -69,11 +69,11 @@ Delegation cards, the side child conversation, input, message queue, stop, and r
 
 ### 7. Permissions and workspace
 
-The working directory is inherited from the parent and is writable by default, subject to the host's actual authorization. An explicit read-only instruction is passed to Codex as a constraint for the round. You decide approvals; when the backend cannot ask interactively, it refuses and explains instead of bypassing silently or resending. Stopping ends the current round only. Reads and deliveries across parents, workspaces, or profiles are rejected.
+The child inherits the parent's workspace and DSH permissions by default. Use the bottom-left control to select a child override or restore inheritance. An explicit read-only instruction takes priority for the current round. The parent and its child show the same command or file approval. The first valid choice takes effect, and each card shows the operation and the scope of its choices.
 
 ### 8. Models and settings
 
-Under **Settings → Codex Standby**, manage the enable switch, model catalog, default model, default reasoning effort, CLI executable, maximum concurrency, and automatic wake budget. A catalog entry needs a unique model ID and a display name; entries can be edited, deleted, reordered by drag, or moved with the keyboard. The child composer keeps only the Codex model picker and native send/stop controls; attachment, permission switching, and the host model menu are hidden.
+Under **Settings → Codex Standby**, manage the enable switch, model catalog, default model, default reasoning effort, default Codex approval policy, CLI executable, maximum concurrency, and automatic wake budget. A catalog entry needs a unique model ID and a display name; entries can be edited, deleted, reordered by drag, or moved with the keyboard. The child composer places permissions at bottom left and the Codex model at bottom right in both the main window and sidebar. The approval policy applies to subsequent deliveries and offers On request, Untrusted commands, and Never request approval.
 
 Models resolve as "child override → plugin default → local CLI configuration". Choosing **Use CLI configuration** uses Codex's current default. A queued message fixes its choice when it enters the queue, so later settings changes do not affect it.
 
@@ -98,7 +98,7 @@ The plugin talks to the local Codex app-server over standard input and output. T
 
 ### 3. Source-aware reporting
 
-Reporting follows the first task message of the round: a parent-initiated task reports to the parent once, while a round started inside the child stays local. If the model also tries to send the same result to the parent, the bridge blocks the duplicate.
+Reporting follows the first task message of the round: a parent-initiated task reports to the parent once, while a round started inside the child stays local. The parent report uses the saved result for that specific delegation. Failures distinguish denied approvals, stops, empty responses, upstream errors, and uncertain delivery. Received text, structured status, and available usage remain in the record.
 
 ### 4. Side by side with other family backends
 
@@ -112,6 +112,8 @@ One profile may host both Codex and Antigravity. They use separate configuration
 - Not for background work that must continue after DSH exits.
 
 ## Install
+
+Version 0.1.3 is implemented and built locally. The two-provider interactive Web acceptance is pending. The npm and prebuilt instructions below install the previously delivered 0.1.1. Use the source option with a temporary `DSH_HOME` and the `web` profile to check this build.
 
 ### Requirements
 
@@ -183,14 +185,16 @@ Replace `web` with your actual profile name.
 | Node.js | `^24.22.3 || >=26.13.1` (source build and checks) |
 | Codex CLI | Installed and signed in locally; an absolute path can be set in settings |
 | Platform | macOS; verified in DSH Web, with Desktop using the same profile install path |
-| Plugin version | `0.1.1` |
+| Source version | `0.1.3` |
+| Current prebuilt bundle | `0.1.1` |
 
 Unlisted DSH versions are unverified. After upgrading DSH, rerun delegation, follow-up, and `@` lookup from "Verify the install" before using the plugin for real work.
 
 ## Known limitations
 
 - The local Codex CLI must stay available and signed in. Authentication, quota, and model availability are controlled by Codex.
-- Interactive verification covers DSH Web on macOS. A full regression on other platforms and Desktop is still outstanding.
+- The 0.1.3 dual-surface approval flow, permissions, and side-by-side provider behavior still need authenticated Web acceptance. Screenshots show earlier builds.
+- Host auto-review availability comes from DSH. Users review Codex approvals. Shared Codex rule changes display their scope and stay disabled. Full access can authorize a decision scoped to the current session.
 - CLI rounds do not continue after DSH exits. There is no hosted service, multi-machine sync, or takeover of Codex sessions outside DSH.
 - Codex owns its thread history. Clearing local CLI data prevents old children from resuming.
 - `0.2.2-rc.5` is a compatibility range, not a claim that every new interaction was re-tested there.

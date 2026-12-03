@@ -6,8 +6,8 @@ import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typer
 import type {} from '@deepseek-ai/dsh-client-connection'
 import { z } from 'zod'
 import { SettingsInput, type ProfileSettings } from '../config.ts'
-import type { ChildModelOptions, StandbySettings, StandbySettingsInput } from '../types.ts'
-import type { StandbyHost } from '../host/adapter.ts'
+import { childPermissions, type ApprovalRecord, type ChildModelOptions, type ChildPermissionOptions, type ChildPermission, type StandbySettings, type StandbySettingsInput, type Wire } from '../types.ts'
+import { nativePermissions, nativePermission, type StandbyHost } from '../host/adapter.ts'
 import type { StandbyService } from './standby-service.ts'
 import type { WireEventFrame, WireEventPage, JsonValue, WireOutputPage, ParentIdentity, WireStandbyList, WireStandbySnapshot, WireWriteReceipt } from '../types.ts'
 
@@ -16,7 +16,8 @@ export type { WireEventFrame, WireEventPage, JsonValue, WireOutputPage, ParentId
 
 declare module '@deepseek-ai/cordis' {
   interface Context {
-    codexStandby: CodexStandby
+    outsidersStandby: CodexStandby
+    codexStandby: CodexStandbyPresence
     standbyService: StandbyService
     standbyHost: StandbyHost
     standbySettings: ProfileSettings
@@ -34,10 +35,10 @@ function validate<T>(schema: z.ZodType<T>, value: unknown): T {
   return result.data
 }
 
-/** @typert service codexStandby */
+/** @typert service outsidersStandby */
 export class CodexStandby extends TypertRemoteService {
   static inject = ['connection', 'standbyService', 'standbyHost', 'standbySettings']
-  constructor(ctx: Context) { super(ctx, 'codexStandby', { namespace: 'codexStandby' }) }
+  constructor(ctx: Context) { super(ctx, 'outsidersStandby', { namespace: 'outsidersStandby' }) }
   private get service(): StandbyService { return this.ctx.standbyService }
   private get host(): StandbyHost { return this.ctx.standbyHost }
   private async parent(agent: Agent): Promise<ParentIdentity> {
@@ -57,7 +58,7 @@ export class CodexStandby extends TypertRemoteService {
     return readChild(this.ctx, agent, validate(id, childId))
   }
 
-  private async verifyModelChild(agent: Agent, childId: string) {
+  private async verifyChild(agent: Agent, childId: string) {
     await this.parent(agent)
     if (!(await children(this.ctx, agent)).some(row => row.id === childId && row.codex)) {
       throw new RemoteError('gateway/bad-request', 'Unknown standby child.', {})
@@ -66,14 +67,47 @@ export class CodexStandby extends TypertRemoteService {
 
   @Remote
   async childModel(agent: Agent, childId: string): Promise<ChildModelOptions> {
-    await this.verifyModelChild(agent, childId)
+    await this.verifyChild(agent, childId)
     return this.ctx.standbySettings.options(agent.id, childId)
   }
 
   @Remote
   async selectChildModel(agent: Agent, childId: string, model: string | null): Promise<ChildModelOptions> {
-    await this.verifyModelChild(agent, childId)
+    await this.verifyChild(agent, childId)
     return this.ctx.standbySettings.select(agent.id, childId, validate(id.nullable(), model))
+  }
+
+  private permissionOptions(agent: Agent, childId: string): ChildPermissionOptions {
+    return {
+      selected: this.ctx.standbySettings.permission(agent.id, childId),
+      inherited: nativePermission(agent),
+      available: nativePermissions(agent),
+    }
+  }
+
+  @Remote
+  async childPermission(agent: Agent, childId: string): Promise<ChildPermissionOptions> {
+    await this.verifyChild(agent, validate(id, childId))
+    return this.permissionOptions(agent, childId)
+  }
+
+  @Remote
+  async selectChildPermission(agent: Agent, childId: string, permission: ChildPermission | null): Promise<ChildPermissionOptions> {
+    await this.verifyChild(agent, validate(id, childId))
+    const selected = validate(z.enum(childPermissions).nullable(), permission)
+    if (selected && !nativePermissions(agent).includes(selected)) throw new RemoteError('gateway/bad-request', 'The host permission preset is unavailable.', {})
+    if (this.host.archived(agent.id) || this.host.archived(childId)) throw new RemoteError('gateway/bad-request', 'The conversation is archived.', {})
+    await this.ctx.standbySettings.selectPermission(agent.id, childId, selected)
+    return this.permissionOptions(agent, childId)
+  }
+
+  @Remote({ mode: 'stream' })
+  async *watchApprovals(agent: Agent, childId: string | null, signal: AbortSignal): AsyncIterable<Array<Wire<ApprovalRecord> & { childName: string }>> {
+    const parent = await this.parent(agent)
+    const target = validate(id.nullable(), childId)
+    if (target) await this.verifyChild(agent, target)
+    signal.throwIfAborted()
+    yield* this.service.watchApprovals(parent, target, signal)
   }
 
   @Remote
@@ -204,4 +238,17 @@ export class CodexStandby extends TypertRemoteService {
     }, this.ctx)
   }
 }
+/** Antigravity 0.1.3 checks the previous client namespace to deduplicate @ groups. */
+/** @typert service codexStandby */
+export class CodexStandbyPresence extends TypertRemoteService {
+  static inject = ['connection', 'standbyHost', 'standbySettings']
+  constructor(ctx: Context) { super(ctx, 'codexStandby', { namespace: 'codexStandby' }) }
+
+  @Remote
+  settings(): StandbySettings {
+    this.ctx.standbyHost.requireOperator(this.ctx)
+    return this.ctx.standbySettings.get()
+  }
+}
+
 export default CodexStandby

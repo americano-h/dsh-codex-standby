@@ -66,7 +66,7 @@ try {
   await cp(join(root, 'src'), join(packageRoot, 'src'), { recursive: true, filter: source => source !== join(root, 'src/client') })
   // A build-only public entry exposes the unchanged production class and contracts.
   // It avoids the production activation entry's dependency on not-yet-generated metadata.
-  await observedWrite(join(packageRoot, 'src/index.ts'), "export { CodexStandby } from './service/remote.ts'\nexport type * from './types.ts'\n")
+  await observedWrite(join(packageRoot, 'src/index.ts'), "export { CodexStandby, CodexStandbyPresence } from './service/remote.ts'\nexport type * from './types.ts'\n")
   await observedWrite(join(packageRoot, 'package.json'), {
     name: manifest.name, version: manifest.version, private: true, type: 'module',
     exports: {
@@ -93,7 +93,7 @@ try {
     'typert.remote-client.js': artifact.remote.js, 'typert.remote-client.d.ts': artifact.remote.dts,
     'typert.remote-client.d.ts.map': artifact.remote.dtsMap,
   })) await observedWrite(join(root, 'lib', file), text)
-  console.log(`Generated ${manifest.name} production Typert host and codexStandby Remote client (${baseline.tag}, ${baseline.commit})`)
+  console.log(`Generated ${manifest.name} production Typert host and outsidersStandby Remote client (${baseline.tag}, ${baseline.commit})`)
 } finally {
   // Verify the absolute deletion target belongs to this invocation's mkdtemp workspace.
   const actual = await realpath(workspace)

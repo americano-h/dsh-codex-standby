@@ -93,7 +93,7 @@ export class ManagedCodexConnection implements CodexConnection {
 
   private async handshake(): Promise<void> {
     const params: InitializeParams = {
-      clientInfo: { name: 'dsh-codex-standby', title: 'standby · Codex', version: '0.1.0' },
+      clientInfo: { name: 'dsh-codex-standby', title: 'standby · Codex', version: '0.1.3' },
       capabilities: { experimentalApi: false, requestAttestation: false },
     }
     const response = protocolObject(await this.send('initialize', params))
@@ -212,13 +212,14 @@ export class ManagedCodexConnection implements CodexConnection {
     return thread
   }
 
-  async startTurn(threadId: string, text: string, overrides?: Pick<TurnStartParams, 'model' | 'effort'> & { readOnly?: boolean }) {
+  async startTurn(threadId: string, text: string, overrides?: Pick<TurnStartParams, 'model' | 'effort' | 'approvalPolicy'> & { readOnly?: boolean }) {
     const effort = overrides ? overrides.effort : this.options.reasoningEffort
     const params: TurnStartParams = {
       threadId, input: [{ type: 'text', text, text_elements: [] }],
       ...(overrides?.readOnly === undefined ? {} : { sandboxPolicy: overrides.readOnly || this.options.sandbox !== 'workspace-write'
         ? { type: 'readOnly' as const, networkAccess: false }
         : { type: 'workspaceWrite' as const, writableRoots: [], networkAccess: false, excludeTmpdirEnvVar: true, excludeSlashTmp: true } }),
+      ...(overrides?.approvalPolicy === undefined ? {} : { approvalPolicy: overrides.readOnly ? 'never' : overrides.approvalPolicy, approvalsReviewer: 'user' }),
       ...(overrides?.model ? { model: overrides.model } : {}),
       ...(effort ? { effort } : {}),
     }
@@ -255,7 +256,6 @@ export class ManagedCodexConnection implements CodexConnection {
     protocolString(approval.turnId)
     protocolString(approval.itemId)
     const response = this.callOwned(() => this.callbacks.onServerRequest(method, approval, randomUUID()))
-    this.observe(response, 'server request callback failed')
     try {
       return kind === 'question' ? await response : normalizeApprovalResponse(method, approval, await response)
     } catch { throw new Error('APPROVAL_EXPIRED: server request unavailable') }

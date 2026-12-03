@@ -1,3 +1,4 @@
+import type { ApprovalPolicy } from '../types.js'
 import type { ReasoningEffort } from './generated/ReasoningEffort.js'
 import type { TurnStatus } from './generated/v2/TurnStatus.js'
 import type { CommandExecutionApprovalDecision } from './generated/v2/CommandExecutionApprovalDecision.js'
@@ -53,7 +54,7 @@ export interface CodexConnection {
   startThread(cwd: string, model?: string): Promise<NormalizedThread>
   resumeThread(threadId: string, cwd: string, model?: string | null): Promise<NormalizedThread>
   readThread(threadId: string): Promise<NormalizedThread>
-  startTurn(threadId: string, text: string, overrides?: { model?: string; effort?: ReasoningEffort; readOnly?: boolean }): Promise<NormalizedTurn>
+  startTurn(threadId: string, text: string, overrides?: { model?: string; effort?: ReasoningEffort; readOnly?: boolean; approvalPolicy?: ApprovalPolicy }): Promise<NormalizedTurn>
   steer(threadId: string, turnId: string, text: string): Promise<{ turnId: string }>
   interrupt(threadId: string, turnId: string): Promise<void>
   request(method: string, params: unknown): Promise<unknown>

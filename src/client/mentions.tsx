@@ -9,11 +9,11 @@ import { valueOf } from './standby-panel.tsx'
 
 const current = 'Standby child conversations'
 const other = 'Standby other conversations'
-type SessionId = Parameters<Context['remote']['codexStandby']['children']>[0]
+type SessionId = Parameters<Context['remote']['outsidersStandby']['children']>[0]
 type Controller = ReturnType<Context['inputTriggers']['sessionOf']>
 
 export function registerConversations(ctx: Context, t: Translate) {
-  const api = ctx.remote.codexStandby
+  const api = ctx.remote.outsidersStandby
   const nativeText = ctx.locale.bind('reference')
   const states = new Map<SessionId, { controller: Controller; others: readonly Row[] }>()
   const catalog = new Map<SessionId, Set<string>>()
@@ -57,8 +57,11 @@ export function registerConversations(ctx: Context, t: Translate) {
       if (req.signal.aborted) return []
       catalog.set(sessionId, new Set(rows.map(row => row.id)))
       const section = t('Child conversations')
-      const children: Row[] = rows.filter(row => (row.title + (row.codex ? ' Codex' : '')).toLowerCase().includes(req.query.toLowerCase()))
-        .map(row => ({ name: row.codex ? 'Codex' : row.title, label: row.title, value: row.id, section, icon: 'session' }))
+      const children: Row[] = rows.flatMap(row => {
+        const provider = row.codex ? 'Codex' : row.id.startsWith('a97164a7-a971-8') ? 'Antigravity' : ''
+        if (!(row.title + ' ' + provider).toLowerCase().includes(req.query.toLowerCase())) return []
+        return [{ name: provider || row.title, label: row.title, value: row.id, section, icon: 'session' }]
+      })
       return [...children, { name: t('Other conversations'), value: 'expand', section, drill: true }]
     },
     onPick({ session, candidate }) {

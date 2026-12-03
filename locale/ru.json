@@ -184,6 +184,24 @@
     "Remove model": "Удалить модель",
     "Standby model": "Модель Standby",
     "Model IDs must be unique.": "Идентификаторы моделей должны быть уникальны.",
-    "Reorder model": "Изменить порядок моделей"
+    "Reorder model": "Изменить порядок моделей",
+    "Child permissions": "Права дочернего сеанса",
+    "Inherit parent permissions": "Наследовать права родительского сеанса",
+    "Read only": "Только чтение",
+    "Workspace write": "Запись в рабочую область",
+    "Full access": "Полный доступ",
+    "Auto review": "Автопроверка DSH",
+    "Unavailable in this host": "Недоступно на этом хосте",
+    "Default Codex approval policy": "Политика подтверждений Codex по умолчанию",
+    "Read-only turns never request escalation. Codex approvals are routed to you.": "Ходы только для чтения не запрашивают расширение прав. Запросы Codex адресованы вам.",
+    "On request": "По запросу",
+    "Untrusted commands": "Недоверенные команды",
+    "Never request approval": "Не запрашивать подтверждение",
+    "Outside current permission": "Вне текущих прав",
+    "Retry the same reply": "Повторить тот же ответ",
+    "Reconnecting to Codex approvals": "Повторное подключение к подтверждениям Codex",
+    "Codex error": "Ошибка Codex",
+    "Codex token usage": "Использование токенов Codex",
+    "Shared Codex configuration": "Общие настройки Codex"
   }
 }
