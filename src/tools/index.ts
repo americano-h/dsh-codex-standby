@@ -2,16 +2,17 @@ import { createHash } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-subagent'
+import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
 import { defineTool, ToolArgsError, validateJsonSchemaValue, type ToolDefinition, type ToolRunContext } from '@deepseek-ai/dsh-tools'
 import { applyNativePermission, narrowPermission, nativePermission, type StandbyHost } from '../host/adapter.ts'
 import { childPermissions, type ChildPermission } from '../types.ts'
 import { realpath } from 'node:fs/promises'
 import { asJson } from '../events/projector.ts'
 import type { StandbyService } from '../service/standby-service.ts'
+import { rolePrefix } from '../host/child-context.ts'
 import { turnOrigin } from '../host/settlement.ts'
 
 export const provider = 'codex-standby'
-const rolePrefix = 'You are the native intermediary for Codex standby for the lifetime of this conversation.'
 const permissionField = { type: 'string', enum: [...childPermissions], description: 'Only narrow the active permission for this assignment. Omit to follow the child permission.' } as const
 const required = { type: 'string', required: true } as const
 const result = { schema: { type: 'json' } as const, render: (_args: unknown, value: unknown) => [{ type: 'text' as const, text: JSON.stringify(value) }] }
@@ -22,17 +23,21 @@ function binding(agent: Agent) {
   return event?.type === 'subagent/descriptor' && event.data.mode === 'continuable' && event.data.provider === provider ? event.data : undefined
 }
 
-function currentChildTurn(agent: Agent) {
-  const events = agent.session.snapshotEvents()
+async function currentChildTurn(agent: Agent) {
+  const events = await agent.session.readEvents(agent.session.firstLiveSeq)
   const start = events.findLastIndex(e => e.type === 'turn/start' && agent.session.isOwnSeq(e.seq))
   const parent = agent.session.header.parentSession
   if (start >= 0 && parent) {
     const turn = events.slice(start)
     const first = turn.find(event => event.type === 'user/message' &&
       (event.data.source.kind === 'user' || event.data.source.kind === 'agent-message'))
-    const firstPart = first?.type === 'user/message' ? first.data.content[0] : undefined
-    const delegated = firstPart?.type === 'text' && firstPart.text.startsWith(rolePrefix)
-      ? childPermissions.find(permission => firstPart.text.endsWith('\nStandby permission: ' + permission))
+    // DSH prefixes the delegated blocks with the sender's display name.
+    // Read only our instruction, never a permission-looking suffix in the task.
+    const role = first?.type === 'user/message' && first.data.source.kind === 'agent-message'
+      ? first.data.content.slice(0, 2).find(part => part.type === 'text' && part.text.startsWith(rolePrefix))
+      : undefined
+    const delegated = role?.type === 'text'
+      ? childPermissions.find(permission => role.text.endsWith('\nStandby permission: ' + permission))
       : undefined
     return { seq: events[start].seq, source: turnOrigin(turn, parent), delegated }
   }
@@ -49,11 +54,7 @@ export function registerProvider(ctx: Context): void {
   ctx.subagents.registerProvider({
     name: provider, inheritsParentContext: true,
     capabilities: { agentOptions: true, agentPreset: false, outputSchema: false, depthLimit: true },
-    async prepareContinuable(request) {
-      const fork = ctx.subagents.getProvider('fork')
-      if (!fork?.inheritsParentContext || !fork.prepareContinuable) throw new Error('DSH fork provider is unavailable.')
-      return fork.prepareContinuable(request)
-    },
+    continuable: true,
   })
 }
 
@@ -63,15 +64,16 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
     if (!exec.agent) throw new Error('A live DSH session is required.')
     return exec.agent
   }
+  const registry = new AgentToolRegistry()
   const disposers: Array<() => void> = []
   function tool(def: ToolDefinition) {
     const parameters = { ...def.parameters, additionalProperties: false }
-    disposers.push(ctx.tools.register({ ...def, parameters, async execute(args, exec) {
+    disposers.push(registry.register({ ...def, parameters, async execute(args, exec) {
       const errors = validateJsonSchemaValue(parameters, args)
       if (errors.length) throw new ToolArgsError(errors)
       exec.signal.throwIfAborted()
       return def.execute(args, exec)
-    } }, { when: ({ agent }) => def.name === prefix + 'run' ? !!binding(agent) : ctx.subagents.rootOf(agent) === agent }))
+    } }))
   }
   try {
     tool(defineTool({
@@ -109,7 +111,7 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
         if (!descriptor || root === child || child.session.header.parentSession !== root.id) throw new Error('This tool requires a bound native Codex standby child.')
         const parent = await host.identity(root)
         if (!child.session.header.cwd || await realpath(child.session.header.cwd) !== parent.cwdRealpath) throw new Error('The child workspace differs from the parent workspace.')
-        const turn = currentChildTurn(child)
+        const turn = await currentChildTurn(child)
         if (!turn?.source) throw new Error('The origin of this child turn is unavailable.')
         const selected = host.childPermission?.(root.id, child.id) ?? 'read-only'
         const delegated = turn.source === 'parent_agent' && turn.delegated ? narrowPermission(selected, turn.delegated) : selected
@@ -139,6 +141,17 @@ export function registerTools(ctx: Context, service: StandbyService, host: Stand
         }
       },
     }))
+    // DSH publishes agent/created after setup (including the descriptor) but before
+    // subagents.rootOf can resolve the new child. Recheck live ownership on execution.
+    function assign(agent: Agent) {
+      if (agent.session.header.parentSession && binding(agent)) registry.set(agent, [prefix + 'run'])
+      else if (agent.session.header.origin !== 'subagent' && ctx.subagents.rootOf(agent) === agent) {
+        registry.set(agent, [prefix + 'create'])
+      }
+    }
+    disposers.push(ctx.tools.include(registry))
+    disposers.push(ctx.on('agent/created', ({ agent }) => { assign(agent); return undefined }))
+    for (const agent of ctx.agents.list()) assign(agent)
   } catch (error) { for (const dispose of disposers.reverse()) dispose(); throw error }
   return () => { for (const dispose of disposers.splice(0).reverse()) dispose() }
 }

@@ -1,6 +1,6 @@
 # DSH Codex Standby
 
-[English](README-en.md) · 版本 `0.1.3` · DSH Standby 系列 · [版本记录](CHANGELOG.md)
+[English](README-en.md) · 版本 `0.2.0` · DSH Standby 系列 · [版本记录](CHANGELOG.md)
 
 DSH Codex Standby 把 DeepSeek Harness 的委派流接到本机 Codex CLI。主会话照常讨论和分工，执行交给 Codex，结果回到原生可续接子会话；下次打开同一子会话，Codex 继续原来的 thread。
 
@@ -102,7 +102,7 @@ DSH Codex Standby 把 DeepSeek Harness 的委派流接到本机 Codex CLI。主�
 
 ### 4. 与家族其他后端并存
 
-同一个 Profile 可以同时安装 Codex 与 Antigravity。两者使用独立的配置、存储、工具前缀、Remote 命名空间、Child UUID 前缀和图标；`@` 菜单各有一项，侧栏标题后的灰色后端名和调用树图标互不干扰。
+同一 Profile 中的其他后端也需要适配目标宿主。Codex 和 Antigravity 使用独立的配置、存储、工具前缀、Remote 命名空间、Child UUID 前缀和图标；`@` 菜单各有一项，侧栏标题后的灰色后端名和调用树图标互不干扰。
 
 ### 5. 适用与不适用
 
@@ -113,12 +113,12 @@ DSH Codex Standby 把 DeepSeek Harness 的委派流接到本机 Codex CLI。主�
 
 ## 安装
 
-0.1.3 已在源码中实现并构建，双 provider 的真人 Web 验收待完成。下方 npm 和预编译命令安装已交付的 0.1.1。验证本次改动使用方式三，并指定临时 `DSH_HOME` 与 `web` Profile。
+当前源码与预编译包为 `0.2.0`，仅适配 DSH `0.3.0-rc.2`。安装前用 `dsh --version` 核对当前 CLI，Desktop 与终端可能使用不同版本。
 
 ### 前置条件
 
 - macOS。
-- DSH `0.2.3-alpha.2`（主基线）或 `0.2.2-rc.5`（兼容）。
+- DSH `0.3.0-rc.2`。
 - 本机已安装 Codex CLI，并完成登录：
 
 ```sh
@@ -128,29 +128,18 @@ codex login status
 
 - 从源码构建时，使用 [package.json](package.json) 要求的 Node.js 版本。
 
-### 方式一：从 npm 安装
+### 方式一 · 预编译安装包
 
-在 DSH 的「插件 → 添加插件」中输入 `dsh-codex-standby@0.1.1`，或使用命令行：
-
-```sh
-dsh plugin --profile web add dsh-codex-standby@0.1.1
-```
-
-若 npm 镜像还未同步，可在命令末尾加上 `--registry=https://registry.npmjs.org`。
-
-### 方式二：预编译安装包
-
-下载[预编译安装包](deploy/dsh-codex-standby-0.1.1.tgz)，或克隆仓库后使用仓库内的包。请把安装包保存在固定路径，供该 Profile 后续重装。
+下载[预编译安装包](deploy/dsh-codex-standby-0.2.0.tgz)，在源码目录执行以下命令。请把安装包保存在固定路径，供该 Profile 后续重装。
 
 ```sh
-git clone https://github.com/americano-h/dsh-codex-standby.git
-cd dsh-codex-standby
-dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.1.1.tgz"
+dsh --version
+dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.0.tgz"
 ```
 
 安装到 DSH Desktop 时使用 `--profile desktop`。先打开一次 DSH Desktop 初始化 Profile，完全退出后再执行安装命令。也可以指定兼容的自定义 Profile，此时传入安装包的绝对路径。安装后按所选 Profile 启动 `dsh web`，或重新打开 DSH Desktop。
 
-### 方式三：从源码构建安装
+### 方式二 · 从源码构建安装
 
 ```sh
 pnpm install --frozen-lockfile
@@ -181,23 +170,25 @@ dsh plugin --profile web remove dsh-codex-standby
 
 | 项目 | 要求 |
 | --- | --- |
-| DSH | `0.2.3-alpha.2`（主基线，已验证）；`0.2.2-rc.5`（用户实测，兼容） |
+| DSH | `0.3.0-rc.2` |
 | Node.js | `^24.22.3 || >=26.13.1`（源码构建与检查） |
 | Codex CLI | 本机安装并已登录；可在设置页指定绝对路径 |
 | 平台 | macOS；DSH Web 实测，Desktop 走同一 Profile 安装机制 |
-| 源码版本 | `0.1.3` |
-| 当前预编译包 | `0.1.1` |
+| 源码版本 | `0.2.0` |
+| 当前预编译包 | `0.2.0` |
 
 未列出的 DSH 版本未经验证。升级 DSH 后，先按“安装后验证”跑一遍委派、续问和 `@` 回查，再用于正式任务。
 
 ## 已知限制
 
 - 需要本机 Codex CLI 保持可用并已登录；认证、额度和模型可用性由 Codex 侧决定。
-- 0.1.3 的双端审批、权限选择以及双 provider 并存交互仍待登录后的 Web 验收。历史 Web 截图对应早期版本。
+- 主子会话共享审批、双后端并存及 Desktop 交互仍待真人验收。截图来自早期版本。
 - DSH 自动审查预设依宿主配置显示。Codex 审批路由到用户。共享 Codex 配置的规则修改选项显示原始范围并禁用；完全权限可对本会话明确批准。
 - DSH 退出后不会继续运行 CLI 轮次；本插件不提供托管服务、多机同步或接管 DSH 之外的 Codex 会话。
 - Codex thread 历史由本机 CLI 保存；清理 CLI 数据会导致旧子会话无法续接。
-- `0.2.2-rc.5` 是兼容范围，不代表所有新交互都已在该版本逐一回归。
+- 子会话传给 Codex 的是文字简报。DSH 的图片附件不会自动传给 Codex。
+
+旧宿主 `0.2.2-rc.5` 和 `0.2.3-alpha.2` 请继续使用 `dsh-codex-standby@0.1.3`。
 
 ## 反馈与链接
 

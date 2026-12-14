@@ -7,7 +7,7 @@ import type { SubagentResult } from '@deepseek-ai/dsh-subagent'
 import { finalAssistantOutput } from '@deepseek-ai/dsh-subagent/src/assistant-output.ts'
 
 type Session = Agent['session']
-type Events = ReturnType<Session['snapshotEvents']>
+type Events = Awaited<ReturnType<Session['readEvents']>>
 type MessageSource = Extract<Events[number], { type: 'user/message' }>['data']['source']
 
 function origin(source: MessageSource, parent: string) {
@@ -29,7 +29,6 @@ interface Activation {
   delivery: string
   ancestors: string[]
   handle: { agent: Agent }
-  outputStart: Session['seq']
 }
 interface Manager {
   notifySettlement(activation: Activation, result: SubagentResult): void
@@ -54,8 +53,17 @@ export function installSettlementRouting(
     const parent = activation.ancestors.at(-1)
     const agent = activation.handle.agent
     async function report(manager: Manager) {
-      if (!parent || parent !== agent.session.header.parentSession || !Number.isSafeInteger(activation.outputStart)) return
-      const events = agent.session.snapshotEvents(activation.outputStart)
+      // Each local activation creates or resumes its Session. Exclude both the
+      // inherited fork and every turn persisted before this resume.
+      const session = agent.session
+      const from = session.firstLiveSeq
+      const end = session.seq
+      if (!parent || parent !== session.header.parentSession ||
+          !Number.isSafeInteger(from) || from < 0 || !Number.isSafeInteger(end) || from > end) {
+        diagnostic()
+        return
+      }
+      const events = await session.readEvents(from, end)
       const starts = events.flatMap((event, index) => event.type === 'turn/start' ? [index] : [])
       for (const [position, start] of starts.entries()) {
         const turn = events.slice(start, starts[position + 1])

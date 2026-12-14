@@ -12,6 +12,11 @@ const other = 'Standby other conversations'
 type SessionId = Parameters<Context['remote']['outsidersStandby']['children']>[0]
 type Controller = ReturnType<Context['inputTriggers']['sessionOf']>
 
+// A retained child has a composer but no root Agent for our Remote calls.
+export function isChildComposer(ctx: Context, id: SessionId) {
+  return !!ctx.sessions.binding(id)?.session.getSnapshot().subagent
+}
+
 export function registerConversations(ctx: Context, t: Translate) {
   const api = ctx.remote.outsidersStandby
   const nativeText = ctx.locale.bind('reference')
@@ -52,7 +57,7 @@ export function registerConversations(ctx: Context, t: Translate) {
   ctx.effect(() => ctx.inputTriggers.registerSource({
     trigger: '@', name: current, order: 1, showGroupTitle: false,
     async candidates({ sessionId }, req) {
-      if (req.quoted || !valueOf(await api.settings()).enabled) return []
+      if (req.quoted || isChildComposer(ctx, sessionId) || !valueOf(await api.settings()).enabled) return []
       const rows = valueOf(await api.children(sessionId))
       if (req.signal.aborted) return []
       catalog.set(sessionId, new Set(rows.map(row => row.id)))

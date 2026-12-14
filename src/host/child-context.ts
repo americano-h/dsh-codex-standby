@@ -2,6 +2,8 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-subagent'
 
+export const rolePrefix = 'You are the native intermediary for Codex standby for the lifetime of this conversation.'
+
 /** Catalog membership is the read boundary. The inherited parent prefix is never exported. */
 export async function children(ctx: Context, parent: Agent) {
   const rows = await ctx.subagents.listDescendants(parent.id)
@@ -23,15 +25,16 @@ export async function readChild(ctx: Context, parent: Agent, id: string): Promis
     if (origin && !['user', 'agent-message'].includes(origin)) continue
     const message = event.type === 'user/message' ? event.data : event.type === 'assistant/message' ? event.data.message : undefined
     if (!message) continue
-    const text = message.content.flatMap(part => {
-      if (part.type !== 'text') return []
-      // Separate the original assignment from the plugin's fixed routing instruction in old transcripts.
-      if (origin === 'agent-message' &&
-          part.text.startsWith('You are the native intermediary for Codex standby for the lifetime of this conversation.')) {
-        return part.text.split('\n\n').slice(1).join('\n\n')
-      }
-      return part.text
-    }).join('\n').trim()
+    const blocks = message.content
+    const instruction = origin === 'agent-message'
+      ? blocks.slice(0, 2).findIndex(part => part.type === 'text' && part.text.startsWith(rolePrefix))
+      : -1
+    // The bridge sends one task block. Omit DSH's sender and trailing delivery
+    // instructions. Older transcripts stored the task inside the role block.
+    const role = blocks[instruction]
+    const legacy = role?.type === 'text' ? role.text.split('\n\n').slice(1).join('\n\n') : ''
+    const visible = instruction < 0 ? blocks : blocks.slice(instruction + 1, instruction + 2)
+    const text = (legacy || visible.flatMap(part => part.type === 'text' ? [part.text] : []).join('\n')).trim()
     if (text) turns.push((event.type === 'user/message' ? 'Q' : 'A') + ': ' + text)
   }
   return turns.join('\n\n')

@@ -1,6 +1,6 @@
 # DSH Codex Standby
 
-[简体中文](README.md) · Version `0.1.3` · Part of the DSH Standby family · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · Version `0.2.0` · Part of the DSH Standby family · [Changelog](CHANGELOG.md)
 
 DSH Codex Standby connects DeepSeek Harness delegation to a local Codex CLI. You keep planning in the main conversation; Codex executes the task, and the result returns to a native resumable child conversation. When you reopen that child, Codex continues the same thread.
 
@@ -102,7 +102,7 @@ Reporting follows the first task message of the round: a parent-initiated task r
 
 ### 4. Side by side with other family backends
 
-One profile may host both Codex and Antigravity. They use separate configuration, storage, tool prefix, Remote namespace, child UUID prefix, and icon. Each has one item in the `@` menu, and the gray backend label plus call-tree icon stay distinct.
+Codex and Antigravity each require a compatible host version. They use separate configuration, storage, tool prefix, Remote namespace, child UUID prefix, and icon. Each has one item in the `@` menu, and the gray backend label plus call-tree icon stay distinct.
 
 ### 5. When to use it
 
@@ -113,12 +113,12 @@ One profile may host both Codex and Antigravity. They use separate configuration
 
 ## Install
 
-Version 0.1.3 is implemented and built locally. The two-provider interactive Web acceptance is pending. The npm and prebuilt instructions below install the previously delivered 0.1.1. Use the source option with a temporary `DSH_HOME` and the `web` profile to check this build.
+Source and prebuilt version `0.2.0` target DSH `0.3.0-rc.2` only. Check `dsh --version` first. The terminal and Desktop may use different runtimes.
 
 ### Requirements
 
 - macOS.
-- DSH `0.2.3-alpha.2` (primary baseline) or `0.2.2-rc.5` (compatible).
+- DSH `0.3.0-rc.2`.
 - A local Codex CLI, signed in:
 
 ```sh
@@ -128,29 +128,18 @@ codex login status
 
 - For source builds, the Node.js version declared in [package.json](package.json).
 
-### Option 1: install from npm
+### Option 1 · Prebuilt bundle
 
-Enter `dsh-codex-standby@0.1.1` under **Plugins → Add plugin** in DSH, or run:
-
-```sh
-dsh plugin --profile web add dsh-codex-standby@0.1.1
-```
-
-If your npm mirror has not synced yet, append `--registry=https://registry.npmjs.org`.
-
-### Option 2: install a prebuilt bundle
-
-Download the [prebuilt bundle](deploy/dsh-codex-standby-0.1.1.tgz), or clone the repository and use the bundle it contains. Keep the bundle at a stable path so the profile can reinstall it later.
+Download the [prebuilt bundle](deploy/dsh-codex-standby-0.2.0.tgz). Run the commands below from the source directory. Keep the bundle at a stable path so the profile can reinstall it later.
 
 ```sh
-git clone https://github.com/americano-h/dsh-codex-standby.git
-cd dsh-codex-standby
-dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.1.1.tgz"
+dsh --version
+dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.0.tgz"
 ```
 
 For DSH Desktop, use `--profile desktop`. Open DSH Desktop once to initialize its profile, then fully quit it before running the install command. A compatible custom profile is also supported; pass the bundle's absolute path. Afterwards, start `dsh web` for the chosen profile or reopen DSH Desktop.
 
-### Option 3: build and install from source
+### Option 2 · Build from source
 
 ```sh
 pnpm install --frozen-lockfile
@@ -181,23 +170,25 @@ Replace `web` with your actual profile name.
 
 | Item | Requirement |
 | --- | --- |
-| DSH | `0.2.3-alpha.2` (primary baseline, verified); `0.2.2-rc.5` (user-tested, compatible) |
+| DSH | `0.3.0-rc.2` |
 | Node.js | `^24.22.3 || >=26.13.1` (source build and checks) |
 | Codex CLI | Installed and signed in locally; an absolute path can be set in settings |
 | Platform | macOS; verified in DSH Web, with Desktop using the same profile install path |
-| Source version | `0.1.3` |
-| Current prebuilt bundle | `0.1.1` |
+| Source version | `0.2.0` |
+| Current prebuilt bundle | `0.2.0` |
+
+For DSH `0.2.2-rc.5` or `0.2.3-alpha.2`, keep `dsh-codex-standby@0.1.3`.
 
 Unlisted DSH versions are unverified. After upgrading DSH, rerun delegation, follow-up, and `@` lookup from "Verify the install" before using the plugin for real work.
 
 ## Known limitations
 
 - The local Codex CLI must stay available and signed in. Authentication, quota, and model availability are controlled by Codex.
-- The 0.1.3 dual-surface approval flow, permissions, and side-by-side provider behavior still need authenticated Web acceptance. Screenshots show earlier builds.
+- Shared approvals, concurrent providers and Desktop interactions still need hands-on verification. Screenshots show earlier builds.
 - Host auto-review availability comes from DSH. Users review Codex approvals. Shared Codex rule changes display their scope and stay disabled. Full access can authorize a decision scoped to the current session.
 - CLI rounds do not continue after DSH exits. There is no hosted service, multi-machine sync, or takeover of Codex sessions outside DSH.
 - Codex owns its thread history. Clearing local CLI data prevents old children from resuming.
-- `0.2.2-rc.5` is a compatibility range, not a claim that every new interaction was re-tested there.
+- The child sends a text brief to Codex. DSH image attachments are not forwarded automatically.
 
 ## Links
 

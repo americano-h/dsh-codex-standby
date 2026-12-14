@@ -7,7 +7,7 @@ import type { StandbySettings, StandbySettingsInput } from '../types.ts'
 import { decorateGraphDetails } from './graph-details.ts'
 import { decorateGraph } from './graph-cards.ts'
 import { registerModelPicker, ModelOptions, modelsChanged } from './model-picker.tsx'
-import { registerConversations } from './mentions.tsx'
+import { isChildComposer, registerConversations } from './mentions.tsx'
 import { registerStandbyLocale, type Translate } from './locale.ts'
 import { registerApprovals } from './approvals.tsx'
 import { failureText, valueOf } from './standby-panel.tsx'
@@ -43,8 +43,8 @@ function mount(ctx: Context): void {
 
   ctx.effect(() => ctx.inputTriggers.registerSource({
     trigger: '@', name: 'Standby', order: -100, showGroupTitle: false,
-    async candidates(_session, req) {
-      if (req.quoted || !'codex standby'.includes(req.query.toLowerCase()) || !valueOf(await api.settings()).enabled) return []
+    async candidates({ sessionId }, req) {
+      if (req.quoted || isChildComposer(ctx, sessionId) || !'codex standby'.includes(req.query.toLowerCase()) || !valueOf(await api.settings()).enabled) return []
       return [{ name: 'Codex standby', label: 'Codex standby', section: 'Standby', icon: Logo }]
     },
     onPick() {
