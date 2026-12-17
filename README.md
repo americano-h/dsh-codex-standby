@@ -1,6 +1,6 @@
 # DSH Codex Standby
 
-[English](README-en.md) · 版本 `0.2.0` · DSH Standby 系列 · [版本记录](CHANGELOG.md)
+[English](README-en.md) · 版本 `0.2.1` · DSH Standby 系列 · [版本记录](CHANGELOG.md)
 
 DSH Codex Standby 把 DeepSeek Harness 的委派流接到本机 Codex CLI。主会话照常讨论和分工，执行交给 Codex，结果回到原生可续接子会话；下次打开同一子会话，Codex 继续原来的 thread。
 
@@ -113,12 +113,12 @@ DSH Codex Standby 把 DeepSeek Harness 的委派流接到本机 Codex CLI。主�
 
 ## 安装
 
-当前源码与预编译包为 `0.2.0`，仅适配 DSH `0.3.0-rc.2`。安装前用 `dsh --version` 核对当前 CLI，Desktop 与终端可能使用不同版本。
+当前源码与预编译包为 `0.2.1`，适配 DSH `0.3.0-rc.2` 和 `0.3.0-rc.3`。安装前用 `dsh --version` 核对当前 CLI，Desktop 与终端可能使用不同版本。
 
 ### 前置条件
 
 - macOS。
-- DSH `0.3.0-rc.2`。
+- DSH `0.3.0-rc.2` 或 `0.3.0-rc.3`。
 - 本机已安装 Codex CLI，并完成登录：
 
 ```sh
@@ -130,11 +130,11 @@ codex login status
 
 ### 方式一 · 预编译安装包
 
-下载[预编译安装包](deploy/dsh-codex-standby-0.2.0.tgz)，在源码目录执行以下命令。请把安装包保存在固定路径，供该 Profile 后续重装。
+下载[预编译安装包](deploy/dsh-codex-standby-0.2.1.tgz)，在源码目录执行以下命令。请把安装包保存在固定路径，供该 Profile 后续重装。
 
 ```sh
 dsh --version
-dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.0.tgz"
+dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.1.tgz"
 ```
 
 安装到 DSH Desktop 时使用 `--profile desktop`。先打开一次 DSH Desktop 初始化 Profile，完全退出后再执行安装命令。也可以指定兼容的自定义 Profile，此时传入安装包的绝对路径。安装后按所选 Profile 启动 `dsh web`，或重新打开 DSH Desktop。
@@ -158,7 +158,9 @@ npm run install:profile -- web
 
 ### 升级与卸载
 
-升级时把新包安装到同一个 Profile。卸载：
+升级时把新包安装到同一个 Profile。若 0.2.0 在 DSH 0.3.0-rc.3 上显示 `engines.dsh` 不兼容，请使用上面的 0.2.1 预编译包覆盖安装，重启对应宿主即可。无需版本豁免。
+
+卸载命令如下。
 
 ```sh
 dsh plugin --profile web remove dsh-codex-standby
@@ -170,12 +172,12 @@ dsh plugin --profile web remove dsh-codex-standby
 
 | 项目 | 要求 |
 | --- | --- |
-| DSH | `0.3.0-rc.2` |
+| DSH | `0.3.0-rc.2`、`0.3.0-rc.3` |
 | Node.js | `^24.22.3 || >=26.13.1`（源码构建与检查） |
 | Codex CLI | 本机安装并已登录；可在设置页指定绝对路径 |
 | 平台 | macOS；DSH Web 实测，Desktop 走同一 Profile 安装机制 |
-| 源码版本 | `0.2.0` |
-| 当前预编译包 | `0.2.0` |
+| 源码版本 | `0.2.1` |
+| 当前预编译包 | `0.2.1` |
 
 未列出的 DSH 版本未经验证。升级 DSH 后，先按“安装后验证”跑一遍委派、续问和 `@` 回查，再用于正式任务。
 

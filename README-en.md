@@ -1,6 +1,6 @@
 # DSH Codex Standby
 
-[简体中文](README.md) · Version `0.2.0` · Part of the DSH Standby family · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · Version `0.2.1` · Part of the DSH Standby family · [Changelog](CHANGELOG.md)
 
 DSH Codex Standby connects DeepSeek Harness delegation to a local Codex CLI. You keep planning in the main conversation; Codex executes the task, and the result returns to a native resumable child conversation. When you reopen that child, Codex continues the same thread.
 
@@ -113,12 +113,12 @@ Codex and Antigravity each require a compatible host version. They use separate 
 
 ## Install
 
-Source and prebuilt version `0.2.0` target DSH `0.3.0-rc.2` only. Check `dsh --version` first. The terminal and Desktop may use different runtimes.
+Source and prebuilt version `0.2.1` support DSH `0.3.0-rc.2` and `0.3.0-rc.3`. Check `dsh --version` first. The terminal and Desktop may use different runtimes.
 
 ### Requirements
 
 - macOS.
-- DSH `0.3.0-rc.2`.
+- DSH `0.3.0-rc.2` or `0.3.0-rc.3`.
 - A local Codex CLI, signed in:
 
 ```sh
@@ -130,11 +130,11 @@ codex login status
 
 ### Option 1 · Prebuilt bundle
 
-Download the [prebuilt bundle](deploy/dsh-codex-standby-0.2.0.tgz). Run the commands below from the source directory. Keep the bundle at a stable path so the profile can reinstall it later.
+Download the [prebuilt bundle](deploy/dsh-codex-standby-0.2.1.tgz). Run the commands below from the source directory. Keep the bundle at a stable path so the profile can reinstall it later.
 
 ```sh
 dsh --version
-dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.0.tgz"
+dsh plugin --profile web add "$PWD/deploy/dsh-codex-standby-0.2.1.tgz"
 ```
 
 For DSH Desktop, use `--profile desktop`. Open DSH Desktop once to initialize its profile, then fully quit it before running the install command. A compatible custom profile is also supported; pass the bundle's absolute path. Afterwards, start `dsh web` for the chosen profile or reopen DSH Desktop.
@@ -158,7 +158,9 @@ npm run install:profile -- web
 
 ### Upgrade and uninstall
 
-Install a newer bundle into the same profile. To uninstall:
+Install the new bundle into the same profile. If DSH 0.3.0-rc.3 reports an `engines.dsh` mismatch for 0.2.0, install the 0.2.1 bundle above and restart the host. No version exemption is needed.
+
+To uninstall, run the following command.
 
 ```sh
 dsh plugin --profile web remove dsh-codex-standby
@@ -170,12 +172,12 @@ Replace `web` with your actual profile name.
 
 | Item | Requirement |
 | --- | --- |
-| DSH | `0.3.0-rc.2` |
+| DSH | `0.3.0-rc.2`, `0.3.0-rc.3` |
 | Node.js | `^24.22.3 || >=26.13.1` (source build and checks) |
 | Codex CLI | Installed and signed in locally; an absolute path can be set in settings |
 | Platform | macOS; verified in DSH Web, with Desktop using the same profile install path |
-| Source version | `0.2.0` |
-| Current prebuilt bundle | `0.2.0` |
+| Source version | `0.2.1` |
+| Current prebuilt bundle | `0.2.1` |
 
 For DSH `0.2.2-rc.5` or `0.2.3-alpha.2`, keep `dsh-codex-standby@0.1.3`.
 

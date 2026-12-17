@@ -93,7 +93,7 @@ export class ManagedCodexConnection implements CodexConnection {
 
   private async handshake(): Promise<void> {
     const params: InitializeParams = {
-      clientInfo: { name: 'dsh-codex-standby', title: 'standby · Codex', version: '0.2.0' },
+      clientInfo: { name: 'dsh-codex-standby', title: 'standby · Codex', version: '0.2.1' },
       capabilities: { experimentalApi: false, requestAttestation: false },
     }
     const response = protocolObject(await this.send('initialize', params))
